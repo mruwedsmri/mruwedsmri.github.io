@@ -24,7 +24,11 @@ export function openModal({ contentEl, variantClass = 'modal-navy', wide = false
   closeBtn.type = 'button';
   closeBtn.className = 'modal-close';
   closeBtn.setAttribute('aria-label', 'Close dialog');
-  closeBtn.textContent = '×';
+  closeBtn.innerHTML = `
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  `;
   closeBtn.addEventListener('click', closeModal);
 
   modalContainer.appendChild(closeBtn);

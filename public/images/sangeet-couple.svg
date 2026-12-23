@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1040" viewBox="0 0 420 520">
+  <defs>
+    <linearGradient id="navySuit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22336b" />
+      <stop offset="100%" stop-color="#0f1838" />
+    </linearGradient>
+    <linearGradient id="burgundyLehenga" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#9e2445" />
+      <stop offset="100%" stop-color="#581026" />
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfa14b" />
+      <stop offset="50%" stop-color="#f6dd9c" />
+      <stop offset="100%" stop-color="#cfa14b" />
+    </linearGradient>
+    <linearGradient id="dupatta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d88298" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#8b223f" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle flowing sheer dupatta behind bride -->
+  <path d="M292 178 C345 198, 378 265, 396 342 C368 350, 344 334, 326 300 C316 266, 298 228, 286 196 Z" fill="url(#dupatta)" />
+  <path d="M292 178 C345 198, 378 265, 396 342" fill="none" stroke="url(#goldTrim)" stroke-width="2" />
+
+  <!-- GROOM (Stylized non-lifelike figure) -->
+  <!-- Legs & Shoes -->
+  <path d="M108 326 L88 476 L112 478 L138 356 L154 468 L178 468 L166 322 Z" fill="#152047" />
+  <path d="M74 480 C84 472, 102 472, 114 476 L112 486 L74 486 Z" fill="#12141c" />
+  <path d="M150 474 C162 466, 182 468, 194 476 L192 486 L150 486 Z" fill="#12141c" />
+
+  <!-- Raised right arm leading the twirl -->
+  <path d="M156 176 C188 158, 218 134, 240 100 L252 110 C228 148, 196 176, 162 198 Z" fill="url(#navySuit)" />
+  <!-- Hand -->
+  <ellipse cx="248" cy="102" rx="12" ry="8" transform="rotate(-18 248 102)" fill="#e8ba98" />
+
+  <!-- Left arm curved gracefully -->
+  <path d="M98 182 C74 218, 72 256, 98 286 L112 276 C94 252, 95 224, 112 194 Z" fill="url(#navySuit)" />
+  <ellipse cx="106" cy="285" rx="9" ry="11" fill="#e8ba98" />
+
+  <!-- Bandhgala jacket -->
+  <path d="M98 176 C112 162, 150 162, 164 176 L176 328 C148 340, 116 340, 90 326 Z" fill="url(#navySuit)" stroke="url(#goldTrim)" stroke-width="2" />
+  <line x1="133" y1="168" x2="133" y2="334" stroke="url(#goldTrim)" stroke-width="2.5" stroke-dasharray="6 10" />
+  <path d="M148 208 L160 208 L156 218 Z" fill="#f3d892" />
+  <!-- Collar -->
+  <path d="M118 164 Q133 156 148 164 L146 174 Q133 168 120 174 Z" fill="#182552" stroke="url(#goldTrim)" stroke-width="1.8" />
+
+  <!-- Neck & Faceless stylized head -->
+  <rect x="125" y="144" width="16" height="22" rx="6" fill="#dca985" />
+  <ellipse cx="133" cy="128" rx="19" ry="23" fill="#e8ba98" />
+  <!-- Swept dark hair silhouette -->
+  <path d="M114 128 C111 106, 126 98, 146 102 C158 105, 160 116, 152 122 C146 112, 126 110, 119 128 Z" fill="#23181a" />
+  <!-- Subtle beard curve -->
+  <path d="M118 135 C124 150, 142 150, 148 135 C144 146, 126 147, 118 135 Z" fill="#2d2021" opacity="0.55" />
+
+  <!-- BRIDE (Stylized non-lifelike figure) -->
+  <!-- Flowing hair behind -->
+  <path d="M250 132 C226 150, 212 184, 224 218 C258 228, 304 226, 316 196 C322 170, 302 140, 276 130 Z" fill="#23181a" />
+
+  <!-- Feet -->
+  <ellipse cx="256" cy="482" rx="16" ry="7" fill="#d9b25f" />
+  <ellipse cx="294" cy="484" rx="17" ry="7" fill="#d9b25f" />
+
+  <!-- Twirling pleated lehenga skirt -->
+  <path d="M250 264 L298 264 C328 334, 368 410, 386 462 C332 488, 220 488, 162 456 C192 396, 228 326, 250 264 Z" fill="url(#burgundyLehenga)" stroke="url(#goldTrim)" stroke-width="2.5" />
+  <!-- Stylized geometric gold lehenga motifs -->
+  <path d="M174 440 C226 468, 326 468, 376 444" fill="none" stroke="url(#goldTrim)" stroke-width="3" />
+  <path d="M188 418 C236 442, 316 442, 362 420" fill="none" stroke="url(#goldTrim)" stroke-width="1.8" stroke-dasharray="5 9" />
+  <path d="M250 264 C232 332, 206 398, 182 454" fill="none" stroke="#f6dd9c" stroke-opacity="0.32" stroke-width="1.4" />
+  <path d="M274 264 C272 336, 270 404, 270 470" fill="none" stroke="#f6dd9c" stroke-opacity="0.32" stroke-width="1.4" />
+  <path d="M298 264 C318 334, 344 398, 364 452" fill="none" stroke="#f6dd9c" stroke-opacity="0.32" stroke-width="1.4" />
+  <!-- Waistband -->
+  <path d="M248 260 C266 266, 286 266, 300 260 L302 272 C284 278, 264 278, 246 272 Z" fill="url(#goldTrim)" />
+
+  <!-- Raised right arm meeting groom's hand -->
+  <path d="M286 196 C302 162, 288 124, 256 106 L248 118 C272 132, 284 162, 272 190 Z" fill="#e8ba98" />
+  <!-- Bangles -->
+  <circle cx="268" cy="126" r="6" fill="none" stroke="#f6dd9c" stroke-width="3" />
+  <!-- Left arm resting near waist -->
+  <path d="M254 202 C232 222, 232 246, 254 256 L262 246 C246 238, 248 224, 264 210 Z" fill="#e8ba98" />
+
+  <!-- Embroidered choli bodice -->
+  <path d="M250 188 C264 178, 286 178, 298 190 L294 236 C278 242, 262 242, 250 236 Z" fill="url(#burgundyLehenga)" stroke="url(#goldTrim)" stroke-width="1.8" />
+  <!-- Draped front dupatta sash -->
+  <path d="M294 188 C276 218, 248 250, 224 276 L236 286 C262 258, 288 228, 302 198 Z" fill="#b43255" opacity="0.88" stroke="url(#goldTrim)" stroke-width="1.4" />
+
+  <!-- Neck & Faceless stylized head -->
+  <rect x="266" y="160" width="13" height="22" rx="6" fill="#dca985" />
+  <ellipse cx="272" cy="144" rx="17" ry="21" fill="#e8ba98" />
+  <!-- Hair parting + maang tikka + jasmine -->
+  <path d="M255 144 C253 124, 266 118, 282 122 C292 126, 293 138, 289 148 C285 134, 265 130, 255 144 Z" fill="#23181a" />
+  <circle cx="270" cy="129" r="3" fill="#f6dd9c" />
+  <circle cx="290" cy="140" r="2.6" fill="#fff6df" />
+  <circle cx="293" cy="146" r="2.6" fill="#fff6df" />
+  <circle cx="288" cy="150" r="2.6" fill="#fff6df" />
+  <!-- Subtle gold jhumkas -->
+  <circle cx="255" cy="154" r="3.2" fill="#f0c975" />
+  <circle cx="288" cy="156" r="3.2" fill="#f0c975" />
+</svg>

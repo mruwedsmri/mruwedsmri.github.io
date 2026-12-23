@@ -10,6 +10,7 @@ import { openEventModal, openScheduleModal } from './ui/eventModal.js';
 import { openRsvpModal } from './ui/rsvpModal.js';
 import { openArchiveModal } from './ui/archiveModal.js';
 import { renderFallbackView } from './ui/fallbackView.js';
+import { createYouTubeAudioController } from './utils/youtubeAudio.js';
 
 const isArchiveMode = SITE_CONFIG.mode === 'archive';
 
@@ -26,7 +27,7 @@ document.getElementById('entry-dates').textContent = isArchiveMode
 document.getElementById('hud-monogram').textContent = SITE_CONFIG.couple.monogram;
 
 renderCrest();
-setupAmbientAudio();
+const musicController = setupAmbientAudio();
 
 const entryEl = document.getElementById('entry');
 const hudEl = document.getElementById('hud');
@@ -65,6 +66,7 @@ document.getElementById('hud-archive-btn').addEventListener('click', () => {
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let experience = null;
+let captionSwapTimer = null;
 
 try {
   const canvas = document.getElementById('webgl-canvas');
@@ -94,6 +96,7 @@ if (experience) {
     entryEl.classList.add('is-hidden');
     hudEl.hidden = false;
     experience.setScrollEnabled(true);
+    musicController?.play();
     if (isArchiveMode) {
       const archiveIdx = experience.stops.findIndex((s) => s.id === 'archive');
       if (archiveIdx > 0) experience.jumpToStop(archiveIdx);
@@ -129,24 +132,37 @@ function buildSceneNav(stops) {
 
 function updateCaptionAndNav(activeIndex, stop) {
   if (!stop) return;
-  document.getElementById('caption-eyebrow').textContent = stop.eyebrow;
-  document.getElementById('caption-title').textContent = stop.title;
-  document.getElementById('caption-meta').textContent = stop.meta;
-
-  const actionsEl = document.getElementById('caption-actions');
-  actionsEl.innerHTML = '';
-  (stop.actions || []).forEach((action) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `caption-btn ${action.solid ? 'is-solid' : ''}`;
-    btn.textContent = action.label;
-    btn.addEventListener('click', () => handleAction(action));
-    actionsEl.appendChild(btn);
-  });
-
   Array.from(navEl.children).forEach((child, idx) => {
     child.classList.toggle('is-active', idx === activeIndex);
   });
+
+  const captionEl = document.getElementById('stage-caption');
+  const applyText = () => {
+    document.getElementById('caption-eyebrow').textContent = stop.eyebrow;
+    document.getElementById('caption-title').textContent = stop.title;
+    document.getElementById('caption-meta').textContent = stop.meta;
+
+    const actionsEl = document.getElementById('caption-actions');
+    actionsEl.innerHTML = '';
+    (stop.actions || []).forEach((action) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `caption-btn ${action.solid ? 'is-solid' : ''}`;
+      btn.textContent = action.label;
+      btn.addEventListener('click', () => handleAction(action));
+      actionsEl.appendChild(btn);
+    });
+    captionEl.classList.remove('is-swapping');
+  };
+
+  if (captionSwapTimer) clearTimeout(captionSwapTimer);
+  if (!captionEl.querySelector('#caption-title')?.textContent) {
+    applyText();
+    return;
+  }
+
+  captionEl.classList.add('is-swapping');
+  captionSwapTimer = setTimeout(applyText, 180);
 }
 
 function renderCrest() {
@@ -177,11 +193,55 @@ function renderCrest() {
 }
 
 function setupAmbientAudio() {
-  if (!SITE_CONFIG.ambientAudioUrl) return;
+  const muteBtn = document.getElementById('mute-btn');
+  const labelEl = document.getElementById('music-btn-label');
+
+  // Prefer official YouTube IFrame Player API when configured
+  if (SITE_CONFIG.music?.youtubeVideoId) {
+    const mountEl = document.getElementById('yt-player-mount');
+    muteBtn.hidden = false;
+    muteBtn.title = `${SITE_CONFIG.music.title} — ${SITE_CONFIG.music.artist}`;
+
+    const setPlayingUi = (playing) => {
+      muteBtn.classList.toggle('is-playing', playing);
+      if (labelEl) {
+        labelEl.textContent = playing ? 'Playing' : 'Play Music';
+      }
+      muteBtn.setAttribute(
+        'aria-label',
+        playing
+          ? `Pause ${SITE_CONFIG.music.title} by ${SITE_CONFIG.music.artist}`
+          : `Play ${SITE_CONFIG.music.title} by ${SITE_CONFIG.music.artist}`,
+      );
+    };
+
+    let ytFailed = false;
+    const ytController = createYouTubeAudioController({
+      videoId: SITE_CONFIG.music.youtubeVideoId,
+      mountEl,
+      onStateChange: ({ isPlaying }) => setPlayingUi(isPlaying),
+      onError: () => {
+        ytFailed = true;
+        setPlayingUi(false);
+        if (labelEl) labelEl.textContent = 'Listen on YT';
+      },
+    });
+
+    muteBtn.addEventListener('click', () => {
+      if (ytFailed && SITE_CONFIG.music.youtubeUrl) {
+        window.open(SITE_CONFIG.music.youtubeUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      ytController.toggle();
+    });
+
+    return ytController;
+  }
+
+  // Optional direct MP3 fallback
+  if (!SITE_CONFIG.ambientAudioUrl) return null;
   const audio = new Audio(SITE_CONFIG.ambientAudioUrl);
   audio.loop = true;
-  const muteBtn = document.getElementById('mute-btn');
-  const muteWave = document.getElementById('mute-wave');
   muteBtn.hidden = false;
 
   let playing = false;
@@ -190,14 +250,29 @@ function setupAmbientAudio() {
       try {
         await audio.play();
         playing = true;
-        muteWave.style.opacity = '1';
+        muteBtn.classList.add('is-playing');
+        if (labelEl) labelEl.textContent = 'Playing';
       } catch {
         playing = false;
       }
     } else {
       audio.pause();
       playing = false;
-      muteWave.style.opacity = '0.25';
+      muteBtn.classList.remove('is-playing');
+      if (labelEl) labelEl.textContent = 'Play Music';
     }
   });
+
+  return {
+    play: async () => {
+      try {
+        await audio.play();
+        playing = true;
+        muteBtn.classList.add('is-playing');
+        if (labelEl) labelEl.textContent = 'Playing';
+      } catch {
+        // Autoplay blocked until user clicks button
+      }
+    },
+  };
 }

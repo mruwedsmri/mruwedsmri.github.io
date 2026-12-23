@@ -153,6 +153,7 @@ export function openRsvpModal() {
         false,
       );
       form.reset();
+      resetAttendance();
     } catch {
       showStatus(
         statusEl,
@@ -164,6 +165,15 @@ export function openRsvpModal() {
       submitBtn.textContent = 'Send RSVP';
     }
   });
+
+  function resetAttendance() {
+    EVENTS.forEach((ev) => {
+      attendance[ev.id] = true;
+    });
+    form.querySelectorAll('.pill-toggle button').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.dataset.val === 'yes');
+    });
+  }
 
   wrapper.appendChild(form);
   openModal({ contentEl: wrapper, variantClass: 'modal-parchment' });

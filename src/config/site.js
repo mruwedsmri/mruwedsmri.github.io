@@ -22,7 +22,8 @@ export const SITE_CONFIG = {
    * Paste your deployed Google Apps Script Web App URL here once published
    * from apps-script/Code.gs. Leave empty to test the UI in local preview mode.
    */
-  appsScriptUrl: '',
+  appsScriptUrl:
+    'https://script.google.com/macros/s/AKfycbxJrtSuSxvTL84ucZoezGfPk1rbfI5zBhNExo74qx-q5TXdFNao3o7c5je3bnes9aqX/exec',
 
   /**
    * Optional link to your photographer's full-resolution cloud album
@@ -31,21 +32,31 @@ export const SITE_CONFIG = {
   fullAlbumUrl: '',
 
   /**
-   * Optional ambient music file placed in public/audio/theme.mp3.
-   * Leave empty if no background audio is needed.
+   * Background song via official YouTube IFrame Player API
+   * ("We're Getting Married" — Peter Cat Recording Co.).
+   */
+  music: {
+    youtubeVideoId: 'X7v0dFCWH7k',
+    title: "We're Getting Married",
+    artist: 'Peter Cat Recording Co.',
+    youtubeUrl: 'https://www.youtube.com/watch?v=X7v0dFCWH7k',
+  },
+
+  /**
+   * Optional direct MP3 fallback placed in public/audio/theme.mp3.
+   * Leave empty when using YouTube music above.
    */
   ambientAudioUrl: '',
 
   /**
-   * Optional custom PNG illustration paths (in public/images/).
-   * Drop your transparent PNGs in `public/images/` and set their paths here
-   * (e.g. '/images/sangeet-couple.png') to replace the built-in 2.5D art.
+   * Hand-painted transparent PNG illustrations in public/images/.
+   * Replace any file in public/images/ with Mrunal's custom artwork at any time.
    */
   customArtwork: {
-    monogram: '',
-    gate: '',
-    sangeet: '',
-    wedding: '',
-    reception: '',
+    monogram: '/images/monogram.png',
+    gate: '/images/gate-floral.png',
+    sangeet: '/images/sangeet-couple.svg',
+    wedding: '/images/wedding-couple.svg',
+    reception: '/images/reception-couple.svg',
   },
 };

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1040" viewBox="0 0 420 520">
+  <defs>
+    <linearGradient id="ivorySherwani" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf3e3" />
+      <stop offset="100%" stop-color="#e7d4b3" />
+    </linearGradient>
+    <linearGradient id="crimsonBridal" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#c62c3d" />
+      <stop offset="100%" stop-color="#7c1624" />
+    </linearGradient>
+    <linearGradient id="goldW" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d29f46" />
+      <stop offset="50%" stop-color="#f7df9d" />
+      <stop offset="100%" stop-color="#d29f46" />
+    </linearGradient>
+    <linearGradient id="veilW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7b2a4" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#c94d58" stop-opacity="0.42" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sheer scalloped bridal veil behind -->
+  <path d="M250 112 C308 112, 344 176, 354 316 C322 332, 260 326, 232 292 Z" fill="url(#veilW)" stroke="url(#goldW)" stroke-width="2" />
+
+  <!-- GROOM (Stylized non-lifelike figure) -->
+  <!-- Churidar trousers & mojari -->
+  <path d="M118 358 L112 468 L138 468 L146 364 L158 468 L184 468 L180 356 Z" fill="#efe2ca" stroke="#d5bc92" stroke-width="1.2" />
+  <ellipse cx="122" cy="472" rx="19" ry="8" fill="#d9b25f" />
+  <ellipse cx="176" cy="472" rx="19" ry="8" fill="#d9b25f" />
+
+  <!-- Ivory Sherwani -->
+  <path d="M108 168 C126 154, 174 154, 192 168 L206 378 C172 390, 128 390, 96 376 Z" fill="url(#ivorySherwani)" stroke="url(#goldW)" stroke-width="2.4" />
+  <!-- Blush-gold stole -->
+  <path d="M118 162 C108 214, 108 264, 122 308 L140 304 C128 262, 128 212, 136 164 Z" fill="#ecc4b4" stroke="url(#goldW)" stroke-width="1.5" />
+  <!-- Gold embroidered border & placket -->
+  <line x1="152" y1="162" x2="152" y2="384" stroke="url(#goldW)" stroke-width="2.4" stroke-dasharray="6 9" />
+  <path d="M98 364 C132 376, 172 376, 204 364" fill="none" stroke="url(#goldW)" stroke-width="3" />
+
+  <!-- Holding-hand arm reaching center -->
+  <path d="M188 184 C202 216, 208 240, 218 256 L202 264 C190 246, 182 222, 172 194 Z" fill="url(#ivorySherwani)" />
+  <ellipse cx="212" cy="260" rx="11" ry="9" fill="#e8ba98" />
+
+  <!-- Neck & Faceless stylized head -->
+  <rect x="142" y="136" width="16" height="22" rx="6" fill="#dca985" />
+  <ellipse cx="150" cy="120" rx="19" ry="23" fill="#e8ba98" />
+  <path d="M131 120 C128 96, 144 90, 162 94 C174 98, 176 110, 170 118 C162 106, 144 104, 136 120 Z" fill="#23181a" />
+
+  <!-- Groom marigold & white rose varmala garland -->
+  <path d="M134 162 C132 224, 144 264, 152 278 C162 264, 174 224, 172 162" fill="none" stroke="#f59a24" stroke-width="11" stroke-linecap="round" />
+  <circle cx="136" cy="192" r="5.5" fill="#fff7e6" />
+  <circle cx="170" cy="192" r="5.5" fill="#fff7e6" />
+  <circle cx="144" cy="236" r="5.5" fill="#fff7e6" />
+  <circle cx="162" cy="236" r="5.5" fill="#fff7e6" />
+  <circle cx="152" cy="284" r="7" fill="#f59a24" />
+
+  <!-- BRIDE (Stylized non-lifelike figure) -->
+  <ellipse cx="274" cy="476" rx="18" ry="7" fill="#d9b25f" />
+
+  <!-- Crimson bridal lehenga -->
+  <path d="M242 262 L292 262 C320 330, 342 406, 356 468 C306 484, 232 484, 188 466 C206 402, 224 330, 242 262 Z" fill="url(#crimsonBridal)" stroke="url(#goldW)" stroke-width="2.5" />
+  <path d="M196 446 C240 462, 306 462, 348 446" fill="none" stroke="url(#goldW)" stroke-width="3.5" />
+  <path d="M206 420 C244 434, 300 434, 338 420" fill="none" stroke="url(#goldW)" stroke-width="1.8" stroke-dasharray="5 9" />
+
+  <!-- Crimson choli & gold waistband -->
+  <path d="M240 180 C254 170, 280 170, 294 182 L290 264 L242 264 Z" fill="url(#crimsonBridal)" stroke="url(#goldW)" stroke-width="2" />
+  <path d="M240 258 C258 264, 278 264, 294 258 L294 270 C278 276, 258 276, 240 270 Z" fill="url(#goldW)" />
+
+  <!-- Bride arm meeting groom's hands -->
+  <path d="M244 196 C230 220, 224 238, 214 254 L228 262 C240 246, 248 228, 256 206 Z" fill="#e8ba98" />
+  <circle cx="222" cy="256" r="5" fill="none" stroke="#f7df9d" stroke-width="2.6" />
+
+  <!-- Neck & Faceless stylized head -->
+  <rect x="256" y="150" width="14" height="22" rx="6" fill="#dca985" />
+  <ellipse cx="262" cy="134" rx="18" ry="22" fill="#e8ba98" />
+  <!-- Hair + jasmine bun + bindi -->
+  <path d="M244 134 C242 114, 256 108, 272 112 C284 116, 285 128, 280 138 C275 124, 255 120, 244 134 Z" fill="#23181a" />
+  <circle cx="282" cy="132" r="4" fill="#fff8e8" />
+  <circle cx="284" cy="139" r="3.6" fill="#fff8e8" />
+  <circle cx="262" cy="120" r="3" fill="#f7df9d" />
+  <!-- Gold bridal necklace -->
+  <path d="M250 166 Q264 180 278 166" fill="none" stroke="url(#goldW)" stroke-width="4" />
+
+  <!-- Bride marigold & white rose varmala garland -->
+  <path d="M246 174 C246 226, 258 264, 266 278 C276 264, 288 226, 286 174" fill="none" stroke="#f59a24" stroke-width="11" stroke-linecap="round" />
+  <circle cx="249" cy="202" r="5.5" fill="#fff7e6" />
+  <circle cx="283" cy="202" r="5.5" fill="#fff7e6" />
+  <circle cx="257" cy="242" r="5.5" fill="#fff7e6" />
+  <circle cx="275" cy="242" r="5.5" fill="#fff7e6" />
+  <circle cx="266" cy="284" r="7" fill="#f59a24" />
+</svg>

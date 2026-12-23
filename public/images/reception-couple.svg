@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1040" viewBox="0 0 420 520">
+  <defs>
+    <linearGradient id="charcoalSuit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c303a" />
+      <stop offset="100%" stop-color="#13161c" />
+    </linearGradient>
+    <linearGradient id="emeraldSaree" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#26735c" />
+      <stop offset="100%" stop-color="#123a2f" />
+    </linearGradient>
+    <linearGradient id="champagneGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d2b169" />
+      <stop offset="50%" stop-color="#f7e7ba" />
+      <stop offset="100%" stop-color="#d2b169" />
+    </linearGradient>
+  </defs>
+
+  <!-- GROOM (Stylized non-lifelike figure) -->
+  <!-- Trousers & dress shoes -->
+  <path d="M116 332 L112 470 L138 470 L146 352 L156 470 L182 470 L178 332 Z" fill="#181b22" />
+  <ellipse cx="122" cy="474" rx="18" ry="7" fill="#0d0f13" />
+  <ellipse cx="172" cy="474" rx="18" ry="7" fill="#0d0f13" />
+
+  <!-- Left arm relaxed -->
+  <path d="M108 178 C96 218, 96 254, 108 292 L124 288 C116 254, 116 220, 126 188 Z" fill="url(#charcoalSuit)" />
+  <ellipse cx="116" cy="296" rx="9" ry="11" fill="#e8ba98" />
+
+  <!-- Charcoal tailored bandhgala jacket -->
+  <path d="M108 168 C126 154, 174 154, 192 168 L198 336 C168 346, 130 346, 102 334 Z" fill="url(#charcoalSuit)" stroke="rgba(247,231,186,0.35)" stroke-width="1.6" />
+  <line x1="150" y1="164" x2="150" y2="338" stroke="url(#champagneGold)" stroke-width="2" stroke-dasharray="4 14" />
+  <!-- Gold pocket square -->
+  <path d="M164 206 L180 206 L175 194 Z" fill="url(#champagneGold)" />
+
+  <!-- Neck & Faceless stylized head -->
+  <rect x="142" y="136" width="16" height="22" rx="6" fill="#dca985" />
+  <ellipse cx="150" cy="120" rx="19" ry="23" fill="#e8ba98" />
+  <path d="M131 120 C128 96, 144 90, 162 94 C174 98, 176 110, 170 118 C162 106, 144 104, 136 120 Z" fill="#23181a" />
+  <path d="M135 128 C142 143, 158 143, 165 128 C160 139, 142 140, 135 128 Z" fill="#2b2021" opacity="0.55" />
+
+  <!-- BRIDE (Stylized non-lifelike figure) -->
+  <!-- Flowing saree pallu behind shoulder -->
+  <path d="M292 184 C328 232, 344 334, 348 430 L318 424 C314 336, 300 244, 276 196 Z" fill="#1d5b49" opacity="0.88" stroke="url(#champagneGold)" stroke-width="2" />
+
+  <!-- Shoes -->
+  <ellipse cx="268" cy="476" rx="16" ry="7" fill="#d9b974" />
+
+  <!-- Emerald saree silhouette -->
+  <path d="M236 254 L290 254 C308 326, 318 402, 326 470 C286 482, 236 482, 212 468 C218 400, 224 328, 236 254 Z" fill="url(#emeraldSaree)" stroke="url(#champagneGold)" stroke-width="2.4" />
+  <!-- Pleated diagonal saree folds -->
+  <path d="M236 258 C244 328, 248 400, 246 470" fill="none" stroke="#f7e7ba" stroke-opacity="0.32" stroke-width="1.5" />
+  <path d="M258 258 C268 328, 274 400, 278 472" fill="none" stroke="#f7e7ba" stroke-opacity="0.32" stroke-width="1.5" />
+  <path d="M214 452 C248 466, 290 466, 324 452" fill="none" stroke="url(#champagneGold)" stroke-width="3.2" />
+
+  <!-- Champagne gold blouse & draped diagonal pallu across torso -->
+  <path d="M238 182 C252 172, 278 172, 292 184 L288 232 C272 238, 254 238, 238 232 Z" fill="url(#champagneGold)" />
+  <path d="M290 184 C264 218, 236 254, 218 292 L232 302 C254 264, 280 228, 298 198 Z" fill="url(#emeraldSaree)" stroke="url(#champagneGold)" stroke-width="2" />
+
+  <!-- Bride arm linked warmly inside groom's elbow -->
+  <path d="M238 194 C216 220, 200 232, 186 242 L192 254 C210 242, 228 228, 246 206 Z" fill="#e8ba98" />
+  <path d="M186 226 L202 250 L188 258 L174 234 Z" fill="url(#charcoalSuit)" />
+
+  <!-- Neck & Faceless stylized head -->
+  <rect x="256" y="152" width="13" height="22" rx="6" fill="#dca985" />
+  <ellipse cx="262" cy="136" rx="18" ry="22" fill="#e8ba98" />
+  <!-- Soft swept hair bun -->
+  <path d="M244 134 C242 114, 256 108, 272 112 C284 116, 286 128, 282 140 C276 126, 256 122, 244 134 Z" fill="#23181a" />
+  <circle cx="282" cy="136" r="8" fill="#23181a" />
+  <!-- Subtle gold earrings -->
+  <circle cx="245" cy="146" r="3.4" fill="#f7e7ba" />
+  <circle cx="279" cy="148" r="3.4" fill="#f7e7ba" />
+</svg>

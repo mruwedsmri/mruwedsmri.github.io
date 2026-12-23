@@ -57,13 +57,13 @@ function doPost(e) {
 
     sheet.appendRow([
       new Date(),
-      fullName,
-      contact,
+      sanitizeSheetText(fullName),
+      sanitizeSheetText(contact),
       guestCount,
       data.sangeet ? 'Yes' : 'No',
       data.wedding ? 'Yes' : 'No',
       data.reception ? 'Yes' : 'No',
-      notes,
+      sanitizeSheetText(notes),
     ]);
 
     return jsonResponse({ ok: true });
@@ -72,6 +72,11 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function sanitizeSheetText(value) {
+  const text = String(value || '');
+  return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
 }
 
 function jsonResponse(payload) {

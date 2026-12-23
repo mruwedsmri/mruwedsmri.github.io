@@ -53,7 +53,7 @@
             <span>View Photo Archive</span>
           </button>
         </div>
-        <p class="entry-hint">Scroll or tap stops on the right once inside</p>
+        <p class="entry-hint">Best experienced with sound · ♪ “We’re Getting Married” — Peter Cat Recording Co.</p>
       </div>
     </section>
 
@@ -69,16 +69,16 @@
           <button id="hud-archive-btn" class="hud-pill" type="button">Archive</button>
           <button
             id="mute-btn"
-            class="hud-icon-btn"
+            class="hud-pill hud-music-btn"
             type="button"
-            aria-label="Toggle ambient music"
-            title="Toggle music"
+            aria-label="Play or pause background song"
+            title="We're Getting Married — Peter Cat Recording Co."
             hidden
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M11 5L6 9H2v6h4l5 4V5z" />
-              <path id="mute-wave" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
-            </svg>
+            <span class="eq-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span id="music-btn-label">Play Music</span>
           </button>
           <button
             id="exit-btn"
@@ -117,6 +117,11 @@
         <div id="progress-fill" class="progress-fill"></div>
       </div>
     </header>
+
+    <!-- Discreet YouTube IFrame Audio Host (not display:none so playback works) -->
+    <div class="yt-audio-host" aria-hidden="true">
+      <div id="yt-player-mount"></div>
+    </div>
 
     <!-- Reusable Modal Backdrop -->
     <div id="modal-root" class="modal-root" hidden role="dialog" aria-modal="true">
