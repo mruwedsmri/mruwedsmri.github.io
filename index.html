@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Mrunal &amp; Mrinal · Wedding Celebration</title>
+    <meta
+      name="description"
+      content="Join us in Nagpur (Feb 27–28, 2027) and Mumbai (March 7, 2027) to celebrate the wedding of Mrunal &amp; Mrinal."
+    />
+
+    <!-- OpenGraph / WhatsApp Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mrunal &amp; Mrinal · Wedding Invitation" />
+    <meta
+      property="og:description"
+      content="Feb 27 – Mar 7, 2027 · Sangeet, Wedding &amp; Reception in Nagpur &amp; Mumbai. Tap to explore &amp; RSVP."
+    />
+    <meta property="og:url" content="https://mruwedsmri.github.io/" />
+    <meta property="og:image" content="https://mruwedsmri.github.io/og-cover.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1633" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+    <!-- Accessible static fallback when WebGL is unavailable or reduced-motion is preferred -->
+    <main id="fallback-view" class="fallback-view" hidden></main>
+
+    <!-- Entry Invitation Overlay -->
+    <section id="entry" class="entry-overlay" aria-label="Wedding Invitation Welcome">
+      <div class="entry-card">
+        <p id="entry-invocation" class="entry-invocation"></p>
+        <div id="entry-crest" class="entry-crest" aria-hidden="true"></div>
+        <h1 id="entry-names" class="entry-names"></h1>
+        <p id="entry-tagline" class="entry-tagline"></p>
+        <p id="entry-dates" class="entry-dates"></p>
+        <div class="entry-actions">
+          <button id="enter-btn" class="btn-primary" type="button">
+            <span>Enter Celebration</span>
+          </button>
+          <button id="quick-schedule-btn" class="btn-secondary" type="button">
+            <span>Quick Schedule</span>
+          </button>
+          <button id="entry-archive-btn" class="btn-secondary" type="button" hidden>
+            <span>View Photo Archive</span>
+          </button>
+        </div>
+        <p class="entry-hint">Scroll or tap stops on the right once inside</p>
+      </div>
+    </section>
+
+    <!-- In-Experience HUD -->
+    <header id="hud" class="hud" hidden>
+      <div class="hud-top">
+        <button id="hud-logo" class="hud-logo" type="button" aria-label="Return to Gate">
+          <span id="hud-monogram"></span>
+        </button>
+
+        <div class="hud-controls">
+          <button id="hud-schedule-btn" class="hud-pill" type="button">Schedule</button>
+          <button id="hud-archive-btn" class="hud-pill" type="button">Archive</button>
+          <button
+            id="mute-btn"
+            class="hud-icon-btn"
+            type="button"
+            aria-label="Toggle ambient music"
+            title="Toggle music"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path id="mute-wave" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+            </svg>
+          </button>
+          <button
+            id="exit-btn"
+            class="hud-icon-btn"
+            type="button"
+            aria-label="Return to invitation cover"
+            title="Cover"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side Scene Navigation -->
+      <nav id="scene-nav" class="scene-nav" aria-label="Celebration Chapters"></nav>
+
+      <!-- Bottom Stage Caption + CTA -->
+      <div class="hud-bottom">
+        <div id="stage-caption" class="stage-caption">
+          <span id="caption-eyebrow" class="caption-eyebrow"></span>
+          <h2 id="caption-title" class="caption-title"></h2>
+          <p id="caption-meta" class="caption-meta"></p>
+          <div id="caption-actions" class="caption-actions"></div>
+        </div>
+
+        <div class="scroll-cue" id="scroll-cue">
+          <span>Scroll to travel</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </div>
+      </div>
+
+      <!-- Bottom Progress Bar -->
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Reusable Modal Backdrop -->
+    <div id="modal-root" class="modal-root" hidden role="dialog" aria-modal="true">
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+      <div id="modal-container" class="modal-container"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
