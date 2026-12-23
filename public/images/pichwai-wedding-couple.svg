@@ -1,185 +1,357 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="138 210 544 818" width="780" height="1040">
-<defs>
-    <radialGradient id="wPaper" cx="50%" cy="42%" r="70%">
-      <stop offset="0%" stop-color="#fcf8f0" />
-      <stop offset="72%" stop-color="#f6efe2" />
-      <stop offset="100%" stop-color="#ebe0cc" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Mrunal and Mrinal at their Wedding ceremony">
+  <defs>
+    <linearGradient id="wdSkin" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#e3ad86" />
+      <stop offset="60%" stop-color="#d49870" />
+      <stop offset="100%" stop-color="#be7f5a" />
+    </linearGradient>
+    <linearGradient id="wdRed" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#bd293b" />
+      <stop offset="52%" stop-color="#981b2b" />
+      <stop offset="100%" stop-color="#6c101d" />
+    </linearGradient>
+    <linearGradient id="wdRedFold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#510b15" stop-opacity="0.38" />
+      <stop offset="50%" stop-color="#cf3648" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#510b15" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="wdVeil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cf4e5a" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#871929" stop-opacity="0.28" />
+    </linearGradient>
+    <!-- Real onion-pink / blush silk sherwani (matching IMG_2044.HEIC!) -->
+    <linearGradient id="wdSherwani" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#f7ebe7" />
+      <stop offset="55%" stop-color="#e8ccc5" />
+      <stop offset="100%" stop-color="#d4b0a8" />
+    </linearGradient>
+    <linearGradient id="wdSherwaniShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c39c93" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#f7ebe7" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="wdStole" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5e3dd" />
+      <stop offset="100%" stop-color="#dcbab2" />
+    </linearGradient>
+    <linearGradient id="wdIvory" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f7f0e4" />
+      <stop offset="65%" stop-color="#eadfce" />
+      <stop offset="100%" stop-color="#d8c8b1" />
+    </linearGradient>
+    <linearGradient id="wdGold" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#a87c32" />
+      <stop offset="45%" stop-color="#e9cf8f" />
+      <stop offset="78%" stop-color="#c99c4a" />
+      <stop offset="100%" stop-color="#9e732d" />
+    </linearGradient>
+    <linearGradient id="wdHair" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2b2020" />
+      <stop offset="55%" stop-color="#181213" />
+      <stop offset="100%" stop-color="#0f0b0c" />
+    </linearGradient>
+    <radialGradient id="wdShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6e573b" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#6e573b" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="wRedLehenga" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#b52333" />
-      <stop offset="55%" stop-color="#96192a" />
-      <stop offset="100%" stop-color="#6e101e" />
-    </linearGradient>
-    <linearGradient id="wOnionSherwani" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f4e5e0" />
-      <stop offset="55%" stop-color="#e5cac3" />
-      <stop offset="100%" stop-color="#d4b1a9" />
-    </linearGradient>
-    <linearGradient id="wGold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#b48539" />
-      <stop offset="50%" stop-color="#ecd08a" />
-      <stop offset="100%" stop-color="#b48539" />
-    </linearGradient>
-    <linearGradient id="wRedVeil" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c94b56" stop-opacity="0.62" />
-      <stop offset="100%" stop-color="#8c1c2c" stop-opacity="0.32" />
-    </linearGradient>
-    <g id="wMarigold">
-      <circle r="15" fill="#de8325" stroke="#4a3321" stroke-width="1.2" />
-      <circle r="10" fill="#ef9f38" stroke="#be6617" stroke-width="0.9" stroke-dasharray="3 2.5" />
-      <circle r="4.6" fill="#f7c258" />
-    </g>
-    <g id="wPinkLotus">
-      <path d="M0 0 C-14 14 -16 32 0 42 C16 32 14 14 0 0 Z" fill="#e8a1ab" stroke="#4a3321" stroke-width="1.3" />
-      <path d="M-4 8 C-26 12 -32 30 -10 42 C-4 32 -2 18 -4 8 Z" fill="#d98796" stroke="#4a3321" stroke-width="1.2" />
-      <path d="M4 8 C26 12 32 30 10 42 C4 32 2 18 4 8 Z" fill="#d98796" stroke="#4a3321" stroke-width="1.2" />
-      <path d="M0 10 C-6 18 -7 28 0 36 C7 28 6 18 0 10 Z" fill="#f6d5da" stroke="#4a3321" stroke-width="0.9" />
-    </g>
   </defs>
-<!-- ============== MRUNAL (Left — REAL Crimson Bridal Lehenga w/ Gold Elephant Hem) ============== -->
+
+  <!-- Soft grounded contact shadow -->
+  <ellipse cx="304" cy="796" rx="206" ry="18" fill="url(#wdShadow)" />
+
+  <!-- ==================== MRUNAL (Left · Real Crimson Elephant-Border Lehenga) ==================== -->
   <g id="mrunal-wedding">
-    <!-- Sheer red bridal dupatta veil flowing behind -->
-    <path d="M294 420 C210 470 162 612 162 798 C206 822 252 802 276 742 L310 462 Z" fill="url(#wRedVeil)" stroke="#c89d4c" stroke-width="1.8" />
-    <!-- Lush wavy dark hair behind -->
-    <path d="M298 378 C256 410 242 478 262 552 C292 566 368 566 392 532 C406 472 390 404 348 376 Z" fill="#1d1414" stroke="#4a3321" stroke-width="1.5" />
+    <!-- Flowing sheer red bridal odhani dupatta trailing gracefully behind -->
+    <path d="M188 264 C132 326 98 468 96 638 C134 656 170 634 190 578 L216 332 Z" fill="url(#wdVeil)" />
+    <path d="M98 634 C134 648 168 626 190 574" fill="none" stroke="url(#wdGold)" stroke-width="2" opacity="0.85" />
 
-    <!-- Crimson Bridal Lehenga Skirt -->
-    <path d="M286 588 L372 588 C422 722 454 872 472 996 C378 1022 222 1022 146 992 C176 864 228 716 286 588 Z" fill="url(#wRedLehenga)" stroke="#4a3321" stroke-width="2" />
-    <!-- Iconic gold vertical floral stripe panels (from Mrunal's real IMG_1974.HEIC!) -->
-    <g stroke="#ebd08c" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.9">
-      <line x1="296" y1="596" x2="188" y2="906" />
-      <line x1="316" y1="596" x2="256" y2="914" />
-      <line x1="336" y1="596" x2="322" y2="918" />
-      <line x1="354" y1="596" x2="386" y2="914" />
-      <line x1="368" y1="596" x2="438" y2="902" />
-    </g>
-    <!-- Ornate wide gold elephant-and-arch border along hem -->
-    <path d="M162 918 C250 946 378 946 460 918 L470 988 C378 1018 228 1018 148 988 Z" fill="#b42436" stroke="url(#wGold)" stroke-width="4" />
-    <path d="M160 924 C250 950 378 950 462 924" fill="none" stroke="url(#wGold)" stroke-width="6" />
-    <path d="M150 980 C236 1010 380 1010 468 980" fill="none" stroke="url(#wGold)" stroke-width="5" />
-    <!-- Miniature stylized gold elephants along the hem border -->
-    <g fill="#ebd08c" stroke="#4a3321" stroke-width="0.9">
-      <path d="M214 962 C214 946 238 946 238 962 L238 972 L232 972 L232 965 L224 965 L224 972 L218 972 L218 964 C211 966 208 960 212 954 Z" />
-      <path d="M294 966 C294 950 318 950 318 966 L318 976 L312 976 L312 969 L304 969 L304 976 L298 976 L298 968 C291 970 288 964 292 958 Z" />
-      <path d="M374 964 C374 948 398 948 398 964 L398 974 L392 974 L392 967 L384 967 L384 974 L378 974 L378 966 C371 968 368 962 372 956 Z" />
-    </g>
-    <!-- Gold waistband -->
-    <path d="M284 580 C314 590 344 590 374 580 L376 600 C344 610 314 610 282 600 Z" fill="url(#wGold)" stroke="#4a3321" stroke-width="1.4" />
+    <!-- Lush wavy dark hair flowing over both shoulders -->
+    <path d="M184 246 C170 272 164 310 166 346 C167 372 162 392 170 412 C180 436 198 446 220 446 C246 446 268 436 276 410 C284 384 276 358 274 332 C272 296 264 260 248 240 C230 220 200 222 184 246 Z"
+          fill="url(#wdHair)" />
+    <path d="M176 328 C172 356 176 388 188 414" fill="none" stroke="#3c2f2d" stroke-width="2" stroke-linecap="round" opacity="0.45" />
 
-    <!-- Scalloped Red Embroidered Choli + gold tassels -->
-    <path d="M284 472 C308 456 352 456 376 474 L370 548 C344 560 314 560 290 548 Z" fill="url(#wRedLehenga)" stroke="#4a3321" stroke-width="1.8" />
-    <path d="M294 532 C316 542 344 542 366 532" fill="none" stroke="url(#wGold)" stroke-width="2.5" />
-    <g fill="#ebd08c">
-      <circle cx="298" cy="554" r="2.6" /><circle cx="314" cy="558" r="2.6" /><circle cx="330" cy="560" r="2.6" /><circle cx="346" cy="558" r="2.6" /><circle cx="362" cy="554" r="2.6" />
+    <!-- Both golden bridal mojaris beneath hem -->
+    <path d="M168 776 C174 769 194 769 202 778 C206 785 202 793 188 794 C172 795 162 790 162 784 C162 780 165 778 168 776 Z" fill="#ebd2a6" />
+    <path d="M242 776 C250 769 270 769 278 778 C282 785 276 793 262 794 C246 795 236 790 236 784 C236 780 239 778 242 776 Z" fill="#e4c895" />
+
+    <!-- Crimson Bridal Lehenga Skirt (structured A-line kalidar drape) -->
+    <path d="M188 452 C210 458 234 458 256 452 C288 552 316 664 328 772 C272 788 172 788 112 770 C130 660 156 550 188 452 Z"
+          fill="url(#wdRed)" />
+    <path d="M196 455 C172 554 148 660 128 774 L164 780 C180 668 198 560 212 457 Z" fill="url(#wdRedFold)" />
+    <path d="M222 457 C222 564 222 672 222 784 L256 782 C250 672 242 564 234 457 Z" fill="url(#wdRedFold)" opacity="0.65" />
+    <path d="M244 455 C266 556 286 660 302 776 L326 770 C310 660 284 554 254 453 Z" fill="url(#wdRedFold)" />
+
+    <!-- Real IMG_1974.HEIC vertical gold floral stripe panels following 3D curve! -->
+    <g fill="none" stroke="url(#wdGold)" stroke-width="1.5" opacity="0.82">
+      <path d="M194 458 C172 544 150 628 130 714" stroke-dasharray="6 4" />
+      <path d="M208 458 C196 544 184 630 174 716" stroke-dasharray="6 4" />
+      <path d="M222 458 L222 718" stroke-dasharray="6 4" />
+      <path d="M236 458 C248 544 260 630 270 716" stroke-dasharray="6 4" />
+      <path d="M248 458 C272 544 294 628 310 714" stroke-dasharray="6 4" />
     </g>
 
-    <!-- Front bridal dupatta sash -->
-    <path d="M284 476 C318 524 358 574 396 620 L380 636 C340 590 298 540 270 492 Z" fill="#a82233" stroke="url(#wGold)" stroke-width="2" />
+    <!-- Ornate wide gold elephant-and-arch border band along hem -->
+    <path d="M124 712 C180 726 266 726 318 712 L326 766 C268 782 174 782 114 766 Z" fill="#a81d2e" />
+    <path d="M124 712 C180 726 266 726 318 712" fill="none" stroke="url(#wdGold)" stroke-width="4" />
+    <path d="M114 766 C174 782 268 782 326 766" fill="none" stroke="url(#wdGold)" stroke-width="4" />
+    <!-- Delicate miniature gold archways & elephants -->
+    <g fill="none" stroke="url(#wdGold)" stroke-width="1.1" opacity="0.78">
+      <path d="M140 766 L140 734 Q162 720 184 734 L184 768" />
+      <path d="M198 768 L198 736 Q220 722 242 736 L242 768" />
+      <path d="M256 768 L256 734 Q278 720 300 734 L300 766" />
+    </g>
+    <g fill="url(#wdGold)">
+      <!-- Three stylized Pichwai procession elephants with gracefully raised trunks -->
+      <path d="M150 755 C150 744 166 742 172 749 C174 751 174 756 172 762 L168 762 L168 756 L160 756 L160 762 L156 762 L156 755 C152 756 146 754 146 748 C146 745 148 744 149 746 C149 749 150 751 153 751 Z" />
+      <path d="M208 757 C208 746 224 744 230 751 C232 753 232 758 230 764 L226 764 L226 758 L218 758 L218 764 L214 764 L214 757 C210 758 204 756 204 750 C204 747 206 746 207 748 C207 751 208 753 211 753 Z" />
+      <path d="M266 755 C266 744 282 742 288 749 C290 751 290 756 288 762 L284 762 L284 756 L276 756 L276 762 L272 762 L272 755 C268 756 262 754 262 748 C262 745 264 744 265 746 C265 749 266 751 269 751 Z" />
+    </g>
 
-    <!-- Mrunal arm reaching center to hold Mrinal's hand -->
-    <path d="M368 486 C400 536 420 578 446 614 L424 628 C396 592 376 548 354 504 Z" fill="#ce9672" stroke="#4a3321" stroke-width="1.5" />
-    <!-- Red & gold bridal bangles -->
-    <circle cx="426" cy="596" r="10" fill="none" stroke="#9e2434" stroke-width="4" />
-    <circle cx="420" cy="586" r="10" fill="none" stroke="#ebd08c" stroke-width="3" />
+    <!-- Soft waist midriff + gold kamarband waistband -->
+    <path d="M190 424 L252 424 L256 454 C232 460 210 460 188 454 Z" fill="url(#wdSkin)" />
+    <path d="M190 424 L252 424 L253 431 C232 436 210 436 189 431 Z" fill="#9f603e" opacity="0.34" />
+    <path d="M186 446 C208 453 234 453 257 446 L259 462 C234 469 208 469 184 462 Z" fill="url(#wdGold)" />
 
-    <!-- Mrunal's Neck, Gold Bridal Necklace & Warm Likeness Face -->
-    <rect x="318" y="434" width="24" height="36" rx="10" fill="#bf8764" stroke="#4a3321" stroke-width="1.4" />
-    <path d="M306 462 Q330 490 356 462" fill="none" stroke="url(#wGold)" stroke-width="6.5" stroke-linecap="round" />
-    <ellipse cx="332" cy="404" rx="34" ry="40" fill="#cf9874" stroke="#4a3321" stroke-width="1.8" />
-    <ellipse cx="314" cy="412" rx="7" ry="4" fill="#d97b76" opacity="0.34" />
-    <ellipse cx="352" cy="412" rx="7" ry="4" fill="#d97b76" opacity="0.34" />
-    <!-- Almond eyes & joyful smile (NO glasses!) -->
-    <path d="M312 391 Q322 385 330 390" fill="none" stroke="#221717" stroke-width="2.4" stroke-linecap="round" />
-    <path d="M338 390 Q347 385 357 391" fill="none" stroke="#221717" stroke-width="2.4" stroke-linecap="round" />
-    <ellipse cx="322" cy="399" rx="4.4" ry="3.2" fill="#201515" />
-    <ellipse cx="347" cy="399" rx="4.4" ry="3.2" fill="#201515" />
-    <circle cx="323.2" cy="397.8" r="1.2" fill="#fff" />
-    <circle cx="348.2" cy="397.8" r="1.2" fill="#fff" />
-    <path d="M334 398 C336 407 338 412 333 415" fill="none" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" />
-    <path d="M317 421 Q334 437 351 421 Q334 425 317 421 Z" fill="#fffaf3" stroke="#852635" stroke-width="1.7" />
-    <!-- Parted wavy hair + maang tikka + bindi -->
-    <path d="M296 408 C290 368 316 354 334 358 C356 354 374 372 368 406 C360 382 346 372 333 370 C320 372 304 382 296 408 Z" fill="#1d1414" stroke="#4a3321" stroke-width="1.4" />
-    <circle cx="334" cy="372" r="4" fill="#ebd08c" stroke="#4a3321" stroke-width="1" />
-    <circle cx="334" cy="383" r="2.2" fill="#9e333e" />
-    <circle cx="297" cy="416" r="5" fill="#ebd08c" stroke="#4a3321" stroke-width="1.1" />
-    <circle cx="367" cy="416" r="5" fill="#ebd08c" stroke="#4a3321" stroke-width="1.1" />
+    <!-- Scalloped crimson bridal choli bodice -->
+    <path d="M178 352 C196 342 246 342 264 352 L254 426 C232 432 210 432 190 426 Z" fill="url(#wdRed)" />
+    <path d="M198 346 C208 364 216 366 220 360 C224 366 232 364 242 346 Z" fill="url(#wdSkin)" />
+    <path d="M198 346 C208 364 216 366 220 360 C224 366 232 364 242 346" fill="none" stroke="url(#wdGold)" stroke-width="1.8" />
+    <path d="M190 422 C210 428 232 428 254 422" fill="none" stroke="url(#wdGold)" stroke-width="2.4" />
+    <!-- Diagonal front bridal red dupatta sash -->
+    <path d="M182 350 C208 394 238 436 268 470 L254 482 C222 446 192 404 170 362 Z" fill="#a81f30" opacity="0.92" />
+    <path d="M182 350 C208 394 238 436 268 470 M254 482 C222 446 192 404 170 362" fill="none" stroke="url(#wdGold)" stroke-width="1.5" />
 
-    <!-- Mrunal Marigold & White Rose Varmala -->
-    <path d="M300 458 C296 548 318 618 334 646 C352 618 372 548 368 458" fill="none" stroke="#e48b26" stroke-width="18" stroke-linecap="round" />
-    <path d="M300 458 C296 548 318 618 334 646 C352 618 372 548 368 458" fill="none" stroke="#4a3321" stroke-width="1.2" stroke-dasharray="14 2" />
-    <g fill="#fff8ec" stroke="#4a3321" stroke-width="0.9">
-      <circle cx="302" cy="500" r="8" /><circle cx="366" cy="500" r="8" />
-      <circle cx="314" cy="574" r="8" /><circle cx="354" cy="574" r="8" />
-      <circle cx="334" cy="650" r="10" fill="#e48b26" />
+    <!-- MRUNAL LEFT ARM (outer — graceful bend resting gently atop her hip with red bridal chooda!) -->
+    <g id="mrunal-wedding-left-arm">
+      <path d="M184 352 C166 352 154 368 148 396 L142 428 C140 442 146 454 162 464 L186 476 L192 460 L170 448 C162 442 160 434 162 424 L168 394 C172 378 178 368 186 362 Z"
+            fill="url(#wdSkin)" />
+      <!-- Bridal crimson cap sleeve -->
+      <path d="M184 350 C166 348 152 364 146 392 L170 398 C176 380 182 368 188 358 Z" fill="url(#wdRed)" />
+      <path d="M146 392 L170 398" fill="none" stroke="url(#wdGold)" stroke-width="2.2" />
+      <!-- Stacked Sindoor-red & gold bridal chooda bangles -->
+      <line x1="176" y1="452" x2="170" y2="468" stroke="#9e2434" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="181" y1="454" x2="175" y2="470" stroke="url(#wdGold)" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="186" y1="456" x2="180" y2="472" stroke="#9e2434" stroke-width="3" stroke-linecap="round" />
+      <!-- Delicate sculpted hand resting gracefully against waist/sash -->
+      <path d="M186 462 C194 462 204 466 210 472 C214 476 212 480 206 478 L198 474 L208 482 C212 486 208 489 203 486 L194 480 L202 488 C205 491 201 493 197 490 L186 478 Z"
+            fill="url(#wdSkin)" />
+    </g>
+
+    <!-- MRUNAL RIGHT ARM (inner — warmly reaching center to clasp Mrinal's hand!) -->
+    <g id="mrunal-wedding-right-arm">
+      <path d="M258 352 C274 352 284 366 290 394 L298 426 C302 442 308 456 318 468 L302 478 C290 462 284 446 278 428 L270 396 C266 378 260 368 254 362 Z"
+            fill="url(#wdSkin)" />
+      <path d="M256 350 C274 348 286 364 292 390 L268 398 C264 380 258 368 252 358 Z" fill="url(#wdRed)" />
+      <path d="M268 398 L292 390" fill="none" stroke="url(#wdGold)" stroke-width="2.2" />
+      <!-- Red & gold bridal chooda bangles -->
+      <line x1="294" y1="456" x2="309" y2="448" stroke="#9e2434" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="297" y1="461" x2="312" y2="453" stroke="url(#wdGold)" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="300" y1="466" x2="315" y2="458" stroke="#9e2434" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    <!-- Neck + delicate kundan bridal necklace -->
+    <path d="M208 306 L232 306 L233 344 C226 352 214 352 207 344 Z" fill="url(#wdSkin)" />
+    <path d="M208 308 C216 322 226 322 232 308 L232 322 C224 328 216 328 208 322 Z" fill="#a76947" opacity="0.34" />
+    <path d="M198 338 Q220 358 242 338" fill="none" stroke="url(#wdGold)" stroke-width="4.2" stroke-linecap="round" />
+    <circle cx="220" cy="350" r="3.4" fill="#9e2438" stroke="url(#wdGold)" stroke-width="1.2" />
+
+    <!-- Sculpted oval-heart likeness face of Mrunal (slight warm tilt toward Mrinal, NO glasses!) -->
+    <g transform="rotate(2.8 220 272)">
+      <ellipse cx="184" cy="274" rx="4.5" ry="9" fill="#cf936c" />
+      <ellipse cx="256" cy="274" rx="4.5" ry="9" fill="#c78a64" />
+      <circle cx="184" cy="288" r="5" fill="none" stroke="url(#wdGold)" stroke-width="2" />
+      <circle cx="184" cy="294" r="2.2" fill="#fffdf8" />
+      <circle cx="256" cy="288" r="5" fill="none" stroke="url(#wdGold)" stroke-width="2" />
+      <circle cx="256" cy="294" r="2.2" fill="#fffdf8" />
+      <path d="M187 266 C184 292 196 313 220 317 C244 313 256 292 253 266 C252 242 240 228 220 228 C200 228 188 242 187 266 Z" fill="url(#wdSkin)" />
+      <ellipse cx="200" cy="280" rx="8.5" ry="5" fill="#d9756c" opacity="0.28" />
+      <ellipse cx="240" cy="280" rx="8.5" ry="5" fill="#d9756c" opacity="0.28" />
+      <path d="M196 258 Q205 251 214 256" fill="none" stroke="#241918" stroke-width="2.1" stroke-linecap="round" />
+      <path d="M226 256 Q235 251 244 258" fill="none" stroke="#241918" stroke-width="2.1" stroke-linecap="round" />
+      <path d="M197 267 Q205 261 214 267 Q205 272 197 267 Z" fill="#fff9f2" />
+      <circle cx="205.5" cy="266.5" r="3.4" fill="#2c1d18" />
+      <circle cx="206.6" cy="265.4" r="1.1" fill="#ffffff" />
+      <path d="M196 267 Q205 260 214 267" fill="none" stroke="#1b1212" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M226 267 Q235 261 243 267 Q235 272 226 267 Z" fill="#fff9f2" />
+      <circle cx="234.5" cy="266.5" r="3.4" fill="#2c1d18" />
+      <circle cx="235.6" cy="265.4" r="1.1" fill="#ffffff" />
+      <path d="M226 267 Q235 260 244 267" fill="none" stroke="#1b1212" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M221 268 C223 275 223 279 220 282 C217 282 216 281 215 280" fill="none" stroke="#9e6547" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+      <!-- Graceful natural smile matched to real photo (narrower, softer lip contour, subtle corner dimples!) -->
+      <path d="M208 293.5 C212 291.8 216 291.2 220 292.4 C224 291.2 228 291.8 232 293.5 C229.5 299.2 225.2 301.2 220 301.2 C214.8 301.2 210.5 299.2 208 293.5 Z"
+            fill="#9b4c54" />
+      <path d="M210.2 294 C214.5 294.9 225.5 294.9 229.8 294 C228.4 297.4 224.8 298.6 220 298.6 C215.2 298.6 211.6 297.4 210.2 294 Z"
+            fill="#fbf6ef" />
+      <path d="M210.2 298.8 C215 301.8 225 301.8 229.8 298.8" fill="none" stroke="#b9666e" stroke-width="1.35" stroke-linecap="round" />
+      <path d="M206.2 292.8 Q207 294.4 208.2 294.6 M233.8 292.8 Q233 294.4 231.8 294.6" fill="none" stroke="#9e6547" stroke-width="0.7" opacity="0.48" stroke-linecap="round" />
+      <path d="M184 272 C180 240 200 222 224 222 C246 222 260 240 256 274 C250 252 240 240 224 234 C208 242 194 254 184 272 Z" fill="url(#wdHair)" />
+      <line x1="220" y1="224" x2="220" y2="241" stroke="url(#wdGold)" stroke-width="1.1" />
+      <circle cx="220" cy="242" r="3" fill="url(#wdGold)" />
+      <circle cx="220" cy="252" r="1.8" fill="#9e333e" />
+    </g>
+
+    <!-- Lush handcrafted marigold, mogra & rose VARMALA garland (overlapping blossoms, NOT a stroke!) -->
+    <g id="mrunal-varmala">
+      <g fill="#d97b1e">
+        <circle cx="196" cy="348" r="8" /><circle cx="193" cy="364" r="8.5" /><circle cx="193" cy="382" r="8.5" />
+        <circle cx="196" cy="400" r="8.5" /><circle cx="202" cy="418" r="8.5" /><circle cx="211" cy="434" r="8.5" />
+        <circle cx="220" cy="444" r="9.5" />
+        <circle cx="229" cy="434" r="8.5" /><circle cx="238" cy="418" r="8.5" /><circle cx="244" cy="400" r="8.5" />
+        <circle cx="247" cy="382" r="8.5" /><circle cx="247" cy="364" r="8.5" /><circle cx="244" cy="348" r="8" />
+      </g>
+      <g fill="#f4b342">
+        <circle cx="197" cy="348" r="5" /><circle cx="194" cy="364" r="5.2" /><circle cx="194" cy="382" r="5.2" />
+        <circle cx="197" cy="400" r="5.2" /><circle cx="203" cy="418" r="5.2" /><circle cx="212" cy="434" r="5.2" />
+        <circle cx="220" cy="444" r="6" />
+        <circle cx="228" cy="434" r="5.2" /><circle cx="237" cy="418" r="5.2" /><circle cx="243" cy="400" r="5.2" />
+        <circle cx="246" cy="382" r="5.2" /><circle cx="246" cy="364" r="5.2" /><circle cx="243" cy="348" r="5" />
+      </g>
+      <!-- Contrasting white mogra & crimson rose accent blooms -->
+      <circle cx="195" cy="373" r="6.5" fill="#fffaf0" /><circle cx="195" cy="373" r="2.2" fill="#e6b14a" />
+      <circle cx="245" cy="373" r="6.5" fill="#fffaf0" /><circle cx="245" cy="373" r="2.2" fill="#e6b14a" />
+      <circle cx="206" cy="426" r="6.2" fill="#9e2434" /><circle cx="234" cy="426" r="6.2" fill="#9e2434" />
+      <circle cx="220" cy="456" r="6.5" fill="#9e2434" /><circle cx="220" cy="462" r="3" fill="#fffaf0" />
     </g>
   </g>
 
-  <!-- ============== MRINAL (Right — REAL Onion-Pink Sherwani, Safa, Ruby Haar, Glasses & Beard!) ============== -->
+  <!-- ==================== MRINAL (Right · Real Onion-Pink Sherwani, Safa, Multi-Strand Ruby Haar) ==================== -->
   <g id="mrinal-wedding">
-    <!-- Cream Churidar Trousers -->
-    <path d="M510 738 L496 978 L544 978 L560 760 L578 978 L628 978 L614 736 Z" fill="#f3eadb" stroke="#4a3321" stroke-width="1.8" />
-    <!-- Blush-ivory Embroidered Mojari Shoes -->
-    <ellipse cx="508" cy="990" rx="34" ry="14" fill="#ecd6ce" stroke="#4a3321" stroke-width="1.5" />
-    <ellipse cx="606" cy="990" rx="34" ry="14" fill="#ecd6ce" stroke="#4a3321" stroke-width="1.5" />
+    <!-- Cream churidar trousers with subtle ankle gathers -->
+    <path d="M338 596 L334 772 L374 772 L392 612 L410 772 L450 772 L446 596 Z" fill="url(#wdIvory)" />
+    <path d="M335 748 Q354 753 373 748 M335 758 Q354 763 373 758 M411 748 Q430 753 449 748 M411 758 Q430 763 449 758"
+          fill="none" stroke="#c8b69b" stroke-width="1" />
+    <!-- Blush-ivory embroidered mojari shoes -->
+    <path d="M316 782 C320 772 346 768 372 770 L374 788 C362 794 328 796 314 790 Z" fill="#ebd5ce" />
+    <path d="M324 784 C340 779 356 779 368 782" fill="none" stroke="url(#wdGold)" stroke-width="1.3" />
+    <path d="M410 770 C436 768 462 772 466 782 L468 790 C454 796 420 794 408 788 Z" fill="#e4cac1" />
+    <path d="M414 782 C428 779 444 779 458 784" fill="none" stroke="url(#wdGold)" stroke-width="1.3" />
 
-    <!-- Real Soft Onion-Pink Heavily Embroidered Sherwani (from IMG_2044.HEIC!) -->
-    <path d="M484 422 C522 396 602 396 638 422 L668 824 C606 846 516 846 460 822 Z" fill="url(#wOnionSherwani)" stroke="#4a3321" stroke-width="2" />
-    <!-- Subtle onion-gold vertical zardozi border down front -->
-    <line x1="560" y1="418" x2="560" y2="836" stroke="#c89d4c" stroke-width="2.2" stroke-dasharray="6 7" />
-    <path d="M466 792 C526 814 598 814 662 792" fill="none" stroke="#c89d4c" stroke-width="6" />
-    <!-- Matching onion-pink embroidered stole draped gracefully around shoulders -->
-    <path d="M500 416 C482 520 478 656 498 784 L530 778 C514 654 516 526 530 420 Z" fill="#efd8d2" stroke="#c89d4c" stroke-width="1.8" />
-    <path d="M620 416 C638 520 642 656 622 784 L590 778 C606 654 604 526 590 420 Z" fill="#efd8d2" stroke="#c89d4c" stroke-width="1.8" />
-
-    <!-- Mrinal's right arm reaching center holding Mrunal's hand -->
-    <path d="M492 436 C468 504 456 558 442 612 L464 624 C480 572 496 516 518 456 Z" fill="url(#wOnionSherwani)" stroke="#4a3321" stroke-width="1.6" />
-    <!-- Joined hands center -->
-    <ellipse cx="442" cy="620" rx="22" ry="15" fill="#ce9672" stroke="#4a3321" stroke-width="1.6" />
-
-    <!-- Multi-strand Pearl & Deep Ruby-Red Beaded Haar Necklace (from real IMG_2044.HEIC!) -->
-    <path d="M524 422 C520 500 540 536 560 546 C580 536 600 500 596 422" fill="none" stroke="#fff9ee" stroke-width="6" stroke-dasharray="1 7" stroke-linecap="round" />
-    <path d="M518 424 C512 520 538 564 560 574 C582 564 608 520 602 424" fill="none" stroke="#9e2438" stroke-width="7" stroke-dasharray="1 8" stroke-linecap="round" />
-    <path d="M512 426 C504 538 534 590 560 602 C586 590 616 538 608 426" fill="none" stroke="#ebd08c" stroke-width="5" stroke-dasharray="1 7" stroke-linecap="round" />
-
-    <!-- Neck & Mrinal's Likeness Face -->
-    <rect x="544" y="366" width="32" height="44" rx="12" fill="#bd8562" stroke="#4a3321" stroke-width="1.5" />
-    <ellipse cx="560" cy="336" rx="38" ry="44" fill="#ce9672" stroke="#4a3321" stroke-width="1.9" />
-    <!-- Beard & mustache -->
-    <path d="M524 346 C526 378 546 386 560 386 C576 386 594 378 596 346 C590 362 580 370 560 370 C540 370 530 362 524 346 Z" fill="#231918" opacity="0.88" />
-    <path d="M542 352 Q560 346 578 352 Q560 356 542 352 Z" fill="#201616" />
-    <path d="M544 358 Q560 372 576 358 Q560 361 544 358 Z" fill="#fffaf3" stroke="#5b3430" stroke-width="1.5" />
-    <!-- Brows & eyes -->
-    <path d="M530 318 Q542 312 554 317" fill="none" stroke="#1e1515" stroke-width="3" stroke-linecap="round" />
-    <path d="M566 317 Q578 312 590 318" fill="none" stroke="#1e1515" stroke-width="3" stroke-linecap="round" />
-    <ellipse cx="543" cy="330" rx="4.2" ry="3.2" fill="#1b1212" />
-    <ellipse cx="577" cy="330" rx="4.2" ry="3.2" fill="#1b1212" />
-    <!-- SIGNATURE thick dark rectangular glasses -->
-    <g fill="rgba(220,235,245,0.16)" stroke="#171416" stroke-width="3.4">
-      <rect x="526" y="320" width="29" height="20" rx="4" />
-      <rect x="565" y="320" width="29" height="20" rx="4" />
-      <line x1="555" y1="329" x2="565" y2="329" stroke-width="3" />
-    </g>
-    <path d="M560 332 C559 341 558 344 563 347" fill="none" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" />
-
-    <!-- Onion-Pink/Cream Safa Turban with Jeweled Gold Kalgi Brooch (from IMG_2044.HEIC!) -->
-    <g id="safa">
-      <path d="M510 316 C496 274 522 246 560 248 C598 246 624 274 610 316 C590 302 532 302 510 316 Z" fill="#ebd6cf" stroke="#4a3321" stroke-width="1.9" />
-      <path d="M510 296 Q560 278 610 296" fill="none" stroke="#c89d4c" stroke-width="1.8" />
-      <path d="M518 274 Q560 256 604 274" fill="none" stroke="#c89d4c" stroke-width="1.5" />
-      <!-- Fan turra plume on left side of safa -->
-      <path d="M514 264 L490 222 C512 214 532 224 538 250 Z" fill="#f0ded8" stroke="#4a3321" stroke-width="1.6" />
-      <!-- Gold jeweled kalgi brooch -->
-      <path d="M560 242 L570 276 L560 292 L550 276 Z" fill="url(#wGold)" stroke="#4a3321" stroke-width="1.3" />
-      <circle cx="560" cy="272" r="5" fill="#9e2438" stroke="#4a3321" stroke-width="0.9" />
+    <!-- Onion-pink silk embroidered sherwani body (structured shoulders & graceful flare!) -->
+    <path d="M368 286 L416 286 C434 294 450 302 462 314 L466 626 C420 644 364 644 318 626 L322 314 C334 302 350 294 368 286 Z"
+          fill="url(#wdSherwani)" />
+    <path d="M326 314 C338 304 352 296 368 290 L368 634 C348 632 332 629 319 625 L326 314 Z" fill="url(#wdSherwaniShade)" />
+    <!-- Subtle mandarin collar & button placket -->
+    <path d="M368 278 Q392 269 416 278 L414 298 Q392 288 370 298 Z" fill="#e4c5bd" />
+    <path d="M368 278 Q392 269 416 278" fill="none" stroke="url(#wdGold)" stroke-width="1.8" />
+    <line x1="392" y1="296" x2="392" y2="638" stroke="#c89d4c" stroke-width="1.4" opacity="0.6" />
+    <path d="M320 606 C366 622 418 622 464 606" fill="none" stroke="url(#wdGold)" stroke-width="4" />
+    <path d="M320 598 C366 614 418 614 464 598" fill="none" stroke="#c89d4c" stroke-width="1" stroke-dasharray="2 6" opacity="0.8" />
+    <!-- Delicate tone-on-tone jacquard embroidery dots -->
+    <g fill="#c89d4c" opacity="0.34">
+      <circle cx="352" cy="480" r="2.2" /><circle cx="432" cy="480" r="2.2" />
+      <circle cx="348" cy="540" r="2.2" /><circle cx="436" cy="540" r="2.2" />
+      <circle cx="368" cy="566" r="2.2" /><circle cx="416" cy="566" r="2.2" />
     </g>
 
-    <!-- Mrinal Marigold & White Rose Varmala -->
-    <path d="M524 432 C522 544 542 630 560 660 C580 630 598 544 596 432" fill="none" stroke="#e48b26" stroke-width="18" stroke-linecap="round" />
-    <path d="M524 432 C522 544 542 630 560 660 C580 630 598 544 596 432" fill="none" stroke="#4a3321" stroke-width="1.2" stroke-dasharray="14 2" />
-    <g fill="#fff8ec" stroke="#4a3321" stroke-width="0.9">
-      <circle cx="526" cy="480" r="8" /><circle cx="594" cy="480" r="8" />
-      <circle cx="538" cy="566" r="8" /><circle cx="582" cy="566" r="8" />
-      <circle cx="560" cy="664" r="10" fill="#e48b26" />
+    <!-- Soft pleated onion-pink embroidered stole draped gracefully across both shoulders -->
+    <path d="M342 296 C332 384 328 486 340 584 L364 576 C354 484 356 388 364 292 Z" fill="url(#wdStole)" />
+    <path d="M442 296 C452 384 456 486 444 584 L420 576 C430 484 428 388 420 292 Z" fill="url(#wdStole)" />
+    <path d="M340 584 L364 576 M420 576 L444 584" fill="none" stroke="url(#wdGold)" stroke-width="3" />
+
+    <!-- Multi-strand ivory pearl & ruby-red kantha/haar necklace (matching IMG_2044.HEIC!) -->
+    <path d="M368 296 C364 352 378 380 392 388 C406 380 420 352 416 296" fill="none" stroke="#fff9ee" stroke-width="4.2" stroke-dasharray="1 6" stroke-linecap="round" />
+    <path d="M362 298 C358 370 376 404 392 412 C408 404 426 370 422 298" fill="none" stroke="#9e2438" stroke-width="5" stroke-dasharray="1 7" stroke-linecap="round" />
+    <path d="M356 300 C350 388 372 426 392 436 C412 426 434 388 428 300" fill="none" stroke="url(#wdGold)" stroke-width="3.2" stroke-dasharray="1 6" stroke-linecap="round" />
+
+    <!-- MRINAL RIGHT ARM (inner — natural sleeve bending to warmly clasp Mrunal's hand!) -->
+    <g id="mrinal-wedding-right-arm">
+      <path d="M332 308 C312 316 302 346 300 394 L298 428 C298 446 300 458 304 470 L324 464 C320 450 320 436 322 424 L328 382 C332 356 338 338 342 322 Z"
+            fill="url(#wdSherwani)" />
+      <!-- Gold-embroidered cuff -->
+      <path d="M302 464 L324 458 L326 466 L304 472 Z" fill="url(#wdGold)" />
+      <!-- Joined sculpted hands center! (clean fingers gently clasping Mrunal's hand!) -->
+      <path d="M298 470 C296 478 300 489 310 492 C320 494 328 486 326 476 C325 469 318 465 310 466 Z" fill="url(#wdSkin)" />
+      <path d="M304 478 Q312 474 320 480 M305 484 Q313 482 321 486" fill="none" stroke="#9e6445" stroke-width="0.9" opacity="0.6" stroke-linecap="round" />
+    </g>
+
+    <!-- MRINAL LEFT ARM (outer — tailored sherwani sleeve, gentle elbow bend, realistic open hand!) -->
+    <g id="mrinal-wedding-left-arm">
+      <path d="M454 308 C472 314 482 338 486 382 L488 420 C488 444 482 470 476 494 L454 490 C458 468 462 444 462 422 L458 382 C456 356 450 338 446 322 Z"
+            fill="url(#wdSherwani)" />
+      <path d="M462 406 C468 409 476 409 482 406" fill="none" stroke="#bf9b92" stroke-width="1" opacity="0.32" stroke-linecap="round" />
+      <!-- Gold-embroidered cuff -->
+      <path d="M454 488 L476 492 L474 500 L452 496 Z" fill="url(#wdGold)" />
+      <!-- Seamless relaxed sculpted hand with soft rounded palm, subtle thumb & tapered fingers -->
+      <path d="M454 496 C448 504 447 512 450 517 C452 520 455 519 456 514 C456 522 456 531 459 532 C462 532 462 525 462 518 C462 528 463 537 466 537 C469 537 469 528 469 518 C469 526 470 534 473 533 C476 532 476 520 476 510 C476 503 475 498 473 495 Z"
+            fill="url(#wdSkin)" />
+      <path d="M462 517 C462 522 462 527 462 530 M469 517 C469 522 469 526 469 529" fill="none" stroke="#9e6445" stroke-width="0.6" opacity="0.44" stroke-linecap="round" />
+    </g>
+
+    <!-- Neck -->
+    <path d="M376 244 L408 244 L410 286 C400 293 384 293 374 286 Z" fill="url(#wdSkin)" />
+    <path d="M376 248 C386 264 398 264 408 248 L408 264 C398 271 386 271 376 264 Z" fill="#a76947" opacity="0.34" />
+
+    <!-- Sculpted likeness face of Mrinal + Onion-pink Safa turban & ruby Kalgi! -->
+    <g transform="rotate(-1.2 392 212)">
+      <ellipse cx="352" cy="214" rx="5.5" ry="11" fill="#cf936c" />
+      <ellipse cx="432" cy="214" rx="5.5" ry="11" fill="#c78a64" />
+      <path d="M354 202 C352 234 366 258 392 262 C418 258 432 234 430 202 C430 174 414 158 392 158 C370 158 354 174 354 202 Z" fill="url(#wdSkin)" />
+      <path d="M355 216 C356 246 372 262 392 262 C412 262 428 246 429 216 C424 234 412 246 392 246 C372 246 360 234 355 216 Z" fill="#271d1b" opacity="0.72" />
+      <path d="M366 240 C374 256 382 260 392 260 C402 260 410 256 418 240 C410 247 402 249 392 249 C382 249 374 247 366 240 Z" fill="#1f1716" opacity="0.85" />
+      <path d="M375 231.5 C381 224.8 387.5 224.5 392 226.4 C396.5 224.5 403 224.8 409 231.5 C405.5 231.8 400 229.4 392 228.8 C384 229.4 378.5 231.8 375 231.5 Z" fill="#1f1716" />
+      <path d="M380.5 234.5 C385 233.2 399 233.2 403.5 234.5 C401.2 240 397 241.8 392 241.8 C387 241.8 382.8 240 380.5 234.5 Z" fill="#964e52" />
+      <path d="M382.4 235 C387 235.8 397 235.8 401.6 235 C400.2 238.1 396.8 239.2 392 239.2 C387.2 239.2 383.8 238.1 382.4 235 Z" fill="#fbf6ef" />
+      <path d="M382.8 239.6 C387 242.2 397 242.2 401.2 239.6" fill="none" stroke="#b3716f" stroke-width="1.15" opacity="0.72" stroke-linecap="round" />
+      <path d="M362 191 Q373 187 383 190" fill="none" stroke="#1f1615" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M401 190 Q411 187 422 191" fill="none" stroke="#1f1615" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M364 202 Q373 197 382 202 Q373 207 364 202 Z" fill="#fff9f2" />
+      <circle cx="373" cy="201.5" r="3.4" fill="#261915" />
+      <circle cx="374" cy="200.4" r="1.1" fill="#ffffff" />
+      <path d="M402 202 Q411 197 420 202 Q411 207 402 202 Z" fill="#fff9f2" />
+      <circle cx="411" cy="201.5" r="3.4" fill="#261915" />
+      <circle cx="412" cy="200.4" r="1.1" fill="#ffffff" />
+      <g>
+        <path d="M358 195 Q358 192 362 192 L383 192 Q387 192 387 196 L386 208 Q385 213 380 213 L364 213 Q359 213 358 208 Z"
+              fill="rgba(220,236,248,0.14)" stroke="#1b191b" stroke-width="2.5" />
+        <path d="M397 196 Q397 192 401 192 L422 192 Q426 192 426 195 L426 208 Q425 213 420 213 L404 213 Q399 213 398 208 Z"
+              fill="rgba(220,236,248,0.14)" stroke="#1b191b" stroke-width="2.5" />
+        <path d="M387 199 Q392 197 397 199" fill="none" stroke="#1b191b" stroke-width="2.3" />
+        <line x1="352" y1="197" x2="358" y2="197" stroke="#1b191b" stroke-width="2.1" />
+        <line x1="426" y1="197" x2="432" y2="197" stroke="#1b191b" stroke-width="2.1" />
+        <line x1="364" y1="195" x2="369" y2="207" stroke="#ffffff" stroke-width="1.3" opacity="0.28" stroke-linecap="round" />
+        <line x1="403" y1="195" x2="408" y2="207" stroke="#ffffff" stroke-width="1.3" opacity="0.28" stroke-linecap="round" />
+      </g>
+      <path d="M392 204 C392 213 392 217 394 219" fill="none" stroke="#9e6547" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
+
+      <!-- Sculpted layered onion-pink Safa turban with fan turra & jeweled Kalgi brooch -->
+      <g id="safa">
+        <!-- Fan-pleated turra rising gracefully behind crown -->
+        <path d="M358 144 L334 96 C356 84 378 92 384 126 Z" fill="#f3e1dc" />
+        <path d="M342 98 L368 134 M352 93 L374 130 M364 93 L379 128" fill="none" stroke="#d1afa6" stroke-width="1.2" opacity="0.7" />
+        <!-- Layered pleated safa wraps -->
+        <path d="M348 188 C338 148 360 118 392 120 C424 118 446 148 436 188 C422 178 408 176 392 176 C376 176 362 178 348 188 Z"
+              fill="#ebd4ce" />
+        <path d="M347 170 Q392 150 437 170 L435 184 Q392 164 349 184 Z" fill="#dfbfb7" opacity="0.55" />
+        <path d="M350 152 Q392 132 434 152" fill="none" stroke="url(#wdGold)" stroke-width="1.8" opacity="0.88" />
+        <path d="M348 172 Q392 152 436 172" fill="none" stroke="url(#wdGold)" stroke-width="1.5" opacity="0.82" />
+        <!-- Jeweled antique gold & ruby Kalgi brooch + subtle feather hint -->
+        <path d="M392 114 L401 148 L392 162 L383 148 Z" fill="url(#wdGold)" />
+        <circle cx="392" cy="144" r="4.2" fill="#9e2438" />
+        <circle cx="392" cy="144" r="1.4" fill="#fff0f2" opacity="0.7" />
+      </g>
+    </g>
+
+    <!-- Lush handcrafted marigold, mogra & rose VARMALA on Mrinal -->
+    <g id="mrinal-varmala">
+      <g fill="#d97b1e">
+        <circle cx="366" cy="306" r="8" /><circle cx="362" cy="326" r="8.5" /><circle cx="361" cy="348" r="8.5" />
+        <circle cx="363" cy="370" r="8.5" /><circle cx="367" cy="392" r="8.5" /><circle cx="372" cy="414" r="8.5" />
+        <circle cx="380" cy="434" r="8.5" /><circle cx="392" cy="448" r="10" />
+        <circle cx="404" cy="434" r="8.5" /><circle cx="412" cy="414" r="8.5" /><circle cx="417" cy="392" r="8.5" />
+        <circle cx="421" cy="370" r="8.5" /><circle cx="423" cy="348" r="8.5" /><circle cx="422" cy="326" r="8.5" />
+        <circle cx="418" cy="306" r="8" />
+      </g>
+      <g fill="#f4b342">
+        <circle cx="367" cy="306" r="5" /><circle cx="363" cy="326" r="5.2" /><circle cx="362" cy="348" r="5.2" />
+        <circle cx="364" cy="370" r="5.2" /><circle cx="368" cy="392" r="5.2" /><circle cx="373" cy="414" r="5.2" />
+        <circle cx="381" cy="434" r="5.2" /><circle cx="392" cy="448" r="6.2" />
+        <circle cx="403" cy="434" r="5.2" /><circle cx="411" cy="414" r="5.2" /><circle cx="416" cy="392" r="5.2" />
+        <circle cx="420" cy="370" r="5.2" /><circle cx="422" cy="348" r="5.2" /><circle cx="421" cy="326" r="5.2" />
+        <circle cx="417" cy="306" r="5" />
+      </g>
+      <circle cx="363" cy="337" r="6.5" fill="#fffaf0" /><circle cx="363" cy="337" r="2.2" fill="#e6b14a" />
+      <circle cx="421" cy="337" r="6.5" fill="#fffaf0" /><circle cx="421" cy="337" r="2.2" fill="#e6b14a" />
+      <circle cx="370" cy="404" r="6.4" fill="#9e2434" /><circle cx="414" cy="404" r="6.4" fill="#9e2434" />
+      <circle cx="392" cy="462" r="7" fill="#9e2434" /><circle cx="392" cy="469" r="3" fill="#fffaf0" />
     </g>
   </g>
 </svg>

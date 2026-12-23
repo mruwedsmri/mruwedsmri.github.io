@@ -51,8 +51,8 @@ function buildCinematicPaths(stops, isPortrait) {
     const forward = new THREE.Vector3(Math.sin(s.rotY), 0, Math.cos(s.rotY));
     const stageCenter = new THREE.Vector3(s.x, 0, s.z);
 
-    // Roomy portrait framing so all outer pillars, lamps & domes align symmetrically on 390px phones
-    const distOffset = isPortrait ? 18.2 : 14.0;
+    // Roomy framing so all outer pillars, lamps & dome finials keep crisp breathing room
+    const distOffset = isPortrait ? 18.2 : 15.6;
     const camY = isPortrait ? 3.2 : 3.2;
     const targetY = isPortrait ? 2.15 : 2.85;
 
@@ -76,15 +76,15 @@ function buildCinematicPaths(stops, isPortrait) {
       const dz = next.z - s.z;
       const len = segLen || 1;
       const bendDir = i % 2 === 0 ? -1 : 1;
-      const bendMag = 18 * bendDir;
+      const bendMag = 8.5 * bendDir;
       const perpX = (-dz / len) * bendMag;
       const perpZ = (dx / len) * bendMag;
 
-      const midCam = new THREE.Vector3(midX + perpX, camY + 0.9, midZ + perpZ + 7);
+      const midCam = new THREE.Vector3(midX + perpX, camY + 0.55, midZ + perpZ);
       const midLook = new THREE.Vector3(
-        midX + perpX * 0.35,
-        targetY + 0.12,
-        midZ + perpZ * 0.35 - 10,
+        midX + perpX * 0.45,
+        targetY + 0.08,
+        midZ + perpZ * 0.45,
       );
 
       camPoints.push(midCam);
@@ -160,7 +160,7 @@ export function initThreeExperience({
     isModalOpen,
   });
 
-  // Pointer raycasting + gentle desktop-only micro-parallax (disabled on mobile so venues stay locked dead-center!)
+  // Pointer raycasting + desktop micro-parallax (listens on window so #scroll-stage never blocks Archive clicks!)
   const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -169,37 +169,42 @@ export function initThreeExperience({
   let pointerMoved = false;
   let pointerDownPos = { x: 0, y: 0 };
 
+  function isHudOrScrollbarEvent(e) {
+    if (e.clientX >= window.innerWidth - 14) return true;
+    return Boolean(e.target?.closest?.('.hud-logo, .hud-controls, .scene-nav, .stage-caption, .modal-root, .entry-overlay'));
+  }
+
   function updatePointer(clientX, clientY) {
     pointer.x = (clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(clientY / window.innerHeight) * 2 + 1;
     if (hasFinePointer && !isPortrait) {
-      parallaxTarget.set(pointer.x * 0.38, pointer.y * 0.14);
+      parallaxTarget.set(pointer.x * 0.36, pointer.y * 0.12);
     } else {
       parallaxTarget.set(0, 0);
     }
   }
 
-  canvas.addEventListener('pointerdown', (e) => {
+  window.addEventListener('pointerdown', (e) => {
     pointerMoved = false;
     pointerDownPos = { x: e.clientX, y: e.clientY };
   });
 
-  canvas.addEventListener('pointermove', (e) => {
+  window.addEventListener('pointermove', (e) => {
     if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 8) {
       pointerMoved = true;
     }
-    if (isModalOpen()) {
-      canvas.style.cursor = 'default';
+    if (isModalOpen() || isHudOrScrollbarEvent(e)) {
       return;
     }
     updatePointer(e.clientX, e.clientY);
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(clickableMeshes, false);
-    canvas.style.cursor = hits.length > 0 ? 'pointer' : 'default';
+    const scrollStageEl = document.getElementById('scroll-stage');
+    if (scrollStageEl) scrollStageEl.style.cursor = hits.length > 0 ? 'pointer' : 'default';
   });
 
-  canvas.addEventListener('pointerup', (e) => {
-    if (pointerMoved || isModalOpen()) return;
+  window.addEventListener('pointerup', (e) => {
+    if (pointerMoved || isModalOpen() || isHudOrScrollbarEvent(e)) return;
     updatePointer(e.clientX, e.clientY);
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(clickableMeshes, false);
@@ -242,6 +247,7 @@ export function initThreeExperience({
   const clock = new THREE.Clock();
   const desiredPos = new THREE.Vector3();
   const desiredLook = new THREE.Vector3();
+  const forwardVec = new THREE.Vector3();
   const currentLook = lookCurve.getPointAt(0).clone();
   const prevTangent = cameraCurve.getTangentAt(0).clone();
   const currTangent = new THREE.Vector3();
@@ -268,36 +274,49 @@ export function initThreeExperience({
     lookCurve.getPointAt(Math.max(0, Math.min(1, lookU)), desiredLook);
     cameraCurve.getTangentAt(u, currTangent);
 
+    // True multi-layer parallax depth inside each venue hold zone:
+    // scrolling subtly shifts height & gently pushes camera closer while horizon lags behind!
+    const holdWeight = reducedMotion ? 0 : 1 - state.travelAmount;
+    const pOff = state.parallaxOffset || 0;
+    const parallaxLift = pOff * 0.36 * holdWeight;
+    const parallaxLookLift = -pOff * 0.1 * holdWeight;
+    const parallaxDolly = Math.cos(pOff * Math.PI * 0.5) * 0.28 * holdWeight;
+
     // Subtle scenic arc crest while crossing open water between stops
     const crestLift = reducedMotion ? 0 : Math.sin(state.travelAmount * Math.PI) * 0.48;
     const motionScale = reducedMotion ? 0 : (1 - state.travelAmount * 0.78);
     parallaxCurrent.lerp(parallaxTarget, 1 - Math.exp(-4.5 * dt));
 
-    // On portrait phones, keep horizontal center locked 100% pure (zero sideways sway!)
-    const swayX = isPortrait ? 0 : Math.sin(totalElapsed * 0.28) * 0.14;
-    desiredPos.x += (swayX + parallaxCurrent.x) * motionScale;
-    desiredPos.y += crestLift + (Math.sin(totalElapsed * 0.42) * 0.045 + parallaxCurrent.y) * motionScale;
+    // Apply dolly push-in along forward view direction
+    forwardVec.subVectors(desiredLook, desiredPos).normalize();
+    desiredPos.addScaledVector(forwardVec, parallaxDolly);
 
-    // Directly follow critically-damped spline (no sluggish double-easing lag!)
-    const camLambda = reducedMotion ? 20 : 12.5;
+    // On portrait phones, keep horizontal center locked 100% pure (zero sideways sway!)
+    const swayX = isPortrait ? 0 : Math.sin(totalElapsed * 0.28) * 0.12;
+    desiredPos.x += (swayX + parallaxCurrent.x) * motionScale;
+    desiredPos.y += crestLift + parallaxLift + (Math.sin(totalElapsed * 0.42) * 0.04 + parallaxCurrent.y) * motionScale;
+    desiredLook.y += parallaxLookLift;
+
+    // Crisp camera tracking following the smoothed native scroll rail
+    const camLambda = reducedMotion ? 32 : 20;
     const camFactor = 1 - Math.exp(-camLambda * dt);
     camera.position.lerp(desiredPos, camFactor);
     currentLook.lerp(desiredLook, camFactor);
     camera.lookAt(currentLook);
 
-    // Gentle shikara banking / roll proportional to curve turn rate × travel speed
+    // Whisper-subtle shikara banking roll proportional to turn rate × travel speed
     if (!reducedMotion) {
       const crossY = prevTangent.x * currTangent.z - prevTangent.z * currTangent.x;
       const targetBank = Math.max(
-        -0.028,
-        Math.min(0.028, crossY * state.velocityU * 36),
+        -0.012,
+        Math.min(0.012, crossY * state.velocityU * 14),
       );
-      currentBank += (targetBank - currentBank) * (1 - Math.exp(-5.2 * dt));
+      currentBank += (targetBank - currentBank) * (1 - Math.exp(-6.5 * dt));
       camera.rotation.z += currentBank;
       prevTangent.copy(currTangent);
     }
 
-    onTravel?.(state.travelAmount);
+    onTravel?.(state.travelAmount, pOff);
 
     env.blendAtmosphere(
       state.lowerStop.atmosphere,

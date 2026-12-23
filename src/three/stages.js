@@ -632,8 +632,8 @@ function buildSangeetStage({
       side: THREE.DoubleSide,
     }),
   );
-  coupleMesh.position.set(0, 2.6, 0.35);
-  coupleMesh.scale.set(3.2, 4.15, 1);
+  coupleMesh.position.set(0, 2.45, 0.35);
+  coupleMesh.scale.set(2.96, 4.15, 1);
   loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 4.15 });
   group.add(coupleMesh);
 
@@ -783,8 +783,8 @@ function buildWeddingStage({
       side: THREE.DoubleSide,
     }),
   );
-  coupleMesh.position.set(0, 3.16, 0.05);
-  coupleMesh.scale.set(3.0, 4.25, 1);
+  coupleMesh.position.set(0, 2.84, 0.05);
+  coupleMesh.scale.set(3.04, 4.25, 1);
   loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 4.25 });
   group.add(coupleMesh);
 
@@ -948,8 +948,8 @@ function buildReceptionStage({
       side: THREE.DoubleSide,
     }),
   );
-  coupleMesh.position.set(0, 2.65, 0.35);
-  coupleMesh.scale.set(2.9, 4.15, 1);
+  coupleMesh.position.set(0, 2.45, 0.35);
+  coupleMesh.scale.set(2.96, 4.15, 1);
   loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 4.15 });
   group.add(coupleMesh);
 

@@ -30,6 +30,7 @@ const musicController = setupAmbientAudio();
 
 const entryEl = document.getElementById('entry');
 const hudEl = document.getElementById('hud');
+const scrollStageEl = document.getElementById('scroll-stage');
 const hudMonogramImg = document.getElementById('hud-monogram-img');
 const navEl = document.getElementById('scene-nav');
 const mobileDotsEl = document.getElementById('mobile-dots');
@@ -93,11 +94,12 @@ function ensureExperience() {
           progressFill.style.width = `${Math.round(progress * 100)}%`;
           scrollCue.style.opacity = progress > 0.9 ? '0' : '1';
         },
-        onTravel: (travelAmount) => {
+        onTravel: (travelAmount, parallaxOffset = 0) => {
           const cap = document.getElementById('stage-caption');
           if (!cap) return;
-          const opacity = 1 - Math.max(0, Math.min(1, travelAmount * 1.15)) * 0.58;
-          const shiftY = travelAmount * 10;
+          const opacity = 1 - Math.max(0, Math.min(1, travelAmount * 1.15)) * 0.56;
+          // Crisp parallax lift: card softly glides vertically with scroll inside venue hold zone
+          const shiftY = travelAmount * 12 - parallaxOffset * 5;
           cap.style.opacity = opacity.toFixed(2);
           cap.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
         },
@@ -137,6 +139,7 @@ enterBtn.addEventListener('click', async () => {
 
   entryEl.classList.add('is-hidden');
   hudEl.hidden = false;
+  scrollStageEl.hidden = false;
   exp.setScrollEnabled(true);
   if (isArchiveMode) {
     const archiveIdx = exp.stops.findIndex((s) => s.id === 'archive');
@@ -147,6 +150,7 @@ enterBtn.addEventListener('click', async () => {
 document.getElementById('exit-btn').addEventListener('click', () => {
   entryEl.classList.remove('is-hidden');
   hudEl.hidden = true;
+  scrollStageEl.hidden = true;
   experience?.setScrollEnabled(false);
 });
 

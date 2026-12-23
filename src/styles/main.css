@@ -19,7 +19,49 @@ body {
   height: 100%;
   display: block;
   z-index: 1;
-  touch-action: none;
+  pointer-events: none;
+}
+
+/* Native Parallax Scroll Stage with bespoke Heirloom Pichwai gold-filament scrollbar */
+.scroll-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 157, 76, 0.72) transparent;
+}
+
+.scroll-stage::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-stage::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(220, 184, 108, 0.82), rgba(181, 135, 59, 0.92));
+  border-radius: 999px;
+  border: 1px solid rgba(252, 248, 240, 0.2);
+}
+
+.scroll-stage::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ebd08c, #c89d4c);
+}
+
+.scroll-stage::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.scroll-track {
+  width: 100%;
+  pointer-events: none;
 }
 
 .paper-grain {

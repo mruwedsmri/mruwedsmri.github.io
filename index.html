@@ -36,6 +36,11 @@
   <body>
     <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
+    <!-- Native Parallax Scroll Track (drives 3D camera & multi-layer parallax smoothly!) -->
+    <div id="scroll-stage" class="scroll-stage" aria-label="Scroll through celebration venues" hidden>
+      <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+    </div>
+
     <!-- Accessible static fallback (no WebGL / error) -->
     <main id="fallback-view" class="fallback-view" hidden></main>
 

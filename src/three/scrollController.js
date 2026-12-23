@@ -1,157 +1,137 @@
 /**
- * Seamless Spring-Inertia Scroll Controller (Arc-Length Parameterized).
+ * Native Parallax Scroll Controller with Smooth Venue Hold & Magnetic Snap.
  *
- * Designed like a luxury film camera rail:
- * - Zero dead dwell plateaus: every wheel tick or finger drag moves immediately.
- * - Real inertia & touch flick velocity tracking for natural iOS-like momentum.
- * - Critically-damped magnetic snap onto exact stop arc-length coordinates (`stopUs`),
- *   with zero overshoot and instant frictionless user override mid-glide.
+ * Uses a real scrollable container (`#scroll-stage` + `#scroll-track`) so desktop
+ * mouse wheels, laptop trackpads, Firefox line wheels, and iOS/Android touch inertia
+ * ALL run on the browser's genuine native scroll engine — zero fake wheel hijacking!
+ *
+ * Around every venue:
+ * - A smooth C¹ hold plateau (`PLATEAU = 0.13`) gently slows travel so each venue
+ *   stands majestically centered while subtle parallax dolly/vertical depth breathes.
+ * - Between plateaus, quintic smootherstep glides seamlessly across the lake.
+ * - When you pause scrolling right near a venue (`±18%` of a segment after `240ms`),
+ *   a gentle magnetic snap settles dead-center — canceled instantly on any new input
+ *   and never snapping you backward while scrolling continuously past.
  */
 export function createScrollController({ stops, stopUs, onStopChange, onProgress, isModalOpen }) {
   const stopCount = stops.length;
   const resolvedUs =
     Array.isArray(stopUs) && stopUs.length === stopCount
-      ? stopUs
+      ? [...stopUs]
       : stops.map((_, i) => (stopCount <= 1 ? 0 : i / (stopCount - 1)));
 
+  const scrollStage = document.getElementById('scroll-stage');
+  const scrollTrack = document.getElementById('scroll-track');
+
+  // Tuned section spacing: breezy effortless travel with generous parallax hold zones!
+  const getStepPx = () => {
+    const isNarrow = window.innerWidth < 760;
+    return Math.round(window.innerHeight * (isNarrow ? 0.82 : 0.90));
+  };
+
+  function layoutTrack() {
+    if (!scrollTrack || stopCount <= 1) return;
+    const stepPx = getStepPx();
+    // Exact height so maxScroll === (stopCount - 1) * stepPx (stop i sits at i * stepPx!)
+    scrollTrack.style.height = `${window.innerHeight + (stopCount - 1) * stepPx}px`;
+  }
+
+  layoutTrack();
+
+  let rawP = 0; // 0..1 normalized native scrollTop
+  let smoothP = 0; // Lenis-style inertial smoothed progress
   let currentU = resolvedUs[0] ?? 0;
-  let velocityU = 0; // u per second
-  let targetU = currentU;
-  let isUserInteracting = false;
-  let isSpringSnapping = false;
-  let isManualJump = false;
-  let activeIndex = -1;
+  let velocityU = 0;
+  let activeIndex = 0;
   let enabled = false;
 
-  let lastInputTime = 0;
-  let lastDir = 1;
-  let touchLastY = 0;
-  let touchLastTime = 0;
-  let touchVelSmooth = 0;
+  let snapTimer = 0;
+  let programScrollUntil = 0;
+  let isPointerDown = false;
+  let isTouching = false;
 
-  const WHEEL_SNAP_IDLE_MS = 210;
   const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
-  function findNearestIndex(u) {
-    let best = 0;
-    let bestDist = Infinity;
-    for (let i = 0; i < resolvedUs.length; i += 1) {
-      const d = Math.abs(resolvedUs[i] - u);
-      if (d < bestDist) {
-        bestDist = d;
-        best = i;
+  // Quintic C² smootherstep for ultra-velvet transitions
+  function smootherstep(t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
+
+  function getMaxScroll() {
+    if (!scrollStage) return 1;
+    return Math.max(1, scrollStage.scrollHeight - scrollStage.clientHeight);
+  }
+
+  function readRawProgress() {
+    if (!scrollStage) return 0;
+    return clamp(scrollStage.scrollTop / getMaxScroll(), 0, 1);
+  }
+
+  function cancelPendingSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = 0;
+  }
+
+  function scheduleMagneticSnap() {
+    cancelPendingSnap();
+    if (!enabled || isModalOpen() || isTouching || isPointerDown || !scrollStage) return;
+    if (performance.now() < programScrollUntil) return;
+
+    snapTimer = window.setTimeout(() => {
+      if (!enabled || isModalOpen() || isTouching || isPointerDown) return;
+      const segs = Math.max(1, stopCount - 1);
+      const exactIdx = readRawProgress() * segs;
+      const nearestIdx = clamp(Math.round(exactIdx), 0, stopCount - 1);
+      const dist = Math.abs(exactIdx - nearestIdx);
+
+      // Gentle magnetic settle ONLY when user pauses right near a venue (±16% of a segment)
+      if (dist > 0.004 && dist <= 0.16) {
+        const targetTop = nearestIdx * getStepPx();
+        programScrollUntil = performance.now() + 450;
+        scrollStage.scrollTo({ top: targetTop, behavior: 'smooth' });
       }
-    }
-    return best;
+    }, 260);
   }
 
-  /**
-   * Computes which stop the user *intended* to land on, factoring in
-   * current position AND scroll/flick velocity direction.
-   */
-  function pickIntentStop(u, vel) {
-    // Project slightly forward along inertia direction (gentle flick advances 1 stop cleanly)
-    const projected = clamp(u + vel * 0.28, 0, 1);
-    const nearest = findNearestIndex(u);
-    const projIdx = findNearestIndex(projected);
-
-    if (projIdx !== nearest) return projIdx;
-
-    // Gentle directional nudge when resting between two stops
-    if (Math.abs(vel) > 0.015) {
-      const step = vel > 0 ? 1 : -1;
-      const neighbor = clamp(nearest + step, 0, stopCount - 1);
-      if (neighbor !== nearest) {
-        const segLen = Math.abs(resolvedUs[neighbor] - resolvedUs[nearest]) || 0.001;
-        const progressToward = (u - resolvedUs[nearest]) * step / segLen;
-        if (progressToward > 0.16) return neighbor;
-      }
-    }
-    return nearest;
-  }
-
-  function releaseToSnap(extraVel = 0) {
-    isUserInteracting = false;
-    isManualJump = false;
-    velocityU = extraVel !== 0 ? extraVel : velocityU;
-    const intentIdx = pickIntentStop(currentU, velocityU);
-    targetU = resolvedUs[intentIdx];
-    isSpringSnapping = true;
-  }
-
-  function handleWheel(event) {
+  function handleNativeScroll() {
     if (!enabled || isModalOpen()) return;
-    event.preventDefault();
-
-    const now = performance.now();
-    lastInputTime = now;
-    isUserInteracting = true;
-    isSpringSnapping = false;
-    isManualJump = false;
-
-    // Differentiate gentle trackpad gestures vs notched mouse wheel clicks
-    const raw = event.deltaY;
-    const isTrackpad = Math.abs(raw) < 42;
-    const gain = isTrackpad ? 0.00052 : 0.00046;
-    const impulse = Math.sign(raw) * Math.min(Math.abs(raw), 180) * gain;
-
-    if (Math.abs(impulse) > 0.0001) {
-      lastDir = impulse > 0 ? 1 : -1;
-    }
-
-    // Immediate silky displacement + soft carry velocity
-    targetU = clamp(targetU + impulse, 0, 1);
-    velocityU = clamp(velocityU * 0.55 + impulse * 6.5, -0.55, 0.55);
+    rawP = readRawProgress();
+    scheduleMagneticSnap();
   }
 
-  function handleTouchStart(event) {
-    if (!enabled || isModalOpen() || event.touches.length === 0) return;
-    isUserInteracting = true;
-    isSpringSnapping = false;
-    isManualJump = false;
-    touchLastY = event.touches[0].clientY;
-    touchLastTime = performance.now();
-    touchVelSmooth = 0;
-    velocityU = 0;
-    targetU = currentU;
+  function handleUserInterrupt() {
+    cancelPendingSnap();
+    programScrollUntil = 0;
   }
 
-  function handleTouchMove(event) {
-    if (!enabled || isModalOpen() || event.touches.length === 0) return;
-    event.preventDefault();
-    const now = performance.now();
-    const y = event.touches[0].clientY;
-    const dy = touchLastY - y;
-    const dtMs = Math.max(8, now - touchLastTime);
-    touchLastY = y;
-    touchLastTime = now;
-    lastInputTime = now;
-
-    // Responsive 1:1 mobile feel scaled cleanly by viewport height
-    const deltaU = (dy / Math.max(520, window.innerHeight)) * 0.145;
-    if (Math.abs(deltaU) > 0.00005) {
-      lastDir = deltaU > 0 ? 1 : -1;
-    }
-    targetU = clamp(targetU + deltaU, 0, 1);
-
-    const instVel = deltaU / (dtMs / 1000);
-    touchVelSmooth = touchVelSmooth * 0.45 + instVel * 0.55;
+  function handleTouchStart() {
+    isTouching = true;
+    handleUserInterrupt();
   }
 
   function handleTouchEnd() {
-    if (!enabled || isModalOpen()) return;
-    const flickVel = clamp(touchVelSmooth, -0.65, 0.65);
-    releaseToSnap(flickVel);
+    isTouching = false;
+    scheduleMagneticSnap();
+  }
+
+  function handlePointerDown() {
+    isPointerDown = true;
+    handleUserInterrupt();
+  }
+
+  function handlePointerUp() {
+    isPointerDown = false;
+    scheduleMagneticSnap();
   }
 
   function handleKeyDown(event) {
     if (!enabled || isModalOpen()) return;
     if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') {
       event.preventDefault();
-      jumpToStop(Math.min(stopCount - 1, Math.max(0, activeIndex) + 1));
+      jumpToStop(activeIndex + 1);
     } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
       event.preventDefault();
-      jumpToStop(Math.max(0, activeIndex - 1));
+      jumpToStop(activeIndex - 1);
     } else if (event.key === 'Home') {
       event.preventDefault();
       jumpToStop(0);
@@ -161,86 +141,119 @@ export function createScrollController({ stops, stopUs, onStopChange, onProgress
     }
   }
 
-  const canvas = document.getElementById('webgl-canvas');
-  window.addEventListener('wheel', handleWheel, { passive: false });
-  canvas.addEventListener('touchstart', handleTouchStart, { passive: true });
-  canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
-  canvas.addEventListener('touchend', handleTouchEnd, { passive: true });
+  if (scrollStage) {
+    scrollStage.addEventListener('scroll', handleNativeScroll, { passive: true });
+    scrollStage.addEventListener('wheel', handleUserInterrupt, { passive: true });
+    scrollStage.addEventListener('touchstart', handleTouchStart, { passive: true });
+    scrollStage.addEventListener('touchend', handleTouchEnd, { passive: true });
+    scrollStage.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+    scrollStage.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+  }
   window.addEventListener('keydown', handleKeyDown);
 
-  function jumpToStop(index) {
+  function jumpToStop(index, { instant = false } = {}) {
     const clampedIdx = clamp(index, 0, stopCount - 1);
-    targetU = resolvedUs[clampedIdx];
-    isUserInteracting = false;
-    isSpringSnapping = true;
-    isManualJump = true;
+    cancelPendingSnap();
+    if (!scrollStage) return;
+    const targetTop = clampedIdx * getStepPx();
+    programScrollUntil = performance.now() + (instant ? 50 : 900);
+    scrollStage.scrollTo({ top: targetTop, behavior: instant ? 'auto' : 'smooth' });
+    rawP = clamp(targetTop / getMaxScroll(), 0, 1);
+    if (instant) {
+      smoothP = rawP;
+      currentU = resolvedUs[clampedIdx];
+      velocityU = 0;
+    }
   }
 
   function jumpNext() {
-    jumpToStop(Math.min(stopCount - 1, Math.max(0, activeIndex) + 1));
+    jumpToStop(activeIndex + 1);
   }
 
   function setEnabled(next) {
     enabled = next;
     if (!next) {
-      isUserInteracting = false;
-      isSpringSnapping = false;
+      cancelPendingSnap();
+      isTouching = false;
+      isPointerDown = false;
+    } else {
+      layoutTrack();
+      rawP = readRawProgress();
+      smoothP = rawP;
+      activeIndex = clamp(Math.round(rawP * Math.max(1, stopCount - 1)), 0, stopCount - 1);
+      onStopChange?.(activeIndex, stops[activeIndex]);
     }
   }
 
   function updateStopUs(nextStopUs) {
     if (!Array.isArray(nextStopUs) || nextStopUs.length !== stopCount) return;
-    const prevActive = Math.max(0, activeIndex);
     for (let i = 0; i < stopCount; i += 1) resolvedUs[i] = nextStopUs[i];
-    currentU = resolvedUs[prevActive];
-    targetU = currentU;
-    velocityU = 0;
+    layoutTrack();
+    rawP = readRawProgress();
+    smoothP = rawP;
+  }
+
+  /**
+   * Maps continuous linear scroll progress `p` (0..1) into:
+   * - `lowerIdx` / `upperIdx`
+   * - `easedT`: flat C¹ hold plateau around every stop, silky quintic glide between stops!
+   * - `parallaxOffset`: smooth signed `-1..+1` scroll offset within the nearest venue's hold zone
+   *   so background/sky/camera dolly/caption subtly breathe in multi-layer parallax!
+   */
+  const HOLD_FRAC = 0.14; // ~14% flat-shoulder hold leaving & entering each venue
+
+  function evaluateSegment(p) {
+    const segs = Math.max(1, stopCount - 1);
+    const scaled = clamp(p, 0, 1) * segs;
+    const lowerIdx = Math.min(segs - 1, Math.floor(scaled));
+    const upperIdx = Math.min(stopCount - 1, lowerIdx + 1);
+    const localRawT = clamp(scaled - lowerIdx, 0, 1);
+
+    let easedT;
+    if (localRawT <= HOLD_FRAC) {
+      // Gentle hold exiting lower stop (camera holds hero framing while parallax breathes!)
+      easedT = 0;
+    } else if (localRawT >= 1 - HOLD_FRAC) {
+      // Gentle hold arriving at upper stop
+      easedT = 1;
+    } else {
+      const remapped = (localRawT - HOLD_FRAC) / (1 - HOLD_FRAC * 2);
+      easedT = smootherstep(remapped);
+    }
+
+    const nearest = clamp(Math.round(scaled), 0, stopCount - 1);
+    // Smooth signed offset -1..+1 centered on nearest venue stop (active throughout hold zone!)
+    const signedDist = scaled - nearest; // ~ -0.5..+0.5
+    const parallaxOffset = clamp(signedDist / 0.22, -1, 1);
+    const distFromVenue = Math.abs(signedDist);
+    // 0 right on the venue or inside its gentle hold shoulder, ramps cleanly to 1 mid-lake
+    const travelAmount = clamp((distFromVenue - HOLD_FRAC * 0.72) / (0.44 - HOLD_FRAC * 0.72), 0, 1);
+
+    return { lowerIdx, upperIdx, easedT, nearest, parallaxOffset, travelAmount };
   }
 
   function update(dt) {
-    const now = performance.now();
-
-    // Auto-engage smooth magnetic detent once wheel settles
-    if (isUserInteracting && !isSpringSnapping && touchLastTime < lastInputTime) {
-      if (now - lastInputTime > WHEEL_SNAP_IDLE_MS) {
-        releaseToSnap(velocityU * 0.65);
-      }
+    // Keep reading native scrollTop directly in case momentum changed without waiting for RAF
+    if (enabled && !isModalOpen()) {
+      rawP = readRawProgress();
     }
 
-    // Critically damped second-order spring physics (zero overshoot, velvet stop!)
-    // Slightly looser spring during scenic jumps for graceful cinematic drift
-    const stiffness = isManualJump ? 18 : isSpringSnapping ? 24 : 58;
-    const damping = 2 * Math.sqrt(stiffness);
+    // Silky Lenis-style inertial damping (responsive to fingers, velvety on stepped mouse wheels!)
+    const lambda = isTouching ? 16 : 9.2;
+    const factor = 1 - Math.exp(-lambda * dt);
+    const prevP = smoothP;
+    smoothP += (rawP - smoothP) * factor;
+    if (Math.abs(rawP - smoothP) < 0.00015) smoothP = rawP;
 
-    const disp = currentU - targetU;
-    const springForce = -stiffness * disp;
-    const dampForce = -damping * velocityU;
-    velocityU += (springForce + dampForce) * dt;
-    currentU = clamp(currentU + velocityU * dt, 0, 1);
+    const { lowerIdx, upperIdx, easedT, nearest, parallaxOffset, travelAmount } =
+      evaluateSegment(smoothP);
 
-    if (isSpringSnapping && Math.abs(currentU - targetU) < 0.00025 && Math.abs(velocityU) < 0.0008) {
-      currentU = targetU;
-      velocityU = 0;
-      isSpringSnapping = false;
-      isManualJump = false;
-    }
+    const prevU = currentU;
+    currentU = resolvedUs[lowerIdx] + (resolvedUs[upperIdx] - resolvedUs[lowerIdx]) * easedT;
+    velocityU = dt > 0.0001 ? (currentU - prevU) / dt : 0;
 
-    onProgress?.(currentU);
-
-    // Find segment indices along resolvedUs for exact atmosphere blending
-    let lowerIdx = 0;
-    for (let i = 0; i < stopCount - 1; i += 1) {
-      if (currentU >= resolvedUs[i]) lowerIdx = i;
-    }
-    const upperIdx = Math.min(stopCount - 1, lowerIdx + 1);
-    const segSpan = Math.max(0.0001, resolvedUs[upperIdx] - resolvedUs[lowerIdx]);
-    const localT = clamp((currentU - resolvedUs[lowerIdx]) / segSpan, 0, 1);
-
-    // Distance to nearest stop in segment-normalized units -> smooth HUD travel fade!
-    const nearest = findNearestIndex(currentU);
-    const distToNearest = Math.abs(currentU - resolvedUs[nearest]);
-    const localHalfSpan = segSpan * 0.45;
-    const travelAmount = clamp(distToNearest / Math.max(0.015, localHalfSpan), 0, 1);
+    onProgress?.(smoothP);
 
     if (nearest !== activeIndex) {
       activeIndex = nearest;
@@ -248,16 +261,18 @@ export function createScrollController({ stops, stopUs, onStopChange, onProgress
     }
 
     return {
-      progress: currentU,
+      progress: smoothP,
       curveU: currentU,
       velocityU,
+      scrollVel: dt > 0.0001 ? (smoothP - prevP) / dt : 0,
       lowerStop: stops[lowerIdx],
       upperStop: stops[upperIdx],
-      localT,
+      localT: easedT,
       travelAmount,
+      parallaxOffset,
       activeIndex: nearest,
       isFocused: travelAmount < 0.14,
-      lastDir,
+      lastDir: velocityU >= 0 ? 1 : -1,
     };
   }
 

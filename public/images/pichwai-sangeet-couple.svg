@@ -1,199 +1,393 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 268 570 742" width="780" height="1040">
-<defs>
-    <radialGradient id="sSky" cx="50%" cy="38%" r="72%">
-      <stop offset="0%" stop-color="#223e50" />
-      <stop offset="65%" stop-color="#162936" />
-      <stop offset="100%" stop-color="#0e1b24" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Mrunal and Mrinal dancing at their Sangeet">
+  <defs>
+    <!-- Skin tones (warm wheatish matte gouache, soft radial dimension) -->
+    <linearGradient id="skBase" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#e3ad86" />
+      <stop offset="60%" stop-color="#d49870" />
+      <stop offset="100%" stop-color="#be7f5a" />
+    </linearGradient>
+    <linearGradient id="skShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b47451" />
+      <stop offset="100%" stop-color="#cb8d67" />
+    </linearGradient>
+    <!-- Mrunal pearl ivory lehenga -->
+    <linearGradient id="pearlSkirt" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#fffcf6" />
+      <stop offset="52%" stop-color="#f3eadb" />
+      <stop offset="100%" stop-color="#e0d0b8" />
+    </linearGradient>
+    <linearGradient id="pearlFold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ccb697" stop-opacity="0.46" />
+      <stop offset="50%" stop-color="#fffdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#c9b292" stop-opacity="0.34" />
+    </linearGradient>
+    <linearGradient id="pearlDupatta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.72" />
+      <stop offset="65%" stop-color="#efe2cd" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#dfd0b6" stop-opacity="0.28" />
+    </linearGradient>
+    <!-- Mrinal bluish-slate bandhgala -->
+    <linearGradient id="bandhBody" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#2c557d" />
+      <stop offset="50%" stop-color="#1e3d5d" />
+      <stop offset="100%" stop-color="#132942" />
+    </linearGradient>
+    <linearGradient id="bandhLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a6894" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#1e3d5d" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bandhSleeve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f5982" />
+      <stop offset="60%" stop-color="#1b3754" />
+      <stop offset="100%" stop-color="#112438" />
+    </linearGradient>
+    <linearGradient id="ivoryPant" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f7f0e4" />
+      <stop offset="65%" stop-color="#eadfce" />
+      <stop offset="100%" stop-color="#d8c8b1" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#a87c32" />
+      <stop offset="45%" stop-color="#e9cf8f" />
+      <stop offset="78%" stop-color="#c99c4a" />
+      <stop offset="100%" stop-color="#9e732d" />
+    </linearGradient>
+    <linearGradient id="hairDark" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2b2020" />
+      <stop offset="55%" stop-color="#181213" />
+      <stop offset="100%" stop-color="#0f0b0c" />
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0c1824" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0c1824" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="sPearl" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#fdf9f1" />
-      <stop offset="55%" stop-color="#efe6d5" />
-      <stop offset="100%" stop-color="#dccab0" />
-    </linearGradient>
-    <linearGradient id="sDupatta" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fcf6ea" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#e5d5bc" stop-opacity="0.34" />
-    </linearGradient>
-    <linearGradient id="sBlueBandh" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#285075" />
-      <stop offset="55%" stop-color="#1a3754" />
-      <stop offset="100%" stop-color="#102438" />
-    </linearGradient>
-    <linearGradient id="sGold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#b5873b" />
-      <stop offset="50%" stop-color="#ebd08c" />
-      <stop offset="100%" stop-color="#b5873b" />
-    </linearGradient>
-    <filter id="sPaperGrain" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" result="noise" />
-      <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.93  0 0 0 0 0.88  0 0 0 0.045 0" in="noise" />
-      <feBlend in="SourceGraphic" mode="normal" />
+    <filter id="softShade" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.5" />
     </filter>
-    <g id="marigold">
-      <circle r="15" fill="#d97f26" stroke="#4a3321" stroke-width="1.3" />
-      <circle r="10.5" fill="#e89a35" stroke="#b96318" stroke-width="1" stroke-dasharray="3 2.5" />
-      <circle r="5" fill="#f3b84d" />
-    </g>
-    <g id="lotusDrop">
-      <path d="M0 0 C-10 10 -12 24 0 34 C12 24 10 10 0 0 Z" fill="#e39ba4" stroke="#4a3321" stroke-width="1.2" />
-      <path d="M0 6 C-5 14 -6 22 0 28 C6 22 5 14 0 6 Z" fill="#f5d1d4" stroke="#4a3321" stroke-width="0.9" />
-      <path d="M-8 10 C-17 16 -14 28 -4 31" fill="#cf7f8d" stroke="#4a3321" stroke-width="1.1" />
-      <path d="M8 10 C17 16 14 28 4 31" fill="#cf7f8d" stroke="#4a3321" stroke-width="1.1" />
-    </g>
-    <g id="goldStar">
-      <path d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="#e5c377" />
-    </g>
-    <g id="brassBell">
-      <circle cx="0" cy="-6" r="3" fill="#c89d4c" stroke="#4a3321" stroke-width="1" />
-      <path d="M-4 -3 C-10 4 -10 15 -14 19 L14 19 C10 15 10 4 4 -3 Z" fill="url(#sGold)" stroke="#4a3321" stroke-width="1.3" />
-      <path d="M-14 19 L14 19" stroke="#4a3321" stroke-width="1.5" />
-      <circle cx="0" cy="21" r="3" fill="#9a6f28" stroke="#4a3321" stroke-width="1" />
-    </g>
   </defs>
-<!-- ============== MRUNAL & MRINAL — SANGEET (Dancing) ============== -->
-  <!-- Sheer Pearl Dupatta flowing behind Mrunal -->
-  <path d="M276 472 C192 518 134 612 106 720 C166 734 218 696 254 636 C272 586 286 528 296 480 Z" fill="url(#sDupatta)" stroke="#c89d4c" stroke-width="1.6" />
-  <path d="M126 706 C178 708 218 666 244 614" fill="none" stroke="#e5c377" stroke-width="1.2" stroke-dasharray="3 5" />
 
-  <!-- MRUNAL (Left — Pearl Ivory Lehenga, half a head shorter) -->
+  <!-- Soft grounded contact shadow beneath both figures -->
+  <ellipse cx="304" cy="796" rx="206" ry="18" fill="url(#floorShadow)" />
+
+  <!-- Sheer ivory organza dupatta billowing gracefully behind Mrunal -->
+  <path d="M180 356 C132 396 86 468 70 554 C96 576 130 562 152 522 C164 498 176 466 186 436 C198 402 204 378 206 360 Z"
+        fill="url(#pearlDupatta)" />
+  <path d="M74 552 C104 568 134 550 156 508" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+  <path d="M84 532 C110 544 134 530 154 496" fill="none" stroke="#c89d4c" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.65" />
+
+  <!-- ==================== MRUNAL (Left · Pearl Ivory Lehenga · Twirling Sangeet Pose) ==================== -->
   <g id="mrunal-sangeet">
-    <!-- Flowing lush wavy dark hair behind shoulders -->
-    <path d="M312 372 C264 398 242 468 260 546 C284 560 364 560 388 530 C406 474 394 404 352 372 Z" fill="#1d1414" stroke="#4a3321" stroke-width="1.5" />
-
-    <!-- Delicate feet & pearl mojari -->
-    <ellipse cx="294" cy="992" rx="26" ry="11" fill="#e5d4b7" stroke="#4a3321" stroke-width="1.4" />
-    <ellipse cx="364" cy="996" rx="26" ry="11" fill="#e5d4b7" stroke="#4a3321" stroke-width="1.4" />
-
-    <!-- Twirling Pearl Ivory Embroidered Lehenga -->
-    <path d="M294 606 L372 606 C428 730 486 856 502 952 C416 1004 236 1004 164 946 C204 844 252 722 294 606 Z" fill="url(#sPearl)" stroke="#4a3321" stroke-width="2" />
-    <!-- Vertical gold/pearl embroidery panels -->
-    <path d="M306 608 C272 728 232 848 194 958" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="4 5" />
-    <path d="M332 608 C326 736 318 860 314 982" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="4 5" />
-    <path d="M358 608 C382 732 406 856 426 972" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="4 5" />
-    <!-- Ornate pearl & antique gold border -->
-    <path d="M174 920 C252 968 416 968 494 924" fill="none" stroke="url(#sGold)" stroke-width="12" />
-    <path d="M174 920 C252 968 416 968 494 924" fill="none" stroke="#4a3321" stroke-width="1.2" />
-    <path d="M188 886 C262 928 404 928 480 888" fill="none" stroke="#c89d4c" stroke-width="2.2" stroke-dasharray="2 7" stroke-linecap="round" />
-    <!-- Scattered pearl butis -->
-    <g fill="#ffffff" stroke="#c89d4c" stroke-width="0.9">
-      <circle cx="272" cy="760" r="3.2" /><circle cx="332" cy="744" r="3.2" /><circle cx="394" cy="766" r="3.2" />
-      <circle cx="242" cy="832" r="3.6" /><circle cx="322" cy="824" r="3.6" /><circle cx="408" cy="836" r="3.6" />
-      <circle cx="290" cy="690" r="2.8" /><circle cx="366" cy="688" r="2.8" /><circle cx="442" cy="884" r="3.4" />
+    <!-- Long lush wavy black hair cascading over both shoulders (subtle layered strands!) -->
+    <path d="M182 246 C168 272 162 308 164 346 C165 372 160 392 168 412 C178 436 196 446 218 446 C244 446 266 436 274 410 C282 384 274 358 272 332 C270 296 262 260 246 240 C228 220 198 222 182 246 Z"
+          fill="url(#hairDark)" />
+    <!-- Subtle glossy hair wave depth strands -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M174 316 C168 348 172 384 185 416" stroke="#3c2f2d" stroke-width="1.8" opacity="0.38" />
+      <path d="M184 342 C180 370 184 402 196 426" stroke="#2d2322" stroke-width="1.3" opacity="0.45" />
+      <path d="M262 320 C268 350 264 384 251 412" stroke="#3c2f2d" stroke-width="1.7" opacity="0.34" />
+      <path d="M254 348 C256 376 250 402 240 422" stroke="#2d2322" stroke-width="1.2" opacity="0.4" />
     </g>
-    <!-- Waistband -->
-    <path d="M292 598 C318 608 348 608 374 598 L376 618 C348 628 318 628 290 618 Z" fill="url(#sGold)" stroke="#4a3321" stroke-width="1.4" />
 
-    <!-- Pearl embroidered choli blouse -->
-    <path d="M286 482 C308 468 354 468 378 484 L372 560 C346 572 316 572 292 560 Z" fill="url(#sPearl)" stroke="#4a3321" stroke-width="1.8" />
-    <path d="M296 544 C318 552 346 552 368 544" fill="none" stroke="#c89d4c" stroke-width="2.2" stroke-dasharray="3 4" />
-    <!-- Front draped pearl dupatta sash -->
-    <path d="M368 484 C338 530 296 578 264 616 L284 632 C322 592 360 546 382 496 Z" fill="#f7efe1" fill-opacity="0.92" stroke="#c89d4c" stroke-width="1.6" />
+    <!-- Both pearl-gold embroidered mojaris peeking naturally beneath hem -->
+    <path d="M168 776 C174 769 194 769 202 778 C206 785 202 793 188 794 C172 795 162 790 162 784 C162 780 165 778 168 776 Z" fill="#efe2c9" />
+    <path d="M166 786 C178 790 194 789 203 784" fill="none" stroke="url(#gold)" stroke-width="1.2" />
+    <path d="M242 776 C250 769 270 769 278 778 C282 785 276 793 262 794 C246 795 236 790 236 784 C236 780 239 778 242 776 Z" fill="#e9d8bc" />
+    <path d="M240 786 C252 790 268 789 277 784" fill="none" stroke="url(#gold)" stroke-width="1.2" />
 
-    <!-- Raised arm dancing up to meet Mrinal's hand -->
-    <path d="M368 492 C398 440 426 380 456 324 L478 338 C446 400 416 460 384 510 Z" fill="#c99370" stroke="#4a3321" stroke-width="1.5" />
-    <!-- Gold & pearl bangles -->
-    <circle cx="446" cy="364" r="10" fill="none" stroke="#ebd08c" stroke-width="4" />
-    <circle cx="439" cy="378" r="10" fill="none" stroke="#ffffff" stroke-width="3" />
-    <!-- Left arm curving gracefully down to hold skirt edge -->
-    <path d="M290 492 C248 534 226 576 248 614 L268 602 C252 574 268 540 306 508 Z" fill="#c99370" stroke="#4a3321" stroke-width="1.5" />
-    <ellipse cx="258" cy="614" rx="14" ry="12" fill="#c99370" stroke="#4a3321" stroke-width="1.3" />
+    <!-- Flowing kalidar pearl ivory lehenga skirt (natural asymmetrical swirl) -->
+    <path d="M185 452 C206 458 232 458 252 452 C282 544 316 654 334 756 C296 778 242 788 188 786 C140 784 96 768 68 748 C100 648 144 544 185 452 Z"
+          fill="url(#pearlSkirt)" />
+    <!-- Sculpted curved kalidar pleat shades -->
+    <path d="M192 455 C160 554 126 656 96 760 L132 772 C156 664 182 558 206 457 Z" fill="url(#pearlFold)" />
+    <path d="M214 457 C204 564 196 672 190 785 L228 784 C228 672 228 564 226 457 Z" fill="url(#pearlFold)" opacity="0.65" />
+    <path d="M236 456 C256 562 276 668 294 770 L324 760 C302 658 274 554 248 453 Z" fill="url(#pearlFold)" />
+    <!-- Delicate antique-gold gota seam lines following 3D fabric sweep -->
+    <g fill="none" stroke="#c89d4c" stroke-width="0.9" opacity="0.6">
+      <path d="M192 456 C162 556 128 656 100 756" />
+      <path d="M212 458 C196 562 184 670 174 780" />
+      <path d="M228 458 C236 564 246 670 256 778" />
+      <path d="M244 456 C272 556 296 656 318 756" />
+    </g>
+    <!-- Ornate pearl & antique gold scalloped hem border -->
+    <path d="M74 734 C132 764 268 770 330 740 L334 756 C268 786 130 780 68 748 Z" fill="url(#gold)" />
+    <path d="M84 714 C142 742 264 748 322 720" fill="none" stroke="#c89d4c" stroke-width="1.3" stroke-dasharray="2 6" stroke-linecap="round" opacity="0.85" />
+    <path d="M79 726 C138 754 264 760 326 730" fill="none" stroke="#fffdf7" stroke-width="1.1" stroke-dasharray="1.5 5" stroke-linecap="round" opacity="0.9" />
+    <!-- Scattered delicate pearl-and-gold buti florets -->
+    <g>
+      <circle cx="152" cy="602" r="2.6" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="206" cy="580" r="2.6" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="262" cy="608" r="2.6" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="132" cy="668" r="3" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="198" cy="656" r="3" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="272" cy="672" r="3" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="168" cy="532" r="2.2" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+      <circle cx="236" cy="526" r="2.2" fill="#fffdf8" stroke="#c89d4c" stroke-width="0.8" />
+    </g>
 
-    <!-- Neck & Warm likeness face of Mrunal (radiant wide smile, NO glasses) -->
-    <rect x="319" y="440" width="24" height="38" rx="10" fill="#bd8562" stroke="#4a3321" stroke-width="1.4" />
-    <!-- Pearl bridal choker -->
-    <path d="M312 466 Q331 482 350 466" fill="none" stroke="#ebd08c" stroke-width="5" />
-    <path d="M314 470 Q331 484 348 470" fill="none" stroke="#fffdf7" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round" />
+    <!-- Soft waist midriff + shadow from choli hem -->
+    <path d="M188 424 L248 424 L252 454 C230 460 206 460 185 454 Z" fill="url(#skBase)" />
+    <path d="M188 424 L248 424 L249 432 C228 437 208 437 187 432 Z" fill="#a76947" opacity="0.34" />
+    <!-- Sculpted gold embroidered waistband -->
+    <path d="M184 446 C206 453 230 453 253 446 L255 462 C230 469 206 469 182 462 Z" fill="url(#gold)" />
+    <path d="M185 454 C206 460 230 460 253 454" fill="none" stroke="#fff9ec" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.8" />
 
-    <ellipse cx="332" cy="410" rx="34" ry="40" fill="#cf9874" stroke="#4a3321" stroke-width="1.8" />
-    <!-- Soft rosy Pichwai blush cheeks -->
-    <ellipse cx="314" cy="418" rx="7" ry="4" fill="#d97b76" opacity="0.34" />
-    <ellipse cx="352" cy="418" rx="7" ry="4" fill="#d97b76" opacity="0.34" />
-    <!-- Expressive dark almond eyes & arched brows -->
-    <path d="M311 397 Q321 391 329 396" fill="none" stroke="#241818" stroke-width="2.4" stroke-linecap="round" />
-    <path d="M337 396 Q346 391 356 397" fill="none" stroke="#241818" stroke-width="2.4" stroke-linecap="round" />
-    <ellipse cx="321" cy="405" rx="4.5" ry="3.2" fill="#201515" />
-    <ellipse cx="346" cy="405" rx="4.5" ry="3.2" fill="#201515" />
-    <circle cx="322.2" cy="403.8" r="1.2" fill="#fff" />
-    <circle cx="347.2" cy="403.8" r="1.2" fill="#fff" />
-    <!-- Gentle sculpted nose -->
-    <path d="M334 404 C336 413 338 418 333 421" fill="none" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" />
-    <!-- Signature wide open happy smile -->
-    <path d="M317 427 Q334 443 351 427 Q334 431 317 427 Z" fill="#fffaf3" stroke="#7d2c36" stroke-width="1.8" />
-    <path d="M316 427 Q334 445 352 427" fill="none" stroke="#8f2d3a" stroke-width="1.6" />
-    <!-- Parted wavy dark hair framing face -->
-    <path d="M296 414 C290 374 316 360 334 364 C356 360 374 378 368 412 C360 388 346 378 333 376 C320 378 304 388 296 414 Z" fill="#1d1414" stroke="#4a3321" stroke-width="1.4" />
-    <!-- Tiny pearl maang tikka & bindi -->
-    <circle cx="334" cy="378" r="3.6" fill="#ebd08c" stroke="#4a3321" stroke-width="0.9" />
-    <circle cx="334" cy="389" r="2" fill="#9e333e" />
-    <!-- Jhumkas -->
-    <circle cx="297" cy="422" r="5" fill="#ebd08c" stroke="#4a3321" stroke-width="1.1" />
-    <circle cx="297" cy="428" r="2.8" fill="#ffffff" />
-    <circle cx="367" cy="422" r="5" fill="#ebd08c" stroke="#4a3321" stroke-width="1.1" />
-    <circle cx="367" cy="428" r="2.8" fill="#ffffff" />
+    <!-- Pearl embroidered choli bodice with sweetheart neckline -->
+    <path d="M174 352 C192 342 242 342 260 352 L250 426 C228 432 206 432 186 426 Z" fill="url(#pearlSkirt)" />
+    <path d="M196 346 C206 364 214 366 218 360 C222 366 230 364 240 346 Z" fill="url(#skBase)" />
+    <path d="M196 346 C206 364 214 366 218 360 C222 366 230 364 240 346" fill="none" stroke="url(#gold)" stroke-width="1.6" />
+    <path d="M186 423 C206 429 228 429 250 423" fill="none" stroke="url(#gold)" stroke-width="2.2" />
+    <path d="M188 416 C208 422 228 422 248 416" fill="none" stroke="#c89d4c" stroke-width="1" stroke-dasharray="2 4" opacity="0.7" />
+    <!-- Delicate diagonal sheer pearl dupatta sash across torso -->
+    <path d="M254 348 C230 384 202 420 176 452 L196 462 C226 428 250 392 266 356 Z"
+          fill="#fbf5ea" opacity="0.86" />
+    <path d="M254 348 C230 384 202 420 176 452 M196 462 C226 428 250 392 266 356"
+          fill="none" stroke="url(#gold)" stroke-width="1.3" opacity="0.9" />
+
+    <!-- MRUNAL LEFT ARM (outer arm — natural deltoid → elbow → forearm → wrist → sculpted hand holding dupatta/skirt edge!) -->
+    <g id="mrunal-sangeet-left-arm">
+      <!-- Natural curved arm -->
+      <path d="M180 352 C164 352 154 366 146 392 L134 428 C129 444 130 458 136 472 L144 494 L158 488 L152 464 C148 452 148 442 152 430 L166 394 C172 378 178 368 184 362 Z"
+            fill="url(#skBase)" />
+      <!-- Inner shadow along bicep/forearm edge -->
+      <path d="M166 394 C156 418 150 436 148 446 C149 456 153 466 158 488 L152 490 C145 466 142 454 144 440 C148 424 156 404 166 382 Z"
+            fill="#a76947" opacity="0.22" />
+      <!-- Tailored pearl short cap sleeve -->
+      <path d="M182 350 C164 348 152 362 144 388 L168 396 C174 378 180 366 186 358 Z" fill="url(#pearlSkirt)" />
+      <path d="M144 388 L168 396" fill="none" stroke="url(#gold)" stroke-width="2" />
+      <!-- Delicate pearl & gold bangles on slender wrist -->
+      <line x1="140" y1="477" x2="155" y2="472" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="142" y1="482" x2="157" y2="477" stroke="#fffdf7" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="144" y1="487" x2="159" y2="482" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round" />
+      <!-- Sculpted graceful hand with subtle thumb and curved tapered fingers pinching skirt -->
+      <path d="M144 493 C142 500 144 509 148 516 C150 520 153 520 153 515 L152 508 L156 520 C158 524 161 523 161 518 L158 506 L163 517 C165 520 168 519 167 514 L162 501 C166 504 170 506 171 503 C172 499 164 492 158 488 Z"
+            fill="url(#skBase)" />
+      <path d="M150 504 L152 513 M156 502 L158 515" fill="none" stroke="#9e6445" stroke-width="0.65" opacity="0.55" stroke-linecap="round" />
+    </g>
+
+    <!-- MRUNAL RIGHT ARM (graceful outward-bent elbow arching joyfully to clasp Mrinal's hand with open V window!) -->
+    <g id="mrunal-sangeet-right-arm">
+      <path d="M254 352 C268 342 276 322 278 296 L289 224 L303 226 L296 300 C294 332 278 358 258 370 Z"
+            fill="url(#skBase)" />
+      <!-- Short pearl choli cap sleeve -->
+      <path d="M252 348 C264 338 272 326 276 308 L294 316 C288 340 274 362 256 372 Z" fill="url(#pearlSkirt)" />
+      <path d="M276 308 L294 316" fill="none" stroke="url(#gold)" stroke-width="2" />
+      <!-- Bangles on raised slender wrist -->
+      <line x1="286" y1="244" x2="302" y2="246" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="285" y1="249" x2="301" y2="251" stroke="#fffdf7" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="285" y1="254" x2="301" y2="256" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    <!-- Graceful neck + chin cast shadow + delicate pearl choker -->
+    <path d="M206 306 L230 306 L231 344 C224 352 212 352 205 344 Z" fill="url(#skBase)" />
+    <path d="M206 308 C214 322 224 322 230 308 L230 322 C222 328 214 328 206 322 Z" fill="#a76947" opacity="0.34" />
+    <!-- Pearl & kundan choker -->
+    <path d="M198 338 Q218 352 238 338" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" />
+    <g fill="#fffdf8" stroke="#c89d4c" stroke-width="0.5">
+      <circle cx="204" cy="342" r="2.2" /><circle cx="211" cy="345" r="2.3" /><circle cx="218" cy="346" r="2.6" />
+      <circle cx="225" cy="345" r="2.3" /><circle cx="232" cy="342" r="2.2" />
+    </g>
+
+    <!-- Sculpted oval-heart likeness face of Mrunal (slight warm head tilt toward Mrinal, NO glasses!) -->
+    <g transform="rotate(3.5 218 272)">
+      <!-- Ears & pearl chandbali earrings -->
+      <ellipse cx="182" cy="274" rx="4.5" ry="9" fill="#cf936c" />
+      <ellipse cx="254" cy="274" rx="4.5" ry="9" fill="#c78a64" />
+      <circle cx="182" cy="288" r="5" fill="none" stroke="url(#gold)" stroke-width="2" />
+      <circle cx="182" cy="294" r="2.2" fill="#fffdf8" />
+      <circle cx="254" cy="288" r="5" fill="none" stroke="url(#gold)" stroke-width="2" />
+      <circle cx="254" cy="294" r="2.2" fill="#fffdf8" />
+      <!-- Face silhouette with soft full cheeks & tapered warm chin -->
+      <path d="M185 266 C182 292 194 313 218 317 C242 313 254 292 251 266 C250 242 238 228 218 228 C198 228 186 242 185 266 Z"
+            fill="url(#skBase)" />
+      <!-- Rosy warm cheek apples -->
+      <ellipse cx="198" cy="280" rx="8.5" ry="5" fill="#d9756c" opacity="0.28" />
+      <ellipse cx="238" cy="280" rx="8.5" ry="5" fill="#d9756c" opacity="0.28" />
+      <!-- Softly high-arched expressive brows (real photo likeness!) -->
+      <path d="M194 258 Q203 251 212 256" fill="none" stroke="#241918" stroke-width="2.1" stroke-linecap="round" />
+      <path d="M224 256 Q233 251 242 258" fill="none" stroke="#241918" stroke-width="2.1" stroke-linecap="round" />
+      <!-- Expressive warm almond eyes with upper lash curve & sclera -->
+      <path d="M195 267 Q203 261 212 267 Q203 272 195 267 Z" fill="#fff9f2" />
+      <circle cx="203.5" cy="266.5" r="3.4" fill="#2c1d18" />
+      <circle cx="204.6" cy="265.4" r="1.1" fill="#ffffff" />
+      <path d="M194 267 Q203 260 212 267" fill="none" stroke="#1b1212" stroke-width="1.8" stroke-linecap="round" />
+
+      <path d="M224 267 Q233 261 241 267 Q233 272 224 267 Z" fill="#fff9f2" />
+      <circle cx="232.5" cy="266.5" r="3.4" fill="#2c1d18" />
+      <circle cx="233.6" cy="265.4" r="1.1" fill="#ffffff" />
+      <path d="M224 267 Q233 260 242 267" fill="none" stroke="#1b1212" stroke-width="1.8" stroke-linecap="round" />
+
+      <!-- Softly modeled nose bridge & warm tip shadow -->
+      <path d="M219 268 C221 275 221 279 218 282 C215 282 214 281 213 280" fill="none" stroke="#9e6547" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+      <ellipse cx="218" cy="283" rx="4.5" ry="2" fill="#ba7d59" opacity="0.22" />
+
+      <!-- Graceful natural smile matched to real photo (narrower, softer lip contour, subtle corner dimples!) -->
+      <path d="M206 293.5 C210 291.8 214 291.2 218 292.4 C222 291.2 226 291.8 230 293.5 C227.5 299.2 223.2 301.2 218 301.2 C212.8 301.2 208.5 299.2 206 293.5 Z"
+            fill="#9b4c54" />
+      <path d="M208.2 294 C212.5 294.9 223.5 294.9 227.8 294 C226.4 297.4 222.8 298.6 218 298.6 C213.2 298.6 209.6 297.4 208.2 294 Z"
+            fill="#fbf6ef" />
+      <path d="M208.2 298.8 C213 301.8 223 301.8 227.8 298.8" fill="none" stroke="#b9666e" stroke-width="1.35" stroke-linecap="round" />
+      <path d="M204.2 292.8 Q205 294.4 206.2 294.6 M231.8 292.8 Q231 294.4 229.8 294.6" fill="none" stroke="#9e6547" stroke-width="0.7" opacity="0.48" stroke-linecap="round" />
+
+      <!-- Real side-swept parted black hair sweeping softly across forehead (subtle layered sheen!) -->
+      <path d="M182 272 C178 240 198 222 222 222 C244 222 258 240 254 274 C248 252 238 240 222 234 C206 242 192 254 182 272 Z"
+            fill="url(#hairDark)" />
+      <g fill="none" stroke="#3d302d" stroke-linecap="round" opacity="0.34">
+        <path d="M214 226 C202 232 192 243 186 258" stroke-width="1.4" />
+        <path d="M224 226 C236 232 246 242 251 256" stroke-width="1.3" />
+      </g>
+      <!-- Delicate pearl maang tikka & tiny sindoor bindi -->
+      <line x1="218" y1="224" x2="218" y2="241" stroke="url(#gold)" stroke-width="1.1" />
+      <circle cx="218" cy="242" r="2.8" fill="url(#gold)" />
+      <circle cx="218" cy="252" r="1.6" fill="#9e333e" />
+    </g>
   </g>
 
-  <!-- MRINAL (Right — Royal Blue Bandhgala, signature dark glasses, beard, taller) -->
+  <!-- ==================== MRINAL (Right · Bluish Bandhgala · Tailored Sangeet Pose) ==================== -->
   <g id="mrinal-sangeet">
-    <!-- Cream tailored trousers -->
-    <path d="M510 668 L488 972 L536 972 L558 742 L582 972 L630 972 L614 666 Z" fill="#f3ead9" stroke="#4a3321" stroke-width="1.8" />
-    <!-- Classic loafers -->
-    <path d="M466 984 C478 968 518 966 538 976 L536 996 L466 996 Z" fill="#1f1a1c" stroke="#4a3321" stroke-width="1.4" />
-    <path d="M578 982 C594 966 632 968 648 980 L646 996 L578 996 Z" fill="#1f1a1c" stroke="#4a3321" stroke-width="1.4" />
+    <!-- Tailored cream trousers with natural straight drape & center crease -->
+    <path d="M338 518 L328 770 L372 770 L392 586 L412 770 L456 770 L446 518 Z" fill="url(#ivoryPant)" />
+    <!-- Subtle inner trouser shadow between legs -->
+    <path d="M388 576 L372 770 L360 770 L378 576 Z" fill="#c7b59a" opacity="0.34" />
+    <line x1="354" y1="544" x2="350" y2="764" stroke="#cfc0a8" stroke-width="1.1" opacity="0.8" />
+    <line x1="428" y1="544" x2="432" y2="764" stroke="#cfc0a8" stroke-width="1.1" opacity="0.8" />
+    <!-- Both polished espresso dress loafers -->
+    <path d="M316 782 C320 772 346 768 370 770 L372 788 C362 794 328 796 314 790 C312 787 314 784 316 782 Z" fill="#231c1a" />
+    <path d="M326 782 C340 779 354 778 366 780" fill="none" stroke="#4d3d37" stroke-width="1.2" opacity="0.55" />
+    <path d="M412 770 C436 768 462 772 466 782 C468 784 470 787 468 790 C454 796 420 794 410 788 Z" fill="#1d1716" />
+    <path d="M416 780 C428 778 442 779 456 782" fill="none" stroke="#4d3d37" stroke-width="1.2" opacity="0.55" />
 
-    <!-- Right arm reaching up holding Mrunal's hand -->
-    <path d="M510 436 C494 390 480 358 468 328 L492 318 C508 354 522 392 536 426 Z" fill="url(#sBlueBandh)" stroke="#4a3321" stroke-width="1.7" />
-    <!-- Joined hands overhead -->
-    <ellipse cx="468" cy="322" rx="18" ry="13" transform="rotate(-14 468 322)" fill="#cc9470" stroke="#4a3321" stroke-width="1.5" />
-
-    <!-- Left arm curving warmly at side -->
-    <path d="M620 438 C660 492 666 560 634 612 L610 598 C634 556 628 504 598 456 Z" fill="url(#sBlueBandh)" stroke="#4a3321" stroke-width="1.7" />
-    <ellipse cx="622" cy="608" rx="13" ry="14" fill="#cc9470" stroke="#4a3321" stroke-width="1.4" />
-
-    <!-- Royal Bluish Peacock Bandhgala Jacket -->
-    <path d="M496 422 C528 400 600 400 628 424 L646 692 C596 716 530 716 488 690 Z" fill="url(#sBlueBandh)" stroke="#4a3321" stroke-width="2" />
-    <!-- Subtle gold bandhgala collar & buttons -->
-    <path d="M532 406 Q562 392 592 406 L588 426 Q562 414 536 426 Z" fill="#18334e" stroke="url(#sGold)" stroke-width="2.2" />
-    <line x1="562" y1="422" x2="562" y2="704" stroke="#ebd08c" stroke-width="1.8" stroke-opacity="0.7" />
-    <g fill="url(#sGold)" stroke="#4a3321" stroke-width="0.9">
-      <circle cx="562" cy="454" r="5" /><circle cx="562" cy="492" r="5" /><circle cx="562" cy="530" r="5" /><circle cx="562" cy="568" r="5" /><circle cx="562" cy="606" r="5" />
+    <!-- Tailored Bluish Bandhgala Jacket torso (shaped waist taper & sloped shoulders!) -->
+    <path d="M368 286 L416 286 C434 294 450 302 462 314 L452 438 C450 474 456 508 460 538 C416 550 368 550 324 538 C328 508 334 474 332 438 L322 314 C334 302 350 294 368 286 Z"
+          fill="url(#bandhBody)" />
+    <!-- Soft vertical side highlight for 3D tailored torso depth -->
+    <path d="M326 314 C338 304 352 296 368 290 L368 544 C350 543 336 541 325 537 C330 490 334 438 326 314 Z" fill="url(#bandhLight)" />
+    <!-- Crisp mandarin bandhgala collar with antique gold piping -->
+    <path d="M368 278 Q392 269 416 278 L414 298 Q392 288 370 298 Z" fill="#17324e" />
+    <path d="M368 278 Q392 269 416 278" fill="none" stroke="url(#gold)" stroke-width="2" />
+    <path d="M370 298 Q392 288 414 298" fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.7" />
+    <!-- Subtle center front placket & burnished antique gold buttons -->
+    <line x1="392" y1="294" x2="392" y2="546" stroke="#0f2236" stroke-width="1.5" opacity="0.7" />
+    <line x1="394" y1="294" x2="394" y2="546" stroke="#45719d" stroke-width="0.7" opacity="0.35" />
+    <g>
+      <circle cx="392" cy="322" r="3.6" fill="url(#gold)" />
+      <circle cx="392" cy="356" r="3.6" fill="url(#gold)" />
+      <circle cx="392" cy="390" r="3.6" fill="url(#gold)" />
+      <circle cx="392" cy="424" r="3.6" fill="url(#gold)" />
+      <circle cx="392" cy="458" r="3.6" fill="url(#gold)" />
     </g>
-    <!-- Gold & pearl pocket square -->
-    <path d="M588 486 L614 486 L604 466 Z" fill="#f3e8d2" stroke="#c89d4c" stroke-width="1.2" />
-    <line x1="586" y1="487" x2="616" y2="487" stroke="#c89d4c" stroke-width="2" />
-    <!-- Subtle cuff trim -->
-    <line x1="504" y1="684" x2="628" y2="684" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4 6" stroke-opacity="0.65" />
+    <!-- Tailored cream silk pocket square & subtle welt line -->
+    <path d="M416 364 L424 346 L432 352 L438 364 Z" fill="#f7f0e4" />
+    <line x1="412" y1="364" x2="442" y2="364" stroke="#0d1d2e" stroke-width="2.2" />
+    <line x1="412" y1="365.5" x2="442" y2="365.5" stroke="url(#gold)" stroke-width="0.9" opacity="0.75" />
 
-    <!-- Neck & Mrinal's authentic likeness (side-swept thick dark hair, beard, thick dark rectangular glasses) -->
-    <rect x="546" y="366" width="32" height="44" rx="12" fill="#bd8562" stroke="#4a3321" stroke-width="1.5" />
-    <ellipse cx="562" cy="336" rx="38" ry="44" fill="#ce9672" stroke="#4a3321" stroke-width="1.9" />
-    <!-- Ears -->
-    <ellipse cx="523" cy="338" rx="6" ry="11" fill="#c78d6a" stroke="#4a3321" stroke-width="1.3" />
-    <ellipse cx="601" cy="338" rx="6" ry="11" fill="#c78d6a" stroke="#4a3321" stroke-width="1.3" />
-    <!-- Thick neatly trimmed dark beard & mustache -->
-    <path d="M526 346 C528 378 548 386 562 386 C578 386 596 378 598 346 C592 362 582 370 562 370 C542 370 532 362 526 346 Z" fill="#231918" opacity="0.88" />
-    <path d="M544 352 Q562 346 580 352 Q562 356 544 352 Z" fill="#201616" />
-    <!-- Friendly happy open smile -->
-    <path d="M546 358 Q562 372 578 358 Q562 361 546 358 Z" fill="#fffaf3" stroke="#5b3430" stroke-width="1.5" />
-    <!-- Thick dark eyebrows -->
-    <path d="M532 318 Q544 312 556 317" fill="none" stroke="#1e1515" stroke-width="3" stroke-linecap="round" />
-    <path d="M568 317 Q580 312 592 318" fill="none" stroke="#1e1515" stroke-width="3" stroke-linecap="round" />
-    <!-- Eyes -->
-    <ellipse cx="545" cy="330" rx="4.2" ry="3.2" fill="#1b1212" />
-    <ellipse cx="579" cy="330" rx="4.2" ry="3.2" fill="#1b1212" />
-    <circle cx="546" cy="329" r="1.2" fill="#fff" />
-    <circle cx="580" cy="329" r="1.2" fill="#fff" />
-    <!-- SIGNATURE thick dark rectangular glasses -->
-    <g fill="rgba(220,235,245,0.16)" stroke="#171416" stroke-width="3.4">
-      <rect x="528" y="320" width="29" height="20" rx="4" />
-      <rect x="567" y="320" width="29" height="20" rx="4" />
-      <line x1="557" y1="329" x2="567" y2="329" stroke-width="3" />
-      <line x1="524" y1="326" x2="528" y2="326" stroke-width="2.6" />
-      <line x1="596" y1="326" x2="600" y2="326" stroke-width="2.6" />
+    <!-- MRINAL RIGHT ARM (smooth unbroken shoulder-to-wrist polygon + properly proportioned clasped hands!) -->
+    <g id="mrinal-sangeet-right-arm">
+      <path d="M322 316 C318 292 314 274 312 256 L305 224 L323 220 L336 254 C341 270 347 283 356 294 L322 316 Z"
+            fill="#284f76" />
+      <!-- Subtle soft sleeve crease at elbow -->
+      <path d="M316 266 C324 270 330 268 336 264" fill="none" stroke="#102133" stroke-width="1.2" opacity="0.4" stroke-linecap="round" />
+      <!-- Crisp peeking ivory shirt cuff tucked flush beneath sleeve & clasped hand -->
+      <path d="M305 224 L322 221 L321 217 L304 220 Z" fill="#faf4e8" />
+      <!-- Properly proportioned joined hands seated flush on both wrists (zero peeking cuff!) -->
+      <path d="M289 227 C287 220 290 210 297 207 C302 204 309 206 312 211 L306 226 C300 229 292 230 289 227 Z"
+            fill="#d99f77" />
+      <path d="M296 218 C296 211 302 206 310 207 C318 208 323 213 321 219 C318 223 310 226 302 225 C297 224 295 221 296 218 Z"
+            fill="url(#skBase)" />
+      <!-- Delicate knuckle/finger separation lines -->
+      <path d="M300 213 Q308 210 317 213 M299 218 Q307 215 316 218" fill="none" stroke="#9e6445" stroke-width="0.78" stroke-linecap="round" opacity="0.5" />
     </g>
-    <!-- Nose -->
-    <path d="M562 332 C561 341 560 344 565 347" fill="none" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" />
-    <!-- Signature thick dark side-swept hair -->
-    <path d="M521 324 C518 282 544 268 574 272 C598 275 608 294 602 324 C596 304 584 298 566 298 C544 298 532 302 521 324 Z" fill="#1b1414" stroke="#4a3321" stroke-width="1.5" />
-    <path d="M532 292 C548 282 572 282 590 294" fill="none" stroke="#3a2f2e" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- MRINAL LEFT ARM (outer tailored sleeve with natural relaxed elbow bend & proportional hand!) -->
+    <g id="mrinal-sangeet-left-arm">
+      <path d="M454 308 C472 314 482 338 486 380 L488 416 C488 438 482 464 476 488 L454 484 C458 462 462 440 462 418 L458 380 C456 356 450 338 446 322 Z"
+            fill="url(#bandhSleeve)" />
+      <path d="M462 400 C468 403 476 403 482 400" fill="none" stroke="#0f2133" stroke-width="1.1" opacity="0.32" stroke-linecap="round" />
+      <!-- Crisp peeking ivory shirt cuff -->
+      <path d="M454 482 L476 486 L474 494 L452 490 Z" fill="#faf4e8" />
+      <!-- Proportional relaxed sculpted hand with subtle inward thumb & slender tapered fingers -->
+      <path d="M456 490 C451 497 450 505 453 510 C455 512 457 511 458 507 C458 514 458 522 460 523 C463 523 463 517 463 511 C463 519 464 527 466 527 C469 527 469 519 469 511 C469 518 470 524 472 524 C474 523 475 512 475 503 C475 496 474 492 472 489 Z"
+            fill="url(#skBase)" />
+      <path d="M463 510 L463 520 M469 510 L469 519" fill="none" stroke="#9e6445" stroke-width="0.55" opacity="0.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Neck + subtle cast shadow -->
+    <path d="M376 244 L408 244 L410 286 C400 293 384 293 374 286 Z" fill="url(#skBase)" />
+    <path d="M376 248 C386 264 398 264 408 248 L408 264 C398 271 386 271 376 264 Z" fill="#a76947" opacity="0.34" />
+
+    <!-- Sculpted oval likeness face of Mrinal (glasses, neatly trimmed beard, diagonal swept hair!) -->
+    <g transform="rotate(-1.5 392 212)">
+      <!-- Ears -->
+      <ellipse cx="352" cy="214" rx="5.5" ry="11" fill="#cf936c" />
+      <ellipse cx="432" cy="214" rx="5.5" ry="11" fill="#c78a64" />
+      <!-- Face silhouette -->
+      <path d="M354 202 C352 234 366 258 392 262 C418 258 432 234 430 202 C430 174 414 158 392 158 C370 158 354 174 354 202 Z"
+            fill="url(#skBase)" />
+      <!-- Natural trimmed short boxed beard & stubble (light cheek fade, denser chin & mustache!) -->
+      <path d="M355 216 C356 246 372 262 392 262 C412 262 428 246 429 216 C424 234 412 246 392 246 C372 246 360 234 355 216 Z"
+            fill="#271d1b" opacity="0.72" />
+      <path d="M366 240 C374 256 382 260 392 260 C402 260 410 256 418 240 C410 247 402 249 392 249 C382 249 374 247 366 240 Z"
+            fill="#1f1716" opacity="0.85" />
+      <!-- Natural groomed mustache framing outer smile corners -->
+      <path d="M375 231.5 C381 224.8 387.5 224.5 392 226.4 C396.5 224.5 403 224.8 409 231.5 C405.5 231.8 400 229.4 392 228.8 C384 229.4 378.5 231.8 375 231.5 Z"
+            fill="#1f1716" />
+      <!-- Relaxed natural tooth smile matched to real photo (narrower & shallower!) -->
+      <path d="M380.5 234.5 C385 233.2 399 233.2 403.5 234.5 C401.2 240 397 241.8 392 241.8 C387 241.8 382.8 240 380.5 234.5 Z" fill="#964e52" />
+      <path d="M382.4 235 C387 235.8 397 235.8 401.6 235 C400.2 238.1 396.8 239.2 392 239.2 C387.2 239.2 383.8 238.1 382.4 235 Z" fill="#fbf6ef" />
+      <path d="M382.8 239.6 C387 242.2 397 242.2 401.2 239.6" fill="none" stroke="#b3716f" stroke-width="1.15" opacity="0.72" stroke-linecap="round" />
+
+      <!-- Expressive straight-soft eyebrows -->
+      <path d="M362 191 Q373 187 383 190" fill="none" stroke="#1f1615" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M401 190 Q411 187 422 191" fill="none" stroke="#1f1615" stroke-width="2.6" stroke-linecap="round" />
+      <!-- Warm almond eyes -->
+      <path d="M364 202 Q373 197 382 202 Q373 207 364 202 Z" fill="#fff9f2" />
+      <circle cx="373" cy="201.5" r="3.4" fill="#261915" />
+      <circle cx="374" cy="200.4" r="1.1" fill="#ffffff" />
+      <path d="M363 202 Q373 196 383 202" fill="none" stroke="#1b1212" stroke-width="1.6" stroke-linecap="round" />
+
+      <path d="M402 202 Q411 197 420 202 Q411 207 402 202 Z" fill="#fff9f2" />
+      <circle cx="411" cy="201.5" r="3.4" fill="#261915" />
+      <circle cx="412" cy="200.4" r="1.1" fill="#ffffff" />
+      <path d="M401 202 Q411 196 421 202" fill="none" stroke="#1b1212" stroke-width="1.6" stroke-linecap="round" />
+
+      <!-- Signature modern slightly rounded dark rectangular acetate glasses -->
+      <g>
+        <path d="M358 195 Q358 192 362 192 L383 192 Q387 192 387 196 L386 208 Q385 213 380 213 L364 213 Q359 213 358 208 Z"
+              fill="rgba(220,236,248,0.14)" stroke="#1b191b" stroke-width="2.5" />
+        <path d="M397 196 Q397 192 401 192 L422 192 Q426 192 426 195 L426 208 Q425 213 420 213 L404 213 Q399 213 398 208 Z"
+              fill="rgba(220,236,248,0.14)" stroke="#1b191b" stroke-width="2.5" />
+        <path d="M387 199 Q392 197 397 199" fill="none" stroke="#1b191b" stroke-width="2.3" />
+        <line x1="352" y1="197" x2="358" y2="197" stroke="#1b191b" stroke-width="2.1" />
+        <line x1="426" y1="197" x2="432" y2="197" stroke="#1b191b" stroke-width="2.1" />
+        <!-- Subtle crisp glass reflection gleam -->
+        <line x1="364" y1="195" x2="369" y2="207" stroke="#ffffff" stroke-width="1.3" opacity="0.28" stroke-linecap="round" />
+        <line x1="403" y1="195" x2="408" y2="207" stroke="#ffffff" stroke-width="1.3" opacity="0.28" stroke-linecap="round" />
+      </g>
+
+      <!-- Nose bridge & warm base shadow -->
+      <path d="M392 204 C392 213 392 217 394 219" fill="none" stroke="#9e6547" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
+      <ellipse cx="392" cy="220" rx="5.5" ry="2.2" fill="#ba7d59" opacity="0.24" />
+
+      <!-- Masculine tapered side-swept hair matched to real photo (slightly squared crown, subtle diagonal swoop & locks!) -->
+      <path d="M352 210 L351 190 C350 172 354 156 367 148 C380 140 400 139 415 144 C428 148 434 160 434 176 L433 210 L428 210 C427 194 425 184 419 178 C412 172 396 168 380 174 C370 178 362 184 356 192 L356 210 Z"
+            fill="url(#hairDark)" />
+      <!-- Subtle soft diagonal volume crest / side-swept fringe layering -->
+      <path d="M359 172 C372 158 394 152 421 158 C418 164 412 169 404 170 C390 170 374 174 360 185 C356 182 356 177 359 172 Z"
+            fill="#241c1b" opacity="0.62" />
+      <!-- Restrained subtle multi-tone hair lock strands flowing diagonally -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M362 160 C376 147 398 143 418 150" stroke="#473834" stroke-width="1.4" opacity="0.34" />
+        <path d="M357 170 C372 155 394 149 423 156" stroke="#3c2f2c" stroke-width="1.2" opacity="0.36" />
+        <path d="M368 171 C381 163 398 159 417 162" stroke="#4c3c37" stroke-width="1.05" opacity="0.28" />
+        <!-- Subtle vertical side-fade texture near temples -->
+        <path d="M423 160 C428 168 430 177 429 188" stroke="#3a2e2c" stroke-width="1" opacity="0.34" />
+        <path d="M354 185 C354 177 357 170 361 165" stroke="#3a2e2c" stroke-width="0.95" opacity="0.3" />
+        <path d="M380 144 C392 142 405 143 416 148" stroke="#52423c" stroke-width="1" opacity="0.24" />
+      </g>
+      <!-- Tiny feathered tuft at left-temple fringe corner (breaks helmet outline!) -->
+      <path d="M358 189 C362 183 367 179 374 176 L371 180 C366 183 362 186 359 191 Z" fill="#181213" />
+      <!-- Subtle crisp sideburn taper blending beside glasses arms -->
+      <path d="M353 196 L357 196 L356 212 L352 210 Z" fill="#1b1414" />
+      <path d="M427 196 L432 196 L432 210 L428 212 Z" fill="#1b1414" />
+    </g>
   </g>
 </svg>
