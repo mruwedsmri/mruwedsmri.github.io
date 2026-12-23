@@ -26,6 +26,7 @@ document.getElementById('entry-dates').textContent = isArchiveMode
   : SITE_CONFIG.couple.dateSummary;
 
 renderCrest();
+initPreloaderMask();
 const musicController = setupAmbientAudio();
 
 const entryEl = document.getElementById('entry');
@@ -35,9 +36,27 @@ const hudMonogramImg = document.getElementById('hud-monogram-img');
 const navEl = document.getElementById('scene-nav');
 const mobileDotsEl = document.getElementById('mobile-dots');
 const progressFill = document.getElementById('progress-fill');
+const desktopScrollbar = document.getElementById('desktop-scrollbar');
+const desktopScrollbarThumb = document.getElementById('desktop-scrollbar-thumb');
 const scrollCue = document.getElementById('scroll-cue');
+const swipeOnboarding = document.getElementById('swipe-onboarding');
+const swipeOnboardingText = document.getElementById('swipe-onboarding-text');
 const enterBtn = document.getElementById('enter-btn');
 const enterBtnLabel = document.getElementById('enter-btn-label');
+
+function updateOnboardingMode() {
+  if (!swipeOnboarding || !swipeOnboardingText) return;
+  const isMobileOrTouch =
+    window.matchMedia('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    window.innerWidth < 760;
+  swipeOnboarding.dataset.mode = isMobileOrTouch ? 'swipe' : 'scroll';
+  swipeOnboardingText.textContent = isMobileOrTouch
+    ? 'Swipe up to explore'
+    : 'Scroll down to explore';
+}
+updateOnboardingMode();
+window.addEventListener('resize', updateOnboardingMode);
 
 const entryRsvpBtn = document.getElementById('entry-rsvp-btn');
 const entryArchiveBtn = document.getElementById('entry-archive-btn');
@@ -91,8 +110,19 @@ function ensureExperience() {
         reducedMotion: prefersReducedMotion,
         onStopChange: updateCaptionAndNav,
         onProgress: (progress) => {
-          progressFill.style.width = `${Math.round(progress * 100)}%`;
+          const pct = Math.round(progress * 100);
+          progressFill.style.width = `${pct}%`;
           scrollCue.style.opacity = progress > 0.9 ? '0' : '1';
+          if (swipeOnboarding && progress > 0.025) {
+            swipeOnboarding.classList.add('is-dismissed');
+          }
+          if (desktopScrollbar && desktopScrollbarThumb) {
+            const trackH = desktopScrollbar.clientHeight;
+            const thumbH = desktopScrollbarThumb.offsetHeight || 34;
+            const maxTop = Math.max(0, trackH - thumbH);
+            desktopScrollbarThumb.style.transform = `translateY(${(progress * maxTop).toFixed(1)}px)`;
+            desktopScrollbar.setAttribute('aria-valuenow', String(pct));
+          }
         },
         onTravel: (travelAmount, parallaxOffset = 0) => {
           const cap = document.getElementById('stage-caption');
@@ -127,7 +157,7 @@ if ('requestIdleCallback' in window) {
 }
 
 enterBtn.addEventListener('click', async () => {
-  musicController?.play();
+  musicController?.unlockFromGesture?.();
   if (!experience) {
     enterBtn.disabled = true;
     enterBtnLabel.textContent = 'Opening Courtyard...';
@@ -140,6 +170,9 @@ enterBtn.addEventListener('click', async () => {
   entryEl.classList.add('is-hidden');
   hudEl.hidden = false;
   scrollStageEl.hidden = false;
+  if (swipeOnboarding) {
+    swipeOnboarding.classList.remove('is-dismissed');
+  }
   exp.setScrollEnabled(true);
   if (isArchiveMode) {
     const archiveIdx = exp.stops.findIndex((s) => s.id === 'archive');
@@ -194,9 +227,46 @@ function buildSceneNav(stops) {
   const hint = document.createElement('span');
   hint.className = 'mobile-swipe-hint';
   hint.id = 'mobile-swipe-hint';
-  hint.textContent = stops.length > 1 ? `Swipe ↑ · ${stops[1].navLabel}` : '';
+  hint.innerHTML =
+    stops.length > 1
+      ? `<span class="swipe-hint-arrow" aria-hidden="true">↑</span> Swipe up · ${stops[1].navLabel}`
+      : '';
   mobileDotsEl.appendChild(row);
   mobileDotsEl.appendChild(hint);
+}
+
+setupDesktopScrollbar();
+
+function setupDesktopScrollbar() {
+  if (!desktopScrollbar || !desktopScrollbarThumb || !scrollStageEl) return;
+  let dragging = false;
+
+  const scrubToClientY = (clientY) => {
+    const rect = desktopScrollbar.getBoundingClientRect();
+    const thumbH = desktopScrollbarThumb.offsetHeight || 34;
+    const usable = Math.max(1, rect.height - thumbH);
+    const ratio = Math.max(0, Math.min(1, (clientY - rect.top - thumbH * 0.5) / usable));
+    const maxScroll = Math.max(1, scrollStageEl.scrollHeight - scrollStageEl.clientHeight);
+    scrollStageEl.scrollTop = ratio * maxScroll;
+  };
+
+  desktopScrollbar.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    dragging = true;
+    desktopScrollbar.setPointerCapture?.(e.pointerId);
+    scrubToClientY(e.clientY);
+  });
+
+  desktopScrollbar.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    scrubToClientY(e.clientY);
+  });
+
+  const stopDrag = () => {
+    dragging = false;
+  };
+  desktopScrollbar.addEventListener('pointerup', stopDrag);
+  desktopScrollbar.addEventListener('pointercancel', stopDrag);
 }
 
 function updateCaptionAndNav(activeIndex, stop) {
@@ -220,7 +290,9 @@ function updateCaptionAndNav(activeIndex, stop) {
   const hint = document.getElementById('mobile-swipe-hint');
   if (hint && experience?.stops) {
     const nextStop = experience.stops[activeIndex + 1];
-    hint.textContent = nextStop ? `Swipe ↑ · ${nextStop.navLabel}` : 'Tap RSVP or Archive';
+    hint.innerHTML = nextStop
+      ? `<span class="swipe-hint-arrow" aria-hidden="true">↑</span> Swipe up · ${nextStop.navLabel}`
+      : 'Tap RSVP or Archive';
   }
 
   const captionEl = document.getElementById('stage-caption');
@@ -278,45 +350,140 @@ function renderCrest() {
   probe.src = customUrl;
 }
 
+function initPreloaderMask() {
+  const maskEl = document.getElementById('loading-mask');
+  if (!maskEl) return;
+
+  const urls = new Set(
+    Object.values(SITE_CONFIG.customArtwork || {}).filter(Boolean),
+  );
+  document.querySelectorAll('img').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (src) urls.add(src);
+  });
+
+  const preloadImage = (url) =>
+    new Promise((resolve) => {
+      const img = new Image();
+      const finish = () => resolve();
+      img.onload = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().then(finish, finish);
+        } else {
+          finish();
+        }
+      };
+      img.onerror = finish;
+      img.src = url;
+      if (img.complete) finish();
+    });
+
+  const domImgsReady = Array.from(document.images).map((img) =>
+    img.complete
+      ? Promise.resolve()
+      : new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        }),
+  );
+
+  const allImagesPromise = Promise.all([
+    ...Array.from(urls).map(preloadImage),
+    ...domImgsReady,
+  ]);
+  const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 12000));
+
+  Promise.race([allImagesPromise, safetyTimeout]).then(() => {
+    maskEl.classList.add('is-hidden');
+    window.setTimeout(() => {
+      maskEl.hidden = true;
+    }, 500);
+  });
+}
+
 function setupAmbientAudio() {
   const muteBtn = document.getElementById('mute-btn');
   const labelEl = document.getElementById('music-btn-label');
+  const entryMuteBtn = document.getElementById('entry-mute-btn');
+  const entryLabelEl = document.getElementById('entry-music-label');
+
+  const syncMusicButtons = ({ isPlaying: playing, isMuted: muted = false }) => {
+    if (muteBtn) {
+      muteBtn.classList.toggle('is-playing', playing);
+      if (labelEl) labelEl.textContent = playing ? 'Playing' : muted ? 'Muted' : 'Music';
+      muteBtn.setAttribute(
+        'aria-label',
+        playing
+          ? `Mute ${SITE_CONFIG.music.title}`
+          : `Unmute ${SITE_CONFIG.music.title}`,
+      );
+    }
+    if (entryMuteBtn) {
+      entryMuteBtn.classList.toggle('is-playing', playing);
+      entryMuteBtn.classList.toggle('is-muted', muted);
+      entryMuteBtn.classList.toggle('is-pending', !playing && !muted);
+      if (entryLabelEl) {
+        entryLabelEl.textContent = playing ? 'Mute' : muted ? 'Unmute' : 'Music';
+      }
+      entryMuteBtn.setAttribute(
+        'aria-label',
+        playing || !muted ? 'Mute background music' : 'Unmute background music',
+      );
+    }
+  };
 
   if (SITE_CONFIG.music?.youtubeVideoId) {
     const mountEl = document.getElementById('yt-player-mount');
     muteBtn.hidden = false;
+    entryMuteBtn.hidden = false;
     muteBtn.title = `${SITE_CONFIG.music.title} — ${SITE_CONFIG.music.artist}`;
-
-    const setPlayingUi = (playing) => {
-      muteBtn.classList.toggle('is-playing', playing);
-      if (labelEl) labelEl.textContent = playing ? 'Playing' : 'Music';
-      muteBtn.setAttribute(
-        'aria-label',
-        playing
-          ? `Pause ${SITE_CONFIG.music.title}`
-          : `Play ${SITE_CONFIG.music.title}`,
-      );
-    };
+    entryMuteBtn.title = `${SITE_CONFIG.music.title} — ${SITE_CONFIG.music.artist}`;
+    syncMusicButtons({ isPlaying: false, isMuted: false });
 
     let ytFailed = false;
     const ytController = createYouTubeAudioController({
       videoId: SITE_CONFIG.music.youtubeVideoId,
+      startSeconds: SITE_CONFIG.music.startSeconds ?? 7,
       mountEl,
-      onStateChange: ({ isPlaying }) => setPlayingUi(isPlaying),
+      onStateChange: (state) => syncMusicButtons(state),
       onError: () => {
         ytFailed = true;
-        setPlayingUi(false);
+        syncMusicButtons({ isPlaying: false, isMuted: false });
         if (labelEl) labelEl.textContent = 'YT';
       },
     });
 
-    muteBtn.addEventListener('click', () => {
+    const handleToggleClick = () => {
       if (ytFailed && SITE_CONFIG.music.youtubeUrl) {
         window.open(SITE_CONFIG.music.youtubeUrl, '_blank', 'noopener,noreferrer');
         return;
       }
       ytController.toggle();
-    });
+    };
+
+    muteBtn.addEventListener('click', handleToggleClick);
+    entryMuteBtn.addEventListener('click', handleToggleClick);
+
+    // If browser blocks unmuted autoplay on initial load, start from 0:07 on very first interaction
+    const gestureEvents = ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'keydown'];
+    const onFirstGesture = (e) => {
+      if (e.target?.closest?.('#entry-mute-btn, #mute-btn')) {
+        cleanupGestureListeners();
+        return;
+      }
+      ytController.unlockFromGesture();
+      if (ytController.getState().isPlaying) {
+        cleanupGestureListeners();
+      }
+    };
+    const cleanupGestureListeners = () => {
+      gestureEvents.forEach((evt) =>
+        window.removeEventListener(evt, onFirstGesture, { capture: true }),
+      );
+    };
+    gestureEvents.forEach((evt) =>
+      window.addEventListener(evt, onFirstGesture, { capture: true, passive: true }),
+    );
 
     return ytController;
   }
@@ -324,37 +491,48 @@ function setupAmbientAudio() {
   if (!SITE_CONFIG.ambientAudioUrl) return null;
   const audio = new Audio(SITE_CONFIG.ambientAudioUrl);
   audio.loop = true;
+  const startAt = SITE_CONFIG.music?.startSeconds ?? 7;
   muteBtn.hidden = false;
+  entryMuteBtn.hidden = false;
   let playing = false;
+  let userMuted = false;
+  syncMusicButtons({ isPlaying: false, isMuted: false });
 
-  muteBtn.addEventListener('click', async () => {
-    if (!playing) {
-      try {
-        await audio.play();
-        playing = true;
-        muteBtn.classList.add('is-playing');
-        if (labelEl) labelEl.textContent = 'Playing';
-      } catch {
-        playing = false;
+  const playAudio = async () => {
+    userMuted = false;
+    try {
+      if (audio.currentTime < startAt) {
+        audio.currentTime = startAt;
       }
+      await audio.play();
+      playing = true;
+      syncMusicButtons({ isPlaying: true, isMuted: false });
+    } catch {
+      playing = false;
+      syncMusicButtons({ isPlaying: false, isMuted: false });
+    }
+  };
+
+  const toggleAudio = async () => {
+    if (!playing) {
+      await playAudio();
     } else {
+      userMuted = true;
       audio.pause();
       playing = false;
-      muteBtn.classList.remove('is-playing');
-      if (labelEl) labelEl.textContent = 'Music';
+      syncMusicButtons({ isPlaying: false, isMuted: true });
     }
-  });
+  };
+
+  muteBtn.addEventListener('click', toggleAudio);
+  entryMuteBtn.addEventListener('click', toggleAudio);
+
+  playAudio();
 
   return {
-    play: async () => {
-      try {
-        await audio.play();
-        playing = true;
-        muteBtn.classList.add('is-playing');
-        if (labelEl) labelEl.textContent = 'Playing';
-      } catch {
-        // Blocked until user interaction
-      }
+    play: playAudio,
+    unlockFromGesture: () => {
+      if (!userMuted && !playing) playAudio();
     },
   };
 }

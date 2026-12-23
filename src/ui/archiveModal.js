@@ -6,7 +6,7 @@ const FILTER_TABS = [
   { id: 'all', label: 'All Moments' },
   { id: 'sangeet', label: 'Sangeet & Ring' },
   { id: 'wedding', label: 'Wedding' },
-  { id: 'reception', label: 'Mumbai Reception' },
+  { id: 'reception', label: 'Wedding Reception' },
 ];
 
 export function openArchiveModal() {
@@ -58,7 +58,7 @@ export function openArchiveModal() {
                   ? ` · Photography by ${escapeHtml(archiveData.photographerCredit)}`
                   : ''
               }.`
-            : 'Our photographers will deliver galleries shortly after February &amp; March 2027. Bookmark this link—it becomes our living wedding album.'
+            : 'Our photographers will deliver galleries shortly. Bookmark this link—it becomes our living wedding album.'
         }
       </p>
 
@@ -99,7 +99,7 @@ export function openArchiveModal() {
         <div class="archive-empty">
           <p class="eyebrow eyebrow-sindoor" style="margin-bottom:0.4rem;">Coming After March 7, 2027</p>
           <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">
-            Once Sangeet, Wedding, and Mumbai Reception photographs arrive, curated highlights and full-resolution album links will appear right here.
+            Once Sangeet, Wedding, and Wedding Reception photographs arrive, curated highlights and full-resolution album links will appear right here.
           </p>
         </div>
       `

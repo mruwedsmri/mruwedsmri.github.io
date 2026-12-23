@@ -32,15 +32,34 @@ function loadYouTubeApi() {
 
 export function createYouTubeAudioController({
   videoId,
+  startSeconds = 0,
   mountEl,
   onStateChange,
   onError,
 }) {
   let player = null;
   let ready = false;
-  let wantPlay = false;
+  let wantPlay = true;
+  let userMuted = false;
   let isPlaying = false;
   let isMuted = false;
+  let hasStarted = false;
+
+  const startAt = Math.max(0, Number(startSeconds) || 0);
+
+  function seekToStartIfNeeded() {
+    if (!player) return;
+    try {
+      const curr = typeof player.getCurrentTime === 'function' ? player.getCurrentTime() : 0;
+      if (hasStarted && curr < startAt - 0.5) {
+        player.seekTo(startAt, true);
+      } else if (!hasStarted && curr > 0 && curr < startAt - 0.5) {
+        player.seekTo(startAt, true);
+      }
+    } catch {
+      // Ignore
+    }
+  }
 
   const readyPromise = loadYouTubeApi()
     .then((YT) => {
@@ -50,16 +69,15 @@ export function createYouTubeAudioController({
           height: '113',
           videoId,
           playerVars: {
-            autoplay: 0,
+            autoplay: 1,
             controls: 0,
             disablekb: 1,
             fs: 0,
             iv_load_policy: 3,
-            loop: 1,
-            playlist: videoId,
             modestbranding: 1,
             playsinline: 1,
             rel: 0,
+            start: Math.floor(startAt),
           },
           events: {
             onReady: () => {
@@ -69,7 +87,7 @@ export function createYouTubeAudioController({
               } catch {
                 // Ignore if blocked before gesture
               }
-              if (wantPlay) {
+              if (wantPlay && !userMuted) {
                 play();
               }
               resolve(player);
@@ -77,11 +95,29 @@ export function createYouTubeAudioController({
             onStateChange: (event) => {
               const YTState = window.YT.PlayerState;
               if (event.data === YTState.PLAYING) {
+                hasStarted = true;
                 isPlaying = true;
-                onStateChange?.({ isPlaying: true, isMuted });
-              } else if (event.data === YTState.PAUSED || event.data === YTState.ENDED) {
+                if (userMuted) {
+                  // Respect user mute if they tapped mute before player became ready
+                  pause({ byUser: true });
+                  return;
+                }
+                onStateChange?.({ isPlaying: true, isMuted: false });
+              } else if (event.data === YTState.ENDED) {
                 isPlaying = false;
-                onStateChange?.({ isPlaying: false, isMuted });
+                if (!userMuted) {
+                  try {
+                    player.seekTo(startAt, true);
+                    player.playVideo();
+                  } catch {
+                    onStateChange?.({ isPlaying: false, isMuted: userMuted });
+                  }
+                } else {
+                  onStateChange?.({ isPlaying: false, isMuted: userMuted });
+                }
+              } else if (event.data === YTState.PAUSED) {
+                isPlaying = false;
+                onStateChange?.({ isPlaying: false, isMuted: userMuted });
               }
             },
             onError: (err) => {
@@ -98,21 +134,30 @@ export function createYouTubeAudioController({
 
   function play() {
     wantPlay = true;
+    userMuted = false;
+    isMuted = false;
     if (!ready || !player) return;
     try {
       player.unMute();
       player.setVolume(72);
-      isMuted = false;
+      seekToStartIfNeeded();
       player.playVideo();
-      onStateChange?.({ isPlaying: true, isMuted: false });
     } catch {
       onStateChange?.({ isPlaying: false, isMuted });
     }
   }
 
-  function pause() {
+  function pause({ byUser = false } = {}) {
     wantPlay = false;
-    if (!ready || !player) return;
+    if (byUser) {
+      userMuted = true;
+      isMuted = true;
+    }
+    if (!ready || !player) {
+      isPlaying = false;
+      onStateChange?.({ isPlaying: false, isMuted });
+      return;
+    }
     try {
       player.pauseVideo();
     } catch {
@@ -122,9 +167,14 @@ export function createYouTubeAudioController({
     onStateChange?.({ isPlaying: false, isMuted });
   }
 
+  function unlockFromGesture() {
+    if (userMuted || isPlaying) return;
+    play();
+  }
+
   function toggle() {
     if (isPlaying && !isMuted) {
-      pause();
+      pause({ byUser: true });
     } else {
       play();
     }
@@ -135,6 +185,7 @@ export function createYouTubeAudioController({
     play,
     pause,
     toggle,
-    getState: () => ({ ready, isPlaying, isMuted }),
+    unlockFromGesture,
+    getState: () => ({ ready, isPlaying, isMuted, userMuted }),
   };
 }

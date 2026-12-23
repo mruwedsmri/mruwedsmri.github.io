@@ -21,33 +21,28 @@ export function openEventModal(eventId, { onOpenRsvp } = {}) {
         <p>${event.venueName}<br>${event.city}, Maharashtra</p>
       </div>
       ${
-        event.baraatDisplay
+        Array.isArray(event.subEvents) && event.subEvents.length > 0
           ? `
+        <div class="detail-box" style="grid-column: 1 / -1;">
+          <strong>Ceremony Timeline</strong>
+          <ul class="ceremony-timeline">
+            ${event.subEvents
+              .map(
+                (item) =>
+                  `<li><strong>${item.label}</strong>, ${item.time}, ${item.venue}</li>`,
+              )
+              .join('')}
+          </ul>
+        </div>
+      `
+          : event.baraatDisplay
+            ? `
         <div class="detail-box" style="grid-column: 1 / -1;">
           <strong>Baraat Procession</strong>
-          <p>Groom’s Barat starts at 9:30 am from Nirvana Residency.</p>
+          <p>${event.baraatDisplay}</p>
         </div>
       `
-          : ''
-      }
-      <div class="detail-box" style="grid-column: 1 / -1;">
-        <strong>Dress Code · ${event.dressCode}</strong>
-        <p>${event.dressNote}</p>
-        <div class="swatch-row">
-          ${event.palette
-            .map((hex) => `<span class="swatch-dot" style="background:${hex}" title="${hex}"></span>`)
-            .join('')}
-        </div>
-      </div>
-      ${
-        event.coupleLook
-          ? `
-        <div class="detail-box" style="grid-column: 1 / -1;">
-          <strong>What We’re Wearing</strong>
-          <p>${event.coupleLook}</p>
-        </div>
-      `
-          : ''
+            : ''
       }
     </div>
 
@@ -96,9 +91,20 @@ export function openScheduleModal({ onOpenRsvp, onOpenArchive } = {}) {
           <div>
             <p class="eyebrow eyebrow-sindoor">${ev.eyebrow}</p>
             <h3>${ev.title}</h3>
-            ${ev.baraatDisplay ? `<p><strong>${ev.baraatDisplay}</strong></p>` : ''}
-            <p>${ev.dateDisplay} · ${ev.timeDisplay} · ${ev.mealDisplay}</p>
-            <p>${ev.venueAddress}</p>
+            ${
+              Array.isArray(ev.subEvents) && ev.subEvents.length > 0
+                ? `<p>${ev.dateDisplay} · ${ev.mealDisplay}</p>
+                   <ul class="ceremony-timeline">
+                     ${ev.subEvents
+                       .map(
+                         (item) =>
+                           `<li><strong>${item.label}</strong>, ${item.time}, ${item.venue}</li>`,
+                       )
+                       .join('')}
+                   </ul>`
+                : `<p>${ev.dateDisplay} · ${ev.timeDisplay} · ${ev.mealDisplay}</p>
+                   <p>${ev.venueAddress}</p>`
+            }
           </div>
           <div class="schedule-item-actions">
             <a class="chip-btn modal-link-btn" href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer">Map</a>

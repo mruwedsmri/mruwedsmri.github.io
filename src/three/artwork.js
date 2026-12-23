@@ -3,19 +3,19 @@ import * as THREE from 'three';
 /**
  * Loads an SVG/PNG illustration onto a Mesh, automatically matching
  * its aspect ratio so artwork never stretches.
+ * SVGs are rasterized natively at 2048px vector resolution so crests/logos remain razor-sharp.
  */
 export function loadArtworkIntoMesh(mesh, url, { targetHeight, targetWidth } = {}) {
   if (!url) return;
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = () => {
-    // Rasterize SVGs cleanly via offscreen canvas so SVGs without width/height attrs render in WebGL
-    const rawW = img.naturalWidth || img.width || 512;
-    const rawH = img.naturalHeight || img.height || 512;
-    const aspect = rawW / rawH || 1;
+  const isSvg = /\.svg(\?|#|$)/i.test(url);
+
+  const renderImgToMesh = (img, forcedAspect) => {
+    const rawW = img.naturalWidth || img.width || 1024;
+    const rawH = img.naturalHeight || img.height || 1024;
+    const aspect = forcedAspect || rawW / rawH || 1;
 
     const canvas = document.createElement('canvas');
-    const maxDim = 1024;
+    const maxDim = isSvg ? 2048 : Math.max(1024, Math.min(1280, Math.max(rawW, rawH)));
     if (aspect >= 1) {
       canvas.width = maxDim;
       canvas.height = Math.round(maxDim / aspect);
@@ -29,9 +29,12 @@ export function loadArtworkIntoMesh(mesh, url, { targetHeight, targetWidth } = {
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
+    texture.anisotropy = 8;
+    texture.generateMipmaps = true;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
     mesh.material.map = texture;
-    mesh.material.alphaTest = 0.04;
+    mesh.material.alphaTest = isSvg ? 0.005 : 0.04;
     mesh.material.needsUpdate = true;
 
     if (targetHeight) {
@@ -40,6 +43,45 @@ export function loadArtworkIntoMesh(mesh, url, { targetHeight, targetWidth } = {
       mesh.scale.set(targetWidth, targetWidth / aspect, 1);
     }
   };
+
+  if (isSvg) {
+    fetch(url)
+      .then((r) => r.text())
+      .then((svgText) => {
+        const vbMatch = svgText.match(/viewBox=["']\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*["']/i);
+        const aspect = vbMatch ? Number(vbMatch[3]) / Number(vbMatch[4]) : 1;
+        const targetW = aspect >= 1 ? 2048 : Math.round(2048 * aspect);
+        const targetH = aspect >= 1 ? Math.round(2048 / aspect) : 2048;
+        const sizedSvg = svgText.replace(
+          /<svg\b([^>]*)>/i,
+          (_, attrs) => {
+            const cleanAttrs = attrs
+              .replace(/\s+(width|height)=["'][^"']*["']/gi, '');
+            return `<svg${cleanAttrs} width="${targetW}" height="${targetH}">`;
+          },
+        );
+        const blob = new Blob([sizedSvg], { type: 'image/svg+xml;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          renderImgToMesh(img, aspect);
+          URL.revokeObjectURL(blobUrl);
+        };
+        img.onerror = () => URL.revokeObjectURL(blobUrl);
+        img.src = blobUrl;
+      })
+      .catch(() => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => renderImgToMesh(img);
+        img.src = url;
+      });
+    return;
+  }
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => renderImgToMesh(img);
   img.onerror = () => {
     // Keep fallback silently if absent.
   };
@@ -109,19 +151,19 @@ export function createSignTexture({
 
   // Main Serif Title
   ctx.fillStyle = textColor;
-  ctx.font = '600 62px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(title, canvas.width / 2, extraLine ? 158 : 176);
+  ctx.font = '600 68px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(title, canvas.width / 2, extraLine ? 162 : 178);
 
   // Subtitle
   ctx.fillStyle = subColor;
-  ctx.font = '600 27px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(subtitle, canvas.width / 2, extraLine ? 210 : 234);
+  ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(subtitle, canvas.width / 2, extraLine ? 214 : 236);
 
   // Optional Barat / Venue highlight line
   if (extraLine) {
     ctx.fillStyle = accentTextColor;
-    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(extraLine, canvas.width / 2, 256);
+    ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(extraLine, canvas.width / 2, 260);
   }
 
   // Rule
@@ -149,6 +191,128 @@ export function createSignTexture({
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
   return texture;
+}
+
+export function createArchivePortraitTexture({
+  bg = '#162936',
+  border = '#c89d4c',
+  title = 'Sangeet',
+  subtitle = 'Feb 27 · Nagpur',
+}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 700;
+  const ctx = canvas.getContext('2d');
+
+  // Deep Pichwai pigment backdrop with subtle radial spotlight behind couple
+  const grad = ctx.createRadialGradient(256, 260, 20, 256, 290, 360);
+  grad.addColorStop(0, lightenHex(bg, 22));
+  grad.addColorStop(1, bg);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 700);
+
+  // Fine gold archival frame & cusped inner arch border
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(14, 14, 484, 672);
+
+  ctx.strokeStyle = 'rgba(246, 239, 226, 0.42)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(36, 545);
+  ctx.lineTo(36, 175);
+  ctx.quadraticCurveTo(36, 54, 256, 38);
+  ctx.quadraticCurveTo(476, 54, 476, 175);
+  ctx.lineTo(476, 545);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Museum brass & ivory title plaque at the bottom of the portrait
+  ctx.fillStyle = '#fcf8f0';
+  roundRect(ctx, 44, 562, 424, 102, 12);
+  ctx.fill();
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 3;
+  roundRect(ctx, 44, 562, 424, 102, 12);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#162936';
+  ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(title, 256, 610);
+
+  ctx.fillStyle = '#9e333e';
+  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(subtitle.toUpperCase(), 256, 644);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function lightenHex(hex, amount) {
+  const num = parseInt(hex.replace('#', ''), 16);
+  const r = Math.min(255, ((num >> 16) & 255) + amount);
+  const g = Math.min(255, ((num >> 8) & 255) + amount);
+  const b = Math.min(255, (num & 255) + amount);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+export function createRsvpEnvelopeTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  // Warm cotton paper gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, '#fcf8f0');
+  grad.addColorStop(1, '#efe2cb');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 768, 512);
+
+  // Double gold foil border
+  ctx.strokeStyle = '#c89d4c';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(18, 18, 732, 476);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(34, 34, 700, 444);
+
+  // Envelope diagonal fold seams in lower half
+  ctx.strokeStyle = 'rgba(200, 157, 76, 0.48)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(34, 478);
+  ctx.lineTo(384, 248);
+  ctx.lineTo(734, 478);
+  ctx.stroke();
+
+  // Top monogram & large crisp RSVP typography
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#9e333e';
+  ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('M  &  M  ·  2 0 2 7', 384, 96);
+
+  ctx.fillStyle = '#162936';
+  ctx.font = '600 94px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('R . S . V . P .', 384, 198);
+
+  // Decorative calligraphy reply lines
+  ctx.strokeStyle = 'rgba(74, 51, 33, 0.25)';
+  ctx.lineWidth = 2;
+  [330, 376, 422].forEach((y, idx) => {
+    const halfW = idx === 2 ? 120 : 180;
+    ctx.beginPath();
+    ctx.moveTo(384 - halfW, y);
+    ctx.lineTo(384 + halfW, y);
+    ctx.stroke();
+  });
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
 }
 
 export function createTransparentPlaceholder() {

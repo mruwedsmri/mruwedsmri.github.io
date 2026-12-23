@@ -25,6 +25,38 @@ export function createSoftGlowTexture(
   return tex;
 }
 
+/**
+ * Crisp circular star texture: solid non-blurry circular core + soft outer circular halo.
+ */
+export function createStarTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 128, 128);
+
+  const halo = ctx.createRadialGradient(64, 64, 16, 64, 64, 60);
+  halo.addColorStop(0, 'rgba(248, 236, 196, 0.72)');
+  halo.addColorStop(0.45, 'rgba(200, 157, 76, 0.24)');
+  halo.addColorStop(1, 'rgba(200, 157, 76, 0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(64, 64, 60, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sharp, non-blurry perfect-circle core
+  ctx.fillStyle = '#fff9e8';
+  ctx.beginPath();
+  ctx.arc(64, 64, 20, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+
 export function createCloudTexture(seed = 1) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -284,6 +316,78 @@ export function createPleatedSilkTexture(base = '#9e333e', fold = '#6e1c26', gol
   return tex;
 }
 
+export function createMumbaiTerraceFloorTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  // Deep South-Mumbai peacock-jade & slate stone deck
+  ctx.fillStyle = '#182b2e';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Subtle inlaid diamond tile grid
+  ctx.strokeStyle = 'rgba(200, 157, 76, 0.14)';
+  ctx.lineWidth = 1.5;
+  const step = 64;
+  for (let i = -512; i < 1024; i += step) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + 512, 512);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(i + 512, 0);
+    ctx.lineTo(i, 512);
+    ctx.stroke();
+  }
+
+  // Art-Deco Marine Drive Sunburst Medallion
+  ctx.save();
+  ctx.translate(256, 256);
+  for (let i = 0; i < 24; i += 1) {
+    const a = (i / 24) * Math.PI * 2;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(246, 239, 226, 0.14)' : 'rgba(200, 157, 76, 0.18)';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-14, -205);
+    ctx.lineTo(14, -205);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Concentric brass & ivory Art-Deco rings
+  [208, 186, 134, 72].forEach((r, idx) => {
+    ctx.strokeStyle = idx % 2 === 0 ? '#c89d4c' : 'rgba(246, 239, 226, 0.72)';
+    ctx.lineWidth = idx === 0 ? 5 : 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  ctx.fillStyle = 'rgba(200, 157, 76, 0.3)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 34, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Art-Deco stepped corner borders
+  ctx.strokeStyle = '#c89d4c';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(8, 8, 496, 496);
+  ctx.strokeStyle = 'rgba(246, 239, 226, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(22, 22, 468, 468);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 export function createCheckeredDanceFloorTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -450,13 +554,20 @@ export function createPetalTexture() {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, 64, 64);
 
-  const grad = ctx.createRadialGradient(32, 32, 4, 32, 32, 26);
-  grad.addColorStop(0, '#f3a43b');
-  grad.addColorStop(0.65, '#de7a28');
-  grad.addColorStop(1, 'rgba(222,122,40,0)');
-  ctx.fillStyle = grad;
+  // Ruffled circular marigold blossom floret (never reads as a squashed star ellipse)
+  for (let i = 0; i < 6; i += 1) {
+    const a = (i / 6) * Math.PI * 2;
+    ctx.save();
+    ctx.translate(32 + Math.cos(a) * 9, 32 + Math.sin(a) * 9);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(243, 164, 59, 0.92)' : 'rgba(222, 122, 40, 0.88)';
+    ctx.beginPath();
+    ctx.arc(0, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle = '#f8c866';
   ctx.beginPath();
-  ctx.ellipse(32, 32, 24, 15, 0.4, 0, Math.PI * 2);
+  ctx.arc(32, 32, 8, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(canvas);

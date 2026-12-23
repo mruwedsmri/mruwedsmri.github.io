@@ -8,7 +8,7 @@ When **Mrunal** finishes custom transparent PNG illustrations in Figma / Illustr
 - `gate-floral.png` — Decorative floral arch / peacock motif for the Welcome Gate stage
 - `sangeet-couple.png` — Couple dancing illustration for the Sangeet & Ring Ceremony stage (transparent PNG, ~900×1100)
 - `wedding-couple.png` — Couple in wedding attire / mandap illustration for the Wedding stage (transparent PNG, ~900×1100)
-- `reception-couple.png` — Couple in reception attire for the Mumbai Reception stage (transparent PNG, ~900×1100)
+- `reception-couple.png` — Couple in reception attire for the Wedding Reception stage (transparent PNG, ~900×1100)
 
 ## Post-Wedding Photo Archive
 

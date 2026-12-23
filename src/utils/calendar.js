@@ -33,7 +33,7 @@ export function downloadEventIcs(event) {
     `DTEND:${toIcsUtc(event.endIso)}`,
     `SUMMARY:${escapeIcsText(`${partnerOne} & ${partnerTwo} — ${event.title}`)}`,
     `LOCATION:${escapeIcsText(event.venueAddress)}`,
-    `DESCRIPTION:${escapeIcsText(`${event.mealDisplay}. ${event.description} Dress code: ${event.dressCode}.`)}`,
+    `DESCRIPTION:${escapeIcsText(`${event.mealDisplay}. ${event.description}`)}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ];

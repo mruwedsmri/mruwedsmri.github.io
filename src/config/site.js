@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     partnerTwo: 'Mrinal',
     monogram: 'M & M',
     tagline: 'Two cities, three celebrations, one forever.',
-    dateSummary: 'February 27 – March 7, 2027 · Nagpur & Mumbai',
+    dateSummary: 'February 27, February 28, March 7, 2027 · Nagpur & Mumbai',
     invocation: 'With the blessings of our families',
     archiveHeadline: 'Thank you for celebrating with us',
     archiveSubline: 'Relive the music, vows, and laughter from Nagpur & Mumbai.',
@@ -40,6 +40,7 @@ export const SITE_CONFIG = {
     title: "We're Getting Married",
     artist: 'Peter Cat Recording Co.',
     youtubeUrl: 'https://www.youtube.com/watch?v=X7v0dFCWH7k',
+    startSeconds: 7,
   },
 
   /**
@@ -51,12 +52,13 @@ export const SITE_CONFIG = {
    * Heirloom Pichwai artwork & monogram marks in public/images/.
    */
   customArtwork: {
+    ganpati: '/images/ganpati.png',
     monogram: '/images/monogram.svg',
     monogramMark: '/images/monogram-mark.svg',
     monogramMarkLight: '/images/monogram-mark-light.svg',
     gate: '/images/gate-floral.png',
-    sangeet: '/images/pichwai-sangeet-couple.svg',
-    wedding: '/images/pichwai-wedding-couple.svg',
-    reception: '/images/pichwai-reception-couple.svg',
+    sangeet: '/images/sangeet-couple.png',
+    wedding: '/images/wedding-couple.png',
+    reception: '/images/reception-couple.png',
   },
 };

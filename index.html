@@ -6,7 +6,7 @@
     <title>Mrunal &amp; Mrinal · Wedding Celebration</title>
     <meta
       name="description"
-      content="Join us in Nagpur (Feb 27–28, 2027) and Mumbai (March 7, 2027) to celebrate the wedding of Mrunal &amp; Mrinal."
+      content="Join us in Nagpur (Feb 27 &amp; 28, 2027) and Mumbai (March 7, 2027) to celebrate the wedding of Mrunal &amp; Mrinal."
     />
 
     <!-- OpenGraph / WhatsApp Link Preview -->
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Mrunal &amp; Mrinal · Wedding Invitation" />
     <meta
       property="og:description"
-      content="Feb 27 – Mar 7, 2027 · Sangeet, Wedding &amp; Reception in Nagpur &amp; Mumbai. Tap to explore &amp; RSVP."
+      content="Feb 27, Feb 28, Mar 7, 2027 · Sangeet, Wedding &amp; Reception in Nagpur &amp; Mumbai. Tap to explore &amp; RSVP."
     />
     <meta property="og:url" content="https://mruwedsmri.github.io/" />
     <meta property="og:image" content="https://mruwedsmri.github.io/og-cover.svg" />
@@ -32,8 +32,37 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      .loading-mask {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        background: radial-gradient(circle at 50% 42%, #fcf8f0 0%, #f6efe2 66%, #ebe0cc 100%);
+        color: #162936;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      .loading-mask.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    </style>
   </head>
   <body>
+    <!-- Preloader Mask (stays until all invitation artwork & images finish loading) -->
+    <div id="loading-mask" class="loading-mask" role="status" aria-live="polite">
+      <div class="loading-emblem" aria-hidden="true">
+        <span class="loading-ring"></span>
+        <span class="loading-lotus">✦</span>
+      </div>
+      <p class="loading-text">Invitation loading...</p>
+    </div>
+
     <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
     <!-- Native Parallax Scroll Track (drives 3D camera & multi-layer parallax smoothly!) -->
@@ -48,34 +77,58 @@
     <section id="entry" class="entry-overlay" aria-label="Wedding Invitation Welcome">
       <div class="paper-grain" aria-hidden="true"></div>
 
-      <div class="entry-toran" aria-hidden="true">
-        <img src="/images/gate-floral.png" alt="" decoding="async" />
-      </div>
+      <button
+        id="entry-mute-btn"
+        class="entry-mute-btn"
+        type="button"
+        aria-label="Mute or unmute background music"
+        hidden
+      >
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg class="mute-icon-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="mute-icon-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="entry-music-label" class="entry-music-label">Music</span>
+      </button>
 
-      <div class="entry-card">
-        <div class="entry-card-inner">
-          <p id="entry-invocation" class="entry-invocation"></p>
-          <div id="entry-crest" class="entry-crest" aria-hidden="true"></div>
-          <h1 id="entry-names" class="entry-names"></h1>
-          <p id="entry-tagline" class="entry-tagline"></p>
-          <p id="entry-dates" class="entry-dates"></p>
-          <div class="entry-actions">
-            <button id="enter-btn" class="btn-sindoor" type="button">
-              <span id="enter-btn-label">Enter 3D Experience</span>
-            </button>
-            <button id="quick-schedule-btn" class="btn-outline-gold" type="button">
-              <span>Schedule</span>
-            </button>
-            <button id="entry-rsvp-btn" class="btn-outline-gold" type="button">
-              <span>RSVP</span>
-            </button>
-            <button id="entry-archive-btn" class="btn-outline-gold" type="button" hidden>
-              <span>Archive</span>
-            </button>
+      <div class="entry-stage">
+        <div class="entry-ganpati" aria-hidden="true">
+          <img src="/images/ganpati.png" alt="" decoding="async" />
+        </div>
+
+        <div class="entry-toran" aria-hidden="true">
+          <img src="/images/gate-floral.png" alt="" decoding="async" />
+        </div>
+
+        <div class="entry-card">
+          <div class="entry-card-inner">
+            <p id="entry-invocation" class="entry-invocation"></p>
+            <div id="entry-crest" class="entry-crest" aria-hidden="true"></div>
+            <h1 id="entry-names" class="entry-names"></h1>
+            <p id="entry-tagline" class="entry-tagline"></p>
+            <p id="entry-dates" class="entry-dates"></p>
+            <div class="entry-actions">
+              <button id="enter-btn" class="btn-sindoor" type="button">
+                <span id="enter-btn-label">Enter 3D Experience</span>
+              </button>
+              <button id="quick-schedule-btn" class="btn-outline-gold" type="button">
+                <span>Schedule</span>
+              </button>
+              <button id="entry-rsvp-btn" class="btn-outline-gold" type="button">
+                <span>RSVP</span>
+              </button>
+              <button id="entry-archive-btn" class="btn-outline-gold" type="button" hidden>
+                <span>Archive</span>
+              </button>
+            </div>
           </div>
-          <p class="entry-hint">
-            ♪ “We’re Getting Married” —<br class="mob-br" /> Peter Cat Recording&nbsp;Co.
-          </p>
         </div>
       </div>
     </section>
@@ -114,8 +167,39 @@
         </div>
       </div>
 
-      <!-- Desktop Right-Side Brass-Bead Chapter Rail -->
-      <nav id="scene-nav" class="scene-nav" aria-label="Celebration Chapters"></nav>
+      <!-- Desktop Right-Side Brass-Bead Chapter Rail + Matched-Height Scrollbar -->
+      <div id="scene-nav-wrap" class="scene-nav-wrap">
+        <nav id="scene-nav" class="scene-nav" aria-label="Celebration Chapters"></nav>
+        <div
+          id="desktop-scrollbar"
+          class="desktop-scrollbar"
+          role="scrollbar"
+          aria-label="Scroll progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="desktop-scrollbar-thumb" class="desktop-scrollbar-thumb"></div>
+        </div>
+      </div>
+
+      <!-- Clear Gesture Prompt on 3D Entry (auto-dismisses once user scrolls/swipes) -->
+      <div id="swipe-onboarding" class="swipe-onboarding" aria-hidden="true">
+        <div class="swipe-onboarding-pill">
+          <span class="swipe-gesture-icon" aria-hidden="true">
+            <svg class="swipe-icon-up" viewBox="0 0 24 36" width="22" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="swipe-chevron-1" d="M6 14l6-6 6 6" />
+              <path class="swipe-chevron-2" d="M6 22l6-6 6 6" />
+              <circle class="swipe-touch-dot" cx="12" cy="29" r="3" fill="currentColor" stroke="none" />
+            </svg>
+            <svg class="swipe-icon-down" viewBox="0 0 24 32" width="22" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="swipe-chevron-2" d="M6 8l6 6 6-6" />
+              <path class="swipe-chevron-1" d="M6 16l6 6 6-6" />
+            </svg>
+          </span>
+          <span id="swipe-onboarding-text" class="swipe-onboarding-text">Swipe up to explore</span>
+        </div>
+      </div>
 
       <!-- Bottom Stage Caption Plate (Single-Row Mobile CTAs + Integrated Dots!) -->
       <div class="hud-bottom">

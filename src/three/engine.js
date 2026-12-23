@@ -125,8 +125,10 @@ export function initThreeExperience({
     antialias: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  const initW = canvas.clientWidth || window.innerWidth;
+  const initH = canvas.clientHeight || window.innerHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, initW < 768 ? 1.5 : 2));
+  renderer.setSize(initW, initH, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
 
@@ -213,22 +215,35 @@ export function initThreeExperience({
     }
   });
 
+  function computeViewportSize() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    return { w, h };
+  }
+
   function computeResponsiveFov() {
-    const aspect = window.innerWidth / window.innerHeight;
+    const { w, h } = computeViewportSize();
+    const aspect = w / h;
     return aspect < 0.72 ? 55 : aspect < 0.95 ? 49 : 44;
   }
 
+  let lastW = window.innerWidth;
+  let lastH = window.innerHeight;
+
   function handleResize() {
-    isPortrait = window.innerWidth / window.innerHeight < 0.85;
+    const { w, h } = computeViewportSize();
+    lastW = w;
+    lastH = h;
+    isPortrait = w / h < 0.85;
     if (isPortrait || !hasFinePointer) {
       parallaxTarget.set(0, 0);
       parallaxCurrent.set(0, 0);
     }
     camera.fov = computeResponsiveFov();
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
+    renderer.setSize(w, h, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 2));
     const nextPaths = buildCinematicPaths(stops, isPortrait);
     cameraCurve = nextPaths.cameraCurve;
     lookCurve = nextPaths.lookCurve;
@@ -257,6 +272,10 @@ export function initThreeExperience({
 
   function animate() {
     rafId = requestAnimationFrame(animate);
+    const { w, h } = computeViewportSize();
+    if (w !== lastW || h !== lastH) {
+      handleResize();
+    }
     const dt = Math.min(clock.getDelta(), 0.05);
     totalElapsed += dt;
     const state = scrollController.update(dt);

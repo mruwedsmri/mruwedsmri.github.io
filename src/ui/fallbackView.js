@@ -36,7 +36,13 @@ export function renderFallbackView({ onOpenRsvp, onOpenArchive }) {
             <span class="caption-eyebrow">${ev.eyebrow}</span>
             <h3>${ev.title}</h3>
             <p class="caption-meta">${ev.dateDisplay} · ${ev.timeDisplay}<br>${ev.mealDisplay}</p>
-            <p class="caption-meta">${ev.venueAddress}</p>
+            ${
+              Array.isArray(ev.subEvents) && ev.subEvents.length > 0
+                ? `<ul class="ceremony-timeline">${ev.subEvents
+                    .map((item) => `<li><strong>${item.label}</strong>, ${item.time}, ${item.venue}</li>`)
+                    .join('')}</ul>`
+                : `<p class="caption-meta">${ev.venueAddress}</p>`
+            }
             <div class="caption-actions">
               <a class="caption-btn modal-link-btn" href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer">Directions</a>
               <button class="caption-btn" type="button" data-fb-ics="${ev.id}">Calendar</button>

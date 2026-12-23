@@ -5,6 +5,7 @@ import {
   createCrescentMoonTexture,
   createPetalTexture,
   createSoftGlowTexture,
+  createStarTexture,
   createWaterRippleTexture,
   createWaterShimmerTexture,
 } from './textures.js';
@@ -168,8 +169,8 @@ export function createEnvironment(scene) {
   const moonMesh = new THREE.Mesh(new THREE.PlaneGeometry(13, 13), moonMat);
   scene.add(moonMesh);
 
-  // Soft gold bokeh stars
-  const starTex = createSoftGlowTexture('rgba(248,236,196,1)', 'rgba(200,157,76,0.42)');
+  // Crisp circular stars with soft outer halo
+  const starTex = createStarTexture();
   const starCount = 460;
   const starPositions = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i += 1) {
@@ -185,7 +186,7 @@ export function createEnvironment(scene) {
   const starMat = new THREE.PointsMaterial({
     map: starTex,
     color: '#f6e7c1',
-    size: 2.0,
+    size: 1.75,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -195,8 +196,8 @@ export function createEnvironment(scene) {
   const stars = new THREE.Points(starGeo, starMat);
   scene.add(stars);
 
-  // Warm ambient fireflies
-  const fireflyTex = createSoftGlowTexture('rgba(255,244,196,1)', 'rgba(222,152,58,0.48)');
+  // Warm ambient fireflies (also circular core + soft halo)
+  const fireflyTex = createStarTexture();
   const particleCount = 160;
   const particlePositions = new Float32Array(particleCount * 3);
   const particleSeeds = new Float32Array(particleCount);
