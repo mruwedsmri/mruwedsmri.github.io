@@ -3,8 +3,8 @@ import { EVENTS } from '../data/events.js';
 import { downloadEventIcs } from '../utils/calendar.js';
 
 /**
- * Renders a crisp, zero-WebGL editorial view when `prefers-reduced-motion`
- * is active or WebGL is unavailable on an older device.
+ * Heirloom Pichwai zero-WebGL fallback view when `prefers-reduced-motion`
+ * is enabled or WebGL is unavailable. Uses custom gold filament scrollbar.
  */
 export function renderFallbackView({ onOpenRsvp, onOpenArchive }) {
   const root = document.getElementById('fallback-view');
@@ -22,10 +22,10 @@ export function renderFallbackView({ onOpenRsvp, onOpenArchive }) {
         <div class="entry-actions">
           ${
             SITE_CONFIG.mode === 'invite'
-              ? '<button id="fb-rsvp" class="btn-primary" type="button">RSVP Now</button>'
+              ? '<button id="fb-rsvp" class="btn-sindoor" type="button">RSVP Now</button>'
               : ''
           }
-          <button id="fb-archive" class="btn-secondary" type="button">Photo Archive</button>
+          <button id="fb-archive" class="btn-outline-gold" type="button">Photo Archive</button>
         </div>
       </header>
 

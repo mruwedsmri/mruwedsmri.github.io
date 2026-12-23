@@ -1,34 +1,72 @@
-/* ---------- Modal Shell ---------- */
+/* =====================================================================
+ * Heirloom Pichwai — Unified Archival Modals & Bespoke Gold Scrollbar
+ * Zero navy-to-parchment flips. Zero raw OS gray scrollbars!
+ * ===================================================================== */
+
 .modal-root {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 60;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 1rem;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .modal-root {
+    align-items: center;
+    padding: 1.25rem;
+  }
 }
 
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 9, 24, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(16, 28, 36, 0.66);
+  backdrop-filter: blur(7px);
 }
 
+/* Outer shell holds rounded border & clips cleanly so scrollbar never pokes past corners */
 .modal-container {
   position: relative;
   z-index: 1;
   width: min(640px, 100%);
-  max-height: min(88dvh, 840px);
-  overflow-y: auto;
-  border-radius: var(--radius-card);
+  max-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(175deg, #fcf8f0 0%, #f4ebda 100%);
+  color: var(--slate);
+  border: 1.5px solid var(--gold);
+  border-bottom: 0;
   box-shadow: var(--shadow-modal);
-  animation: modalIn 0.24s ease-out;
+  animation: sheetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .modal-container {
+    max-height: min(86svh, 820px);
+    border-radius: var(--radius-card);
+    border-bottom: 1.5px solid var(--gold);
+    animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .modal-container.is-wide {
-  width: min(980px, 100%);
+  width: min(960px, 100%);
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes modalIn {
@@ -42,107 +80,175 @@
   }
 }
 
-.modal-close {
-  position: absolute;
-  top: 0.9rem;
-  right: 0.9rem;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(229, 195, 119, 0.35);
-  background: rgba(10, 17, 41, 0.65);
-  color: var(--ivory);
+/* Fixed modal header + live 2px antique-gold scroll progress hairline for touch phones */
+.modal-header {
+  position: relative;
+  flex-shrink: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem 0.9rem;
+  border-bottom: 1px solid rgba(200, 157, 76, 0.32);
+  background: rgba(252, 248, 240, 0.92);
 }
 
-.modal-close svg {
-  display: block;
-}
-
-/* ---------- Event / Schedule Modal (Midnight Navy + Gold) ---------- */
-.modal-navy {
-  background: linear-gradient(165deg, #101a3d 0%, #091029 100%);
-  border: 1px solid var(--gold-soft);
-  padding: clamp(1.5rem, 3.5vw, 2.3rem);
-  color: var(--ivory);
+.modal-header-text {
+  min-width: 0;
 }
 
 .modal-eyebrow {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--sindoor);
 }
 
 .modal-title {
-  margin: 0.35rem 0 0.7rem;
+  margin: 0.22rem 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-size: clamp(1.65rem, 5vw, 2.2rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.08;
+  color: var(--slate);
+}
+
+.modal-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 157, 76, 0.55);
+  background: rgba(200, 157, 76, 0.12);
+  color: var(--ink-sepia);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--sindoor);
+  border-color: var(--sindoor);
+  color: var(--paper);
+}
+
+.modal-scroll-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: rgba(74, 51, 33, 0.08);
+  pointer-events: none;
+}
+
+.modal-scroll-fill {
+  height: 100%;
+  width: 14%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  transition: width 80ms linear;
+}
+
+/* ---------- Inner Scroll Body (Corner-Safe Bespoke Gold Filament Scrollbar!) ---------- */
+.modal-scroll-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.15rem 1.35rem max(1.4rem, env(safe-area-inset-bottom));
+  margin-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(74, 51, 33, 0.08);
+  /* Subtle top/bottom fade masks tell phone guests more content sits below */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+}
+
+.modal-scroll-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll-body::-webkit-scrollbar-track {
+  background: rgba(74, 51, 33, 0.08);
+  border-radius: 999px;
+  margin: 14px 0;
+}
+
+.modal-scroll-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dbb669, #b5873b);
+  border-radius: 999px;
+}
+
+.modal-scroll-body::-webkit-scrollbar-thumb:hover {
+  background: var(--sindoor);
+}
+
+.modal-scroll-body::-webkit-scrollbar-button {
+  display: none;
 }
 
 .modal-lead {
-  margin: 0 0 1.25rem;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: rgba(251, 246, 236, 0.85);
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
 }
 
+/* ---------- Event Detail Grid ---------- */
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin-bottom: 1.25rem;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
 }
 
 .detail-box {
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(229, 195, 119, 0.2);
+  padding: 0.88rem 0.98rem;
+  border-radius: 14px;
+  background: rgba(246, 239, 226, 0.72);
+  border: 1px solid rgba(200, 157, 76, 0.34);
 }
 
 .detail-box strong {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--sindoor);
   margin-bottom: 0.3rem;
 }
 
 .detail-box p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--slate);
 }
 
 .swatch-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin-top: 0.55rem;
 }
 
 .swatch-dot {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(74, 51, 33, 0.25);
 }
 
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.35rem;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
 }
 
 .modal-link-btn {
@@ -152,11 +258,11 @@
   text-decoration: none;
 }
 
-/* ---------- Schedule Overview Cards ---------- */
+/* ---------- Schedule Cards ---------- */
 .schedule-list {
   display: grid;
-  gap: 0.85rem;
-  margin-top: 1rem;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
 }
 
 .schedule-item {
@@ -164,107 +270,105 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
-  padding: 1rem 1.1rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(229, 195, 119, 0.22);
+  gap: 0.8rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  background: rgba(246, 239, 226, 0.68);
+  border: 1px solid rgba(200, 157, 76, 0.36);
 }
 
 .schedule-item h3 {
-  margin: 0.15rem 0 0.25rem;
+  margin: 0.16rem 0 0.2rem;
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.38rem;
+  color: var(--slate);
 }
 
 .schedule-item p {
   margin: 0;
-  font-size: 0.85rem;
-  color: rgba(251, 246, 236, 0.82);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
 .schedule-item-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
-/* ---------- RSVP Modal (Warm Parchment + Maroon) ---------- */
-.modal-parchment {
-  background: linear-gradient(170deg, #fcf6eb 0%, #f3e6d3 100%);
-  border: 2px solid #d2ad5e;
-  padding: clamp(1.5rem, 3.5vw, 2.3rem);
-  color: var(--ink);
+.chip-btn {
+  border-radius: var(--radius-pill);
+  padding: 0.44rem 0.92rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--slate);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.modal-parchment .modal-close {
-  background: rgba(110, 29, 50, 0.1);
-  color: var(--maroon);
-  border-color: rgba(110, 29, 50, 0.28);
+.chip-btn:hover {
+  background: var(--sindoor);
+  border-color: var(--sindoor);
+  color: var(--paper);
 }
 
-.modal-parchment .modal-eyebrow {
-  color: var(--maroon);
-}
-
-.modal-parchment .modal-title {
-  color: var(--maroon);
-}
-
-.modal-parchment .modal-lead {
-  color: var(--ink-muted);
-}
-
+/* ---------- Shared RSVP Form (Inline & Modal!) ---------- */
 .rsvp-form {
   display: grid;
-  gap: 1rem;
+  gap: 0.95rem;
 }
 
 .rsvp-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.8rem;
 }
 
 .field-group {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .field-group label {
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--maroon);
+  color: var(--sindoor);
 }
 
 .field-group input,
 .field-group select,
 .field-group textarea {
   width: 100%;
-  padding: 0.7rem 0.85rem;
+  padding: 0.68rem 0.82rem;
   border-radius: 10px;
-  border: 1px solid rgba(110, 29, 50, 0.25);
-  background: rgba(255, 255, 255, 0.84);
-  color: var(--ink);
+  border: 1px solid rgba(74, 51, 33, 0.26);
+  background: #fffdf9;
+  color: var(--slate);
   font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field-group input:focus,
 .field-group select:focus,
 .field-group textarea:focus {
-  outline: 2px solid rgba(110, 29, 50, 0.32);
-  border-color: var(--maroon);
+  outline: none;
+  border-color: var(--sindoor);
+  box-shadow: 0 0 0 3px rgba(158, 51, 62, 0.14);
 }
 
 .rsvp-events-box {
-  padding: 0.95rem 1rem;
-  border-radius: 12px;
-  background: rgba(110, 29, 50, 0.05);
-  border: 1px solid rgba(110, 29, 50, 0.16);
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(246, 239, 226, 0.68);
+  border: 1px solid rgba(200, 157, 76, 0.36);
   display: grid;
-  gap: 0.7rem;
+  gap: 0.68rem;
 }
 
 .rsvp-event-row {
@@ -276,36 +380,36 @@
 
 .rsvp-event-meta strong {
   display: block;
-  font-size: 0.92rem;
-  color: var(--ink);
+  font-size: 0.9rem;
+  color: var(--slate);
 }
 
 .rsvp-event-meta span {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--ink-muted);
 }
 
 .pill-toggle {
   display: inline-flex;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(110, 29, 50, 0.28);
+  border: 1px solid rgba(158, 51, 62, 0.35);
   overflow: hidden;
-  background: #fff;
+  background: #fffdf9;
   flex-shrink: 0;
 }
 
 .pill-toggle button {
   border: 0;
   background: transparent;
-  padding: 0.38rem 0.78rem;
-  font-size: 0.76rem;
+  padding: 0.36rem 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .pill-toggle button.is-selected {
-  background: var(--maroon);
-  color: #fff;
+  background: var(--sindoor);
+  color: var(--paper);
 }
 
 .honeypot-field {
@@ -317,87 +421,67 @@
 
 .rsvp-status {
   margin: 0;
-  padding: 0.75rem 0.95rem;
+  padding: 0.72rem 0.9rem;
   border-radius: 10px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   line-height: 1.45;
 }
 
 .rsvp-status.is-success {
-  background: rgba(34, 107, 68, 0.12);
-  border: 1px solid rgba(34, 107, 68, 0.3);
-  color: #194d31;
+  background: rgba(63, 104, 81, 0.14);
+  border: 1px solid rgba(63, 104, 81, 0.38);
+  color: #264836;
 }
 
 .rsvp-status.is-error {
-  background: rgba(164, 38, 44, 0.12);
-  border: 1px solid rgba(164, 38, 44, 0.3);
-  color: #7c1920;
-}
-
-.btn-maroon {
-  border-radius: var(--radius-pill);
-  padding: 0.85rem 1.6rem;
-  border: 0;
-  background: linear-gradient(135deg, #7e2139, #5a1527);
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.btn-maroon:disabled {
-  opacity: 0.6;
-  cursor: wait;
+  background: rgba(158, 51, 62, 0.12);
+  border: 1px solid rgba(158, 51, 62, 0.35);
+  color: var(--sindoor-dark);
 }
 
 /* ---------- Archive Gallery & Lightbox ---------- */
 .archive-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0 1.25rem;
+  gap: 0.45rem;
+  margin: 0.65rem 0 1.15rem;
 }
 
 .filter-tab {
   border-radius: var(--radius-pill);
-  padding: 0.45rem 1rem;
-  border: 1px solid rgba(229, 195, 119, 0.3);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--ivory);
-  font-size: 0.76rem;
+  padding: 0.42rem 0.95rem;
+  border: 1px solid rgba(200, 157, 76, 0.45);
+  background: transparent;
+  color: var(--slate);
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
 }
 
 .filter-tab.is-active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #1c1306;
+  background: var(--sindoor);
+  border-color: var(--sindoor);
+  color: var(--paper);
 }
 
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 0.75rem;
 }
 
 .archive-photo-btn {
-  position: relative;
-  border: 1px solid rgba(229, 195, 119, 0.22);
+  border: 1px solid rgba(200, 157, 76, 0.4);
   border-radius: 12px;
   overflow: hidden;
   padding: 0;
   aspect-ratio: 4 / 3;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--paper-deep);
 }
 
 .archive-photo-btn img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   transition: transform 0.35s ease;
 }
 
@@ -406,11 +490,11 @@
 }
 
 .archive-empty {
-  padding: 2rem 1.25rem;
+  padding: 1.75rem 1.1rem;
   text-align: center;
   border-radius: 14px;
-  border: 1px dashed rgba(229, 195, 119, 0.35);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--gold);
+  background: rgba(246, 239, 226, 0.55);
 }
 
 .lightbox-frame {
@@ -421,20 +505,20 @@
 
 .lightbox-frame img {
   width: 100%;
-  max-height: 62dvh;
+  max-height: 58svh;
   object-fit: contain;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  background: var(--slate);
 }
 
 .lightbox-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 600px) {
   .detail-grid,
   .rsvp-row-2 {
     grid-template-columns: 1fr;

@@ -27,9 +27,9 @@ export function openArchiveModal() {
           <img src="${current.src}" alt="${escapeHtml(current.caption || 'Wedding photograph')}" />
           <p class="modal-lead" style="margin:0;">${escapeHtml(current.caption || '')}</p>
           <div class="lightbox-controls">
-            <button type="button" class="btn-secondary" data-lb="prev">← Previous</button>
-            <button type="button" class="btn-secondary" data-lb="back">Back to Grid</button>
-            <button type="button" class="btn-secondary" data-lb="next">Next →</button>
+            <button type="button" class="chip-btn" data-lb="prev">← Prev</button>
+            <button type="button" class="chip-btn" data-lb="back">All Photos</button>
+            <button type="button" class="chip-btn" data-lb="next">Next →</button>
           </div>
         </div>
       `;
@@ -50,8 +50,6 @@ export function openArchiveModal() {
     }
 
     wrapper.innerHTML = `
-      <p class="modal-eyebrow">Wedding Memories</p>
-      <h2 class="modal-title">${SITE_CONFIG.couple.partnerOne} &amp; ${SITE_CONFIG.couple.partnerTwo} · Photo Archive</h2>
       <p class="modal-lead">
         ${
           photos.length > 0
@@ -60,7 +58,7 @@ export function openArchiveModal() {
                   ? ` · Photography by ${escapeHtml(archiveData.photographerCredit)}`
                   : ''
               }.`
-            : 'Our photographers will deliver galleries shortly after the celebrations in February &amp; March 2027. Bookmark this link—it becomes our living wedding album.'
+            : 'Our photographers will deliver galleries shortly after February &amp; March 2027. Bookmark this link—it becomes our living wedding album.'
         }
       </p>
 
@@ -94,14 +92,14 @@ export function openArchiveModal() {
               .join('')}
           </div>
         `
-            : '<div class="archive-empty"><p>No photos added for this ceremony yet.</p></div>'
+            : '<div class="archive-empty"><p style="margin:0;">No photos added for this ceremony yet.</p></div>'
         }
       `
           : `
         <div class="archive-empty">
-          <p class="modal-eyebrow" style="margin-bottom:0.45rem;">Coming After March 7, 2027</p>
-          <p style="margin:0; opacity:0.86;">
-            Once the Sangeet, Wedding, and Mumbai Reception photos arrive, curated highlights and full-resolution album links will appear right here.
+          <p class="eyebrow eyebrow-sindoor" style="margin-bottom:0.4rem;">Coming After March 7, 2027</p>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">
+            Once Sangeet, Wedding, and Mumbai Reception photographs arrive, curated highlights and full-resolution album links will appear right here.
           </p>
         </div>
       `
@@ -111,7 +109,7 @@ export function openArchiveModal() {
         SITE_CONFIG.fullAlbumUrl
           ? `
         <div class="modal-actions">
-          <a class="btn-primary modal-link-btn" href="${SITE_CONFIG.fullAlbumUrl}" target="_blank" rel="noopener noreferrer">
+          <a class="btn-sindoor modal-link-btn" href="${SITE_CONFIG.fullAlbumUrl}" target="_blank" rel="noopener noreferrer">
             Open Full-Resolution Album
           </a>
         </div>
@@ -137,7 +135,12 @@ export function openArchiveModal() {
   }
 
   render();
-  openModal({ contentEl: wrapper, variantClass: 'modal-navy', wide: photos.length > 0 });
+  openModal({
+    eyebrow: 'Wedding Memories',
+    title: `${SITE_CONFIG.couple.partnerOne} & ${SITE_CONFIG.couple.partnerTwo} · Archive`,
+    contentEl: wrapper,
+    wide: photos.length > 0,
+  });
 }
 
 function escapeHtml(str) {

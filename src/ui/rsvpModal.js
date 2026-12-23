@@ -3,51 +3,34 @@ import { EVENTS } from '../data/events.js';
 import { openModal } from './modalShell.js';
 
 /**
- * Custom RSVP modal wired directly to Google Apps Script (doPost) using
- * `Content-Type: text/plain;charset=utf-8` to bypass CORS preflight cleanly.
+ * Builds a reusable RSVP form wired directly to Google Apps Script (doPost)
+ * using `Content-Type: text/plain;charset=utf-8` to avoid CORS preflight.
+ * Used both inline inside the RSVP folio chapter AND inside the RSVP modal.
  */
-export function openRsvpModal() {
+export function buildRsvpForm({ idPrefix = 'rsvp' } = {}) {
   const attendance = {
     sangeet: true,
     wedding: true,
     reception: true,
   };
 
-  const wrapper = document.createElement('div');
-  wrapper.innerHTML = `
-    <p class="modal-eyebrow">Kindly Reply</p>
-    <h2 class="modal-title">RSVP · ${SITE_CONFIG.couple.partnerOne} &amp; ${SITE_CONFIG.couple.partnerTwo}</h2>
-    <p class="modal-lead">
-      ${
-        SITE_CONFIG.mode === 'archive'
-          ? 'RSVPs are now closed—thank you for celebrating with us!'
-          : 'Let us know which celebrations in Nagpur &amp; Mumbai you will join.'
-      }
-    </p>
-  `;
-
-  if (SITE_CONFIG.mode === 'archive') {
-    openModal({ contentEl: wrapper, variantClass: 'modal-parchment' });
-    return;
-  }
-
   const form = document.createElement('form');
   form.className = 'rsvp-form';
   form.innerHTML = `
     <div class="rsvp-row-2">
       <div class="field-group">
-        <label for="rsvp-name">Full Name *</label>
-        <input id="rsvp-name" name="fullName" type="text" required maxlength="100" placeholder="e.g. Aarav Sharma" />
+        <label for="${idPrefix}-name">Full Name *</label>
+        <input id="${idPrefix}-name" name="fullName" type="text" required maxlength="100" placeholder="e.g. Aarav Sharma" />
       </div>
       <div class="field-group">
-        <label for="rsvp-contact">Phone or Email *</label>
-        <input id="rsvp-contact" name="contact" type="text" required maxlength="120" placeholder="+91 98... or email" />
+        <label for="${idPrefix}-contact">Phone or Email *</label>
+        <input id="${idPrefix}-contact" name="contact" type="text" required maxlength="120" placeholder="+91 98... or email" />
       </div>
     </div>
 
     <div class="field-group">
-      <label for="rsvp-guests">Total Guests in Your Party</label>
-      <select id="rsvp-guests" name="guestCount">
+      <label for="${idPrefix}-guests">Total Guests in Your Party</label>
+      <select id="${idPrefix}-guests" name="guestCount">
         <option value="1">1 Guest (Just me)</option>
         <option value="2" selected>2 Guests</option>
         <option value="3">3 Guests</option>
@@ -74,33 +57,33 @@ export function openRsvpModal() {
     </div>
 
     <div class="field-group">
-      <label for="rsvp-notes">Dietary Preferences, Travel Info or Wishes</label>
-      <textarea id="rsvp-notes" name="notes" rows="2" maxlength="500" placeholder="Jain / vegetarian preferences, arrival dates, or a note for us..."></textarea>
+      <label for="${idPrefix}-notes">Dietary Preferences, Travel Info or Wishes</label>
+      <textarea id="${idPrefix}-notes" name="notes" rows="2" maxlength="500" placeholder="Jain / vegetarian preferences, arrival dates, or a note for us..."></textarea>
     </div>
 
-    <!-- Honeypot field for bot filtering -->
     <div class="honeypot-field" aria-hidden="true">
-      <label for="rsvp-website">Website</label>
-      <input id="rsvp-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      <label for="${idPrefix}-website">Website</label>
+      <input id="${idPrefix}-website" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
-    <div id="rsvp-status" class="rsvp-status" hidden></div>
+    <div class="rsvp-status" hidden></div>
 
-    <button id="rsvp-submit" class="btn-maroon" type="submit">Send RSVP</button>
+    <button class="btn-sindoor" type="submit" style="width:100%;">Send RSVP</button>
   `;
 
   form.querySelectorAll('.pill-toggle button').forEach((btn) => {
     btn.addEventListener('click', () => {
       const { event: evId, val } = btn.dataset;
       attendance[evId] = val === 'yes';
-      const siblings = btn.parentElement.querySelectorAll('button');
-      siblings.forEach((b) => b.classList.remove('is-selected'));
+      btn.parentElement.querySelectorAll('button').forEach((b) => {
+        b.classList.remove('is-selected');
+      });
       btn.classList.add('is-selected');
     });
   });
 
-  const statusEl = form.querySelector('#rsvp-status');
-  const submitBtn = form.querySelector('#rsvp-submit');
+  const statusEl = form.querySelector('.rsvp-status');
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -127,7 +110,7 @@ export function openRsvpModal() {
     if (!SITE_CONFIG.appsScriptUrl) {
       showStatus(
         statusEl,
-        `Preview mode: RSVP captured locally for ${fullName}. Deploy apps-script/Code.gs and paste its URL into src/config/site.js to save directly to Google Sheets.`,
+        `Preview mode: RSVP captured locally for ${fullName}. Paste your Google Apps Script URL into src/config/site.js to save directly to Google Sheets.`,
         false,
       );
       return;
@@ -153,7 +136,12 @@ export function openRsvpModal() {
         false,
       );
       form.reset();
-      resetAttendance();
+      EVENTS.forEach((ev) => {
+        attendance[ev.id] = true;
+      });
+      form.querySelectorAll('.pill-toggle button').forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.dataset.val === 'yes');
+      });
     } catch {
       showStatus(
         statusEl,
@@ -166,17 +154,28 @@ export function openRsvpModal() {
     }
   });
 
-  function resetAttendance() {
-    EVENTS.forEach((ev) => {
-      attendance[ev.id] = true;
-    });
-    form.querySelectorAll('.pill-toggle button').forEach((btn) => {
-      btn.classList.toggle('is-selected', btn.dataset.val === 'yes');
-    });
+  return form;
+}
+
+export function openRsvpModal() {
+  const wrapper = document.createElement('div');
+  const lead = document.createElement('p');
+  lead.className = 'modal-lead';
+  lead.textContent =
+    SITE_CONFIG.mode === 'archive'
+      ? 'RSVPs are now closed—thank you for celebrating with us!'
+      : 'Let us know which celebrations in Nagpur & Mumbai you will join.';
+  wrapper.appendChild(lead);
+
+  if (SITE_CONFIG.mode !== 'archive') {
+    wrapper.appendChild(buildRsvpForm({ idPrefix: 'modal-rsvp' }));
   }
 
-  wrapper.appendChild(form);
-  openModal({ contentEl: wrapper, variantClass: 'modal-parchment' });
+  openModal({
+    eyebrow: 'Kindly Reply',
+    title: `RSVP · ${SITE_CONFIG.couple.partnerOne} & ${SITE_CONFIG.couple.partnerTwo}`,
+    contentEl: wrapper,
+  });
 }
 
 function showStatus(el, message, isError) {

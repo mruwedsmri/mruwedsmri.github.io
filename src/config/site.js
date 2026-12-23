@@ -19,8 +19,8 @@ export const SITE_CONFIG = {
   },
 
   /**
-   * Paste your deployed Google Apps Script Web App URL here once published
-   * from apps-script/Code.gs. Leave empty to test the UI in local preview mode.
+   * Deployed Google Apps Script Web App URL (from apps-script/Code.gs).
+   * Leave empty to test the UI in local preview mode.
    */
   appsScriptUrl:
     'https://script.google.com/macros/s/AKfycbxJrtSuSxvTL84ucZoezGfPk1rbfI5zBhNExo74qx-q5TXdFNao3o7c5je3bnes9aqX/exec',
@@ -44,19 +44,19 @@ export const SITE_CONFIG = {
 
   /**
    * Optional direct MP3 fallback placed in public/audio/theme.mp3.
-   * Leave empty when using YouTube music above.
    */
   ambientAudioUrl: '',
 
   /**
-   * Hand-painted transparent PNG illustrations in public/images/.
-   * Replace any file in public/images/ with Mrunal's custom artwork at any time.
+   * Heirloom Pichwai artwork & monogram marks in public/images/.
    */
   customArtwork: {
-    monogram: '/images/monogram.png',
+    monogram: '/images/monogram.svg',
+    monogramMark: '/images/monogram-mark.svg',
+    monogramMarkLight: '/images/monogram-mark-light.svg',
     gate: '/images/gate-floral.png',
-    sangeet: '/images/sangeet-couple.svg',
-    wedding: '/images/wedding-couple.svg',
-    reception: '/images/reception-couple.svg',
+    sangeet: '/images/pichwai-sangeet-couple.svg',
+    wedding: '/images/pichwai-wedding-couple.svg',
+    reception: '/images/pichwai-reception-couple.svg',
   },
 };

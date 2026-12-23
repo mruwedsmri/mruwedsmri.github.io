@@ -9,8 +9,6 @@ export function openEventModal(eventId, { onOpenRsvp } = {}) {
 
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `
-    <p class="modal-eyebrow">${event.eyebrow}</p>
-    <h2 class="modal-title">${event.title}</h2>
     <p class="modal-lead">${event.description}</p>
 
     <div class="detail-grid">
@@ -22,6 +20,16 @@ export function openEventModal(eventId, { onOpenRsvp } = {}) {
         <strong>Where</strong>
         <p>${event.venueName}<br>${event.city}, Maharashtra</p>
       </div>
+      ${
+        event.baraatDisplay
+          ? `
+        <div class="detail-box" style="grid-column: 1 / -1;">
+          <strong>Baraat Procession</strong>
+          <p>Groom’s Barat starts at 9:30 am from Nirvana Residency.</p>
+        </div>
+      `
+          : ''
+      }
       <div class="detail-box" style="grid-column: 1 / -1;">
         <strong>Dress Code · ${event.dressCode}</strong>
         <p>${event.dressNote}</p>
@@ -31,18 +39,28 @@ export function openEventModal(eventId, { onOpenRsvp } = {}) {
             .join('')}
         </div>
       </div>
+      ${
+        event.coupleLook
+          ? `
+        <div class="detail-box" style="grid-column: 1 / -1;">
+          <strong>What We’re Wearing</strong>
+          <p>${event.coupleLook}</p>
+        </div>
+      `
+          : ''
+      }
     </div>
 
     <div class="modal-actions">
-      <a class="btn-primary modal-link-btn" href="${event.mapsUrl}" target="_blank" rel="noopener noreferrer">
+      <a class="btn-sindoor modal-link-btn" href="${event.mapsUrl}" target="_blank" rel="noopener noreferrer">
         Get Directions
       </a>
-      <button type="button" class="btn-secondary" data-action="ics">
+      <button type="button" class="btn-outline-gold" data-action="ics">
         Add to Calendar
       </button>
       ${
         SITE_CONFIG.mode === 'invite' && onOpenRsvp
-          ? '<button type="button" class="btn-secondary" data-action="rsvp">RSVP for This Event</button>'
+          ? '<button type="button" class="btn-outline-gold" data-action="rsvp">RSVP</button>'
           : ''
       }
     </div>
@@ -60,28 +78,31 @@ export function openEventModal(eventId, { onOpenRsvp } = {}) {
     });
   }
 
-  openModal({ contentEl: wrapper, variantClass: 'modal-navy' });
+  openModal({
+    eyebrow: event.eyebrow,
+    title: event.title,
+    contentEl: wrapper,
+  });
 }
 
 export function openScheduleModal({ onOpenRsvp, onOpenArchive } = {}) {
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `
-    <p class="modal-eyebrow">${SITE_CONFIG.couple.dateSummary}</p>
-    <h2 class="modal-title">Celebration Schedule</h2>
     <p class="modal-lead">All three celebrations across Nagpur &amp; Mumbai at a glance.</p>
     <div class="schedule-list">
       ${EVENTS.map(
         (ev) => `
         <article class="schedule-item">
           <div>
-            <span class="caption-eyebrow">${ev.eyebrow}</span>
+            <p class="eyebrow eyebrow-sindoor">${ev.eyebrow}</p>
             <h3>${ev.title}</h3>
+            ${ev.baraatDisplay ? `<p><strong>${ev.baraatDisplay}</strong></p>` : ''}
             <p>${ev.dateDisplay} · ${ev.timeDisplay} · ${ev.mealDisplay}</p>
             <p>${ev.venueAddress}</p>
           </div>
           <div class="schedule-item-actions">
-            <a class="caption-btn modal-link-btn" href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer">Map</a>
-            <button type="button" class="caption-btn" data-ics="${ev.id}">Calendar</button>
+            <a class="chip-btn modal-link-btn" href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer">Map</a>
+            <button type="button" class="chip-btn" data-ics="${ev.id}">Calendar</button>
           </div>
         </article>
       `,
@@ -90,12 +111,12 @@ export function openScheduleModal({ onOpenRsvp, onOpenArchive } = {}) {
     <div class="modal-actions">
       ${
         SITE_CONFIG.mode === 'invite' && onOpenRsvp
-          ? '<button type="button" class="btn-primary" data-action="rsvp">RSVP Now</button>'
+          ? '<button type="button" class="btn-sindoor" data-action="rsvp">RSVP Now</button>'
           : ''
       }
       ${
         onOpenArchive
-          ? '<button type="button" class="btn-secondary" data-action="archive">Photo Archive</button>'
+          ? '<button type="button" class="btn-outline-gold" data-action="archive">Photo Archive</button>'
           : ''
       }
     </div>
@@ -118,5 +139,9 @@ export function openScheduleModal({ onOpenRsvp, onOpenArchive } = {}) {
     onOpenArchive?.();
   });
 
-  openModal({ contentEl: wrapper, variantClass: 'modal-navy' });
+  openModal({
+    eyebrow: SITE_CONFIG.couple.dateSummary,
+    title: 'Celebration Schedule',
+    contentEl: wrapper,
+  });
 }

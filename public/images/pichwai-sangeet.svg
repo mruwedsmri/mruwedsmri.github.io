@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Sangeet and Ring Ceremony illustration of Mrunal in a pearl lehenga and Mrinal in a royal blue bandhgala dancing under a starlit peacock sky">
+  <defs>
+    <radialGradient id="sSky" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#223e50" />
+      <stop offset="65%" stop-color="#162936" />
+      <stop offset="100%" stop-color="#0e1b24" />
+    </radialGradient>
+    <linearGradient id="sPearl" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#fdf9f1" />
+      <stop offset="55%" stop-color="#efe6d5" />
+      <stop offset="100%" stop-color="#dccab0" />
+    </linearGradient>
+    <linearGradient id="sDupatta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6ea" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#e5d5bc" stop-opacity="0.34" />
+    </linearGradient>
+    <linearGradient id="sBlueBandh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#285075" />
+      <stop offset="55%" stop-color="#1a3754" />
+      <stop offset="100%" stop-color="#102438" />
+    </linearGradient>
+    <linearGradient id="sGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b5873b" />
+      <stop offset="50%" stop-color="#ebd08c" />
+      <stop offset="100%" stop-color="#b5873b" />
+    </linearGradient>
+    <filter id="sPaperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.93  0 0 0 0 0.88  0 0 0 0.045 0" in="noise" />
+      <feBlend in="SourceGraphic" mode="normal" />
+    </filter>
+    <g id="marigold">
+      <circle r="15" fill="#d97f26" stroke="#4a3321" stroke-width="1.3" />
+      <circle r="10.5" fill="#e89a35" stroke="#b96318" stroke-width="1" stroke-dasharray="3 2.5" />
+      <circle r="5" fill="#f3b84d" />
+    </g>
+    <g id="lotusDrop">
+      <path d="M0 0 C-10 10 -12 24 0 34 C12 24 10 10 0 0 Z" fill="#e39ba4" stroke="#4a3321" stroke-width="1.2" />
+      <path d="M0 6 C-5 14 -6 22 0 28 C6 22 5 14 0 6 Z" fill="#f5d1d4" stroke="#4a3321" stroke-width="0.9" />
+      <path d="M-8 10 C-17 16 -14 28 -4 31" fill="#cf7f8d" stroke="#4a3321" stroke-width="1.1" />
+      <path d="M8 10 C17 16 14 28 4 31" fill="#cf7f8d" stroke="#4a3321" stroke-width="1.1" />
+    </g>
+    <g id="goldStar">
+      <path d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="#e5c377" />
+    </g>
+    <g id="brassBell">
+      <circle cx="0" cy="-6" r="3" fill="#c89d4c" stroke="#4a3321" stroke-width="1" />
+      <path d="M-4 -3 C-10 4 -10 15 -14 19 L14 19 C10 15 10 4 4 -3 Z" fill="url(#sGold)" stroke="#4a3321" stroke-width="1.3" />
+      <path d="M-14 19 L14 19" stroke="#4a3321" stroke-width="1.5" />
+      <circle cx="0" cy="21" r="3" fill="#9a6f28" stroke="#4a3321" stroke-width="1" />
+    </g>
+  </defs>
+
+  <!-- Night Sky Wash -->
+  <rect width="900" height="1200" fill="url(#sSky)" />
+
+  <!-- Subtle Pichwai Halo & Scalloped Moon Arch -->
+  <circle cx="450" cy="495" r="300" fill="#1e3849" fill-opacity="0.55" stroke="#c89d4c" stroke-opacity="0.22" stroke-width="1.5" />
+  <circle cx="450" cy="495" r="268" fill="none" stroke="#c89d4c" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="5 7" />
+
+  <!-- Antique Gold Crescent Moon -->
+  <path d="M726 168 A44 44 0 1 1 680 232 A36 36 0 1 0 726 168 Z" fill="#e9cf8a" stroke="#c89d4c" stroke-width="1.2" opacity="0.92" />
+
+  <!-- Stars & Gold Sparkles -->
+  <g opacity="0.88">
+    <use href="#goldStar" transform="translate(178 210) scale(1.1)" />
+    <use href="#goldStar" transform="translate(274 282) scale(0.75)" />
+    <use href="#goldStar" transform="translate(612 248) scale(0.9)" />
+    <use href="#goldStar" transform="translate(756 360) scale(0.85)" />
+    <use href="#goldStar" transform="translate(132 456) scale(0.7)" />
+    <use href="#goldStar" transform="translate(788 532) scale(0.72)" />
+    <use href="#goldStar" transform="translate(238 612) scale(0.55)" />
+    <use href="#goldStar" transform="translate(668 654) scale(0.62)" />
+    <circle cx="115" cy="276" r="2.6" fill="#f0d99c" />
+    <circle cx="348" cy="186" r="2.4" fill="#f0d99c" />
+    <circle cx="520" cy="212" r="2.2" fill="#f0d99c" />
+    <circle cx="806" cy="264" r="2.5" fill="#f0d99c" />
+    <circle cx="204" cy="368" r="2" fill="#f0d99c" />
+    <circle cx="696" cy="436" r="2.2" fill="#f0d99c" />
+    <circle cx="158" cy="558" r="1.9" fill="#f0d99c" />
+    <circle cx="748" cy="614" r="2" fill="#f0d99c" />
+    <circle cx="448" cy="148" r="2.3" fill="#f0d99c" />
+    <circle cx="326" cy="360" r="1.8" fill="#f0d99c" />
+    <circle cx="582" cy="348" r="1.8" fill="#f0d99c" />
+    <circle cx="496" cy="296" r="1.6" fill="#f0d99c" />
+  </g>
+
+  <!-- Hanging Pichwai Marigold & Lotus Garlands along Top -->
+  <g>
+    <!-- Garland strands -->
+    <line x1="78" y1="0" x2="78" y2="196" stroke="#c89d4c" stroke-width="2" />
+    <use href="#marigold" transform="translate(78 34) scale(0.95)" />
+    <use href="#marigold" transform="translate(78 72) scale(0.95)" />
+    <use href="#marigold" transform="translate(78 110) scale(0.9)" />
+    <use href="#marigold" transform="translate(78 146) scale(0.86)" />
+    <use href="#lotusDrop" transform="translate(78 168) scale(1.05)" />
+
+    <line x1="154" y1="0" x2="154" y2="132" stroke="#c89d4c" stroke-width="1.8" />
+    <use href="#marigold" transform="translate(154 28) scale(0.86)" />
+    <use href="#marigold" transform="translate(154 64) scale(0.84)" />
+    <use href="#brassBell" transform="translate(154 98) scale(1)" />
+
+    <line x1="230" y1="0" x2="230" y2="96" stroke="#c89d4c" stroke-width="1.6" />
+    <use href="#marigold" transform="translate(230 26) scale(0.78)" />
+    <use href="#marigold" transform="translate(230 56) scale(0.76)" />
+    <use href="#lotusDrop" transform="translate(230 74) scale(0.8)" />
+
+    <line x1="670" y1="0" x2="670" y2="96" stroke="#c89d4c" stroke-width="1.6" />
+    <use href="#marigold" transform="translate(670 26) scale(0.78)" />
+    <use href="#marigold" transform="translate(670 56) scale(0.76)" />
+    <use href="#lotusDrop" transform="translate(670 74) scale(0.8)" />
+
+    <line x1="746" y1="0" x2="746" y2="132" stroke="#c89d4c" stroke-width="1.8" />
+    <use href="#marigold" transform="translate(746 28) scale(0.86)" />
+    <use href="#marigold" transform="translate(746 64) scale(0.84)" />
+    <use href="#brassBell" transform="translate(746 98) scale(1)" />
+
+    <line x1="822" y1="0" x2="822" y2="196" stroke="#c89d4c" stroke-width="2" />
+    <use href="#marigold" transform="translate(822 34) scale(0.95)" />
+    <use href="#marigold" transform="translate(822 72) scale(0.95)" />
+    <use href="#marigold" transform="translate(822 110) scale(0.9)" />
+    <use href="#marigold" transform="translate(822 146) scale(0.86)" />
+    <use href="#lotusDrop" transform="translate(822 168) scale(1.05)" />
+
+    <!-- Delicate curved pearl swag across top -->
+    <path d="M78 46 Q264 136 450 56 Q636 136 822 46" fill="none" stroke="#e5c377" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" />
+    <use href="#lotusDrop" transform="translate(450 54) scale(0.9)" />
+  </g>
+
+  <!-- Subtle Pichwai Courtyard Carpet & Ground Shadow -->
+  <ellipse cx="450" cy="1008" rx="260" ry="32" fill="#0d171f" fill-opacity="0.72" />
+  <ellipse cx="450" cy="1008" rx="242" ry="22" fill="none" stroke="#c89d4c" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="6 6" />
+
+  <!-- Subtle Corner Pichwai Lotus Leaves framing lower edge -->
+  <g opacity="0.75">
+    <path d="M-20 1120 Q80 990 185 1060 Q100 1135 -20 1160 Z" fill="#2e5645" stroke="#4a3321" stroke-width="1.5" />
+    <path d="M18 1065 Q85 955 128 996 Q116 1058 18 1065 Z" fill="#3f6851" stroke="#4a3321" stroke-width="1.4" />
+    <path d="M920 1120 Q820 990 715 1060 Q800 1135 920 1160 Z" fill="#2e5645" stroke="#4a3321" stroke-width="1.5" />
+    <path d="M882 1065 Q815 955 772 996 Q784 1058 882 1065 Z" fill="#3f6851" stroke="#4a3321" stroke-width="1.4" />
+  </g>
+
+  <!-- ============== MRUNAL & MRINAL — SANGEET (Dancing) ============== -->
+  <!-- Sheer Pearl Dupatta flowing behind Mrunal -->
+  <path d="M276 472 C192 518 134 612 106 720 C166 734 218 696 254 636 C272 586 286 528 296 480 Z" fill="url(#sDupatta)" stroke="#c89d4c" stroke-width="1.6" />
+  <path d="M126 706 C178 708 218 666 244 614" fill="none" stroke="#e5c377" stroke-width="1.2" stroke-dasharray="3 5" />
+
+  <!-- MRUNAL (Left — Pearl Ivory Lehenga, half a head shorter) -->
+  <g id="mrunal-sangeet">
+    <!-- Flowing lush wavy dark hair behind shoulders -->
+    <path d="M312 372 C264 398 242 468 260 546 C284 560 364 560 388 530 C406 474 394 404 352 372 Z" fill="#1d1414" stroke="#4a3321" stroke-width="1.5" />
+
+    <!-- Delicate feet & pearl mojari -->
+    <ellipse cx="294" cy="992" rx="26" ry="11" fill="#e5d4b7" stroke="#4a3321" stroke-width="1.4" />
+    <ellipse cx="364" cy="996" rx="26" ry="11" fill="#e5d4b7" stroke="#4a3321" stroke-width="1.4" />
+
+    <!-- Twirling Pearl Ivory Embroidered Lehenga -->
+    <path d="M294 606 L372 606 C428 730 486 856 502 952 C416 1004 236 1004 164 946 C204 844 252 722 294 606 Z" fill="url(#sPearl)" stroke="#4a3321" stroke-width="2" />
+    <!-- Vertical gold/pearl embroidery panels -->
+    <path d="M306 608 C272 728 232 848 194 958" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="4 5" />
+    <path d="M332 608 C326 736 318 860 314 982" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="4 5" />
+    <path d="M358 608 C382 732 406 856 426 972" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="4 5" />
+    <!-- Ornate pearl & antique gold border -->
+    <path d="M174 920 C252 968 416 968 494 924" fill="none" stroke="url(#sGold)" stroke-width="12" />
+    <path d="M174 920 C252 968 416 968 494 924" fill="none" stroke="#4a3321" stroke-width="1.2" />
+    <path d="M188 886 C262 928 404 928 480 888" fill="none" stroke="#c89d4c" stroke-width="2.2" stroke-dasharray="2 7" stroke-linecap="round" />
+    <!-- Scattered pearl butis -->
+    <g fill="#ffffff" stroke="#c89d4c" stroke-width="0.9">
+      <circle cx="272" cy="760" r="3.2" /><circle cx="332" cy="744" r="3.2" /><circle cx="394" cy="766" r="3.2" />
+      <circle cx="242" cy="832" r="3.6" /><circle cx="322" cy="824" r="3.6" /><circle cx="408" cy="836" r="3.6" />
+      <circle cx="290" cy="690" r="2.8" /><circle cx="366" cy="688" r="2.8" /><circle cx="442" cy="884" r="3.4" />
+    </g>
+    <!-- Waistband -->
+    <path d="M292 598 C318 608 348 608 374 598 L376 618 C348 628 318 628 290 618 Z" fill="url(#sGold)" stroke="#4a3321" stroke-width="1.4" />
+
+    <!-- Pearl embroidered choli blouse -->
+    <path d="M286 482 C308 468 354 468 378 484 L372 560 C346 572 316 572 292 560 Z" fill="url(#sPearl)" stroke="#4a3321" stroke-width="1.8" />
+    <path d="M296 544 C318 552 346 552 368 544" fill="none" stroke="#c89d4c" stroke-width="2.2" stroke-dasharray="3 4" />
+    <!-- Front draped pearl dupatta sash -->
+    <path d="M368 484 C338 530 296 578 264 616 L284 632 C322 592 360 546 382 496 Z" fill="#f7efe1" fill-opacity="0.92" stroke="#c89d4c" stroke-width="1.6" />
+
+    <!-- Raised arm dancing up to meet Mrinal's hand -->
+    <path d="M368 492 C398 440 426 380 456 324 L478 338 C446 400 416 460 384 510 Z" fill="#c99370" stroke="#4a3321" stroke-width="1.5" />
+    <!-- Gold & pearl bangles -->
+    <circle cx="446" cy="364" r="10" fill="none" stroke="#ebd08c" stroke-width="4" />
+    <circle cx="439" cy="378" r="10" fill="none" stroke="#ffffff" stroke-width="3" />
+    <!-- Left arm curving gracefully down to hold skirt edge -->
+    <path d="M290 492 C248 534 226 576 248 614 L268 602 C252 574 268 540 306 508 Z" fill="#c99370" stroke="#4a3321" stroke-width="1.5" />
+    <ellipse cx="258" cy="614" rx="14" ry="12" fill="#c99370" stroke="#4a3321" stroke-width="1.3" />
+
+    <!-- Neck & Warm likeness face of Mrunal (radiant wide smile, NO glasses) -->
+    <rect x="319" y="440" width="24" height="38" rx="10" fill="#bd8562" stroke="#4a3321" stroke-width="1.4" />
+    <!-- Pearl bridal choker -->
+    <path d="M312 466 Q331 482 350 466" fill="none" stroke="#ebd08c" stroke-width="5" />
+    <path d="M314 470 Q331 484 348 470" fill="none" stroke="#fffdf7" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round" />
+
+    <ellipse cx="332" cy="410" rx="34" ry="40" fill="#cf9874" stroke="#4a3321" stroke-width="1.8" />
+    <!-- Soft rosy Pichwai blush cheeks -->
+    <ellipse cx="314" cy="418" rx="7" ry="4" fill="#d97b76" opacity="0.34" />
+    <ellipse cx="352" cy="418" rx="7" ry="4" fill="#d97b76" opacity="0.34" />
+    <!-- Expressive dark almond eyes & arched brows -->
+    <path d="M311 397 Q321 391 329 396" fill="none" stroke="#241818" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M337 396 Q346 391 356 397" fill="none" stroke="#241818" stroke-width="2.4" stroke-linecap="round" />
+    <ellipse cx="321" cy="405" rx="4.5" ry="3.2" fill="#201515" />
+    <ellipse cx="346" cy="405" rx="4.5" ry="3.2" fill="#201515" />
+    <circle cx="322.2" cy="403.8" r="1.2" fill="#fff" />
+    <circle cx="347.2" cy="403.8" r="1.2" fill="#fff" />
+    <!-- Gentle sculpted nose -->
+    <path d="M334 404 C336 413 338 418 333 421" fill="none" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" />
+    <!-- Signature wide open happy smile -->
+    <path d="M317 427 Q334 443 351 427 Q334 431 317 427 Z" fill="#fffaf3" stroke="#7d2c36" stroke-width="1.8" />
+    <path d="M316 427 Q334 445 352 427" fill="none" stroke="#8f2d3a" stroke-width="1.6" />
+    <!-- Parted wavy dark hair framing face -->
+    <path d="M296 414 C290 374 316 360 334 364 C356 360 374 378 368 412 C360 388 346 378 333 376 C320 378 304 388 296 414 Z" fill="#1d1414" stroke="#4a3321" stroke-width="1.4" />
+    <!-- Tiny pearl maang tikka & bindi -->
+    <circle cx="334" cy="378" r="3.6" fill="#ebd08c" stroke="#4a3321" stroke-width="0.9" />
+    <circle cx="334" cy="389" r="2" fill="#9e333e" />
+    <!-- Jhumkas -->
+    <circle cx="297" cy="422" r="5" fill="#ebd08c" stroke="#4a3321" stroke-width="1.1" />
+    <circle cx="297" cy="428" r="2.8" fill="#ffffff" />
+    <circle cx="367" cy="422" r="5" fill="#ebd08c" stroke="#4a3321" stroke-width="1.1" />
+    <circle cx="367" cy="428" r="2.8" fill="#ffffff" />
+  </g>
+
+  <!-- MRINAL (Right — Royal Blue Bandhgala, signature dark glasses, beard, taller) -->
+  <g id="mrinal-sangeet">
+    <!-- Cream tailored trousers -->
+    <path d="M510 668 L488 972 L536 972 L558 742 L582 972 L630 972 L614 666 Z" fill="#f3ead9" stroke="#4a3321" stroke-width="1.8" />
+    <!-- Classic loafers -->
+    <path d="M466 984 C478 968 518 966 538 976 L536 996 L466 996 Z" fill="#1f1a1c" stroke="#4a3321" stroke-width="1.4" />
+    <path d="M578 982 C594 966 632 968 648 980 L646 996 L578 996 Z" fill="#1f1a1c" stroke="#4a3321" stroke-width="1.4" />
+
+    <!-- Right arm reaching up holding Mrunal's hand -->
+    <path d="M510 436 C494 390 480 358 468 328 L492 318 C508 354 522 392 536 426 Z" fill="url(#sBlueBandh)" stroke="#4a3321" stroke-width="1.7" />
+    <!-- Joined hands overhead -->
+    <ellipse cx="468" cy="322" rx="18" ry="13" transform="rotate(-14 468 322)" fill="#cc9470" stroke="#4a3321" stroke-width="1.5" />
+
+    <!-- Left arm curving warmly at side -->
+    <path d="M620 438 C660 492 666 560 634 612 L610 598 C634 556 628 504 598 456 Z" fill="url(#sBlueBandh)" stroke="#4a3321" stroke-width="1.7" />
+    <ellipse cx="622" cy="608" rx="13" ry="14" fill="#cc9470" stroke="#4a3321" stroke-width="1.4" />
+
+    <!-- Royal Bluish Peacock Bandhgala Jacket -->
+    <path d="M496 422 C528 400 600 400 628 424 L646 692 C596 716 530 716 488 690 Z" fill="url(#sBlueBandh)" stroke="#4a3321" stroke-width="2" />
+    <!-- Subtle gold bandhgala collar & buttons -->
+    <path d="M532 406 Q562 392 592 406 L588 426 Q562 414 536 426 Z" fill="#18334e" stroke="url(#sGold)" stroke-width="2.2" />
+    <line x1="562" y1="422" x2="562" y2="704" stroke="#ebd08c" stroke-width="1.8" stroke-opacity="0.7" />
+    <g fill="url(#sGold)" stroke="#4a3321" stroke-width="0.9">
+      <circle cx="562" cy="454" r="5" /><circle cx="562" cy="492" r="5" /><circle cx="562" cy="530" r="5" /><circle cx="562" cy="568" r="5" /><circle cx="562" cy="606" r="5" />
+    </g>
+    <!-- Gold & pearl pocket square -->
+    <path d="M588 486 L614 486 L604 466 Z" fill="#f3e8d2" stroke="#c89d4c" stroke-width="1.2" />
+    <line x1="586" y1="487" x2="616" y2="487" stroke="#c89d4c" stroke-width="2" />
+    <!-- Subtle cuff trim -->
+    <line x1="504" y1="684" x2="628" y2="684" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4 6" stroke-opacity="0.65" />
+
+    <!-- Neck & Mrinal's authentic likeness (side-swept thick dark hair, beard, thick dark rectangular glasses) -->
+    <rect x="546" y="366" width="32" height="44" rx="12" fill="#bd8562" stroke="#4a3321" stroke-width="1.5" />
+    <ellipse cx="562" cy="336" rx="38" ry="44" fill="#ce9672" stroke="#4a3321" stroke-width="1.9" />
+    <!-- Ears -->
+    <ellipse cx="523" cy="338" rx="6" ry="11" fill="#c78d6a" stroke="#4a3321" stroke-width="1.3" />
+    <ellipse cx="601" cy="338" rx="6" ry="11" fill="#c78d6a" stroke="#4a3321" stroke-width="1.3" />
+    <!-- Thick neatly trimmed dark beard & mustache -->
+    <path d="M526 346 C528 378 548 386 562 386 C578 386 596 378 598 346 C592 362 582 370 562 370 C542 370 532 362 526 346 Z" fill="#231918" opacity="0.88" />
+    <path d="M544 352 Q562 346 580 352 Q562 356 544 352 Z" fill="#201616" />
+    <!-- Friendly happy open smile -->
+    <path d="M546 358 Q562 372 578 358 Q562 361 546 358 Z" fill="#fffaf3" stroke="#5b3430" stroke-width="1.5" />
+    <!-- Thick dark eyebrows -->
+    <path d="M532 318 Q544 312 556 317" fill="none" stroke="#1e1515" stroke-width="3" stroke-linecap="round" />
+    <path d="M568 317 Q580 312 592 318" fill="none" stroke="#1e1515" stroke-width="3" stroke-linecap="round" />
+    <!-- Eyes -->
+    <ellipse cx="545" cy="330" rx="4.2" ry="3.2" fill="#1b1212" />
+    <ellipse cx="579" cy="330" rx="4.2" ry="3.2" fill="#1b1212" />
+    <circle cx="546" cy="329" r="1.2" fill="#fff" />
+    <circle cx="580" cy="329" r="1.2" fill="#fff" />
+    <!-- SIGNATURE thick dark rectangular glasses -->
+    <g fill="rgba(220,235,245,0.16)" stroke="#171416" stroke-width="3.4">
+      <rect x="528" y="320" width="29" height="20" rx="4" />
+      <rect x="567" y="320" width="29" height="20" rx="4" />
+      <line x1="557" y1="329" x2="567" y2="329" stroke-width="3" />
+      <line x1="524" y1="326" x2="528" y2="326" stroke-width="2.6" />
+      <line x1="596" y1="326" x2="600" y2="326" stroke-width="2.6" />
+    </g>
+    <!-- Nose -->
+    <path d="M562 332 C561 341 560 344 565 347" fill="none" stroke="#4a3321" stroke-width="1.5" stroke-linecap="round" />
+    <!-- Signature thick dark side-swept hair -->
+    <path d="M521 324 C518 282 544 268 574 272 C598 275 608 294 602 324 C596 304 584 298 566 298 C544 298 532 302 521 324 Z" fill="#1b1414" stroke="#4a3321" stroke-width="1.5" />
+    <path d="M532 292 C548 282 572 282 590 294" fill="none" stroke="#3a2f2e" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+
+  <!-- Very soft calm bottom vignette so text dock sits cleanly -->
+  <rect x="0" y="1028" width="900" height="172" fill="#162936" fill-opacity="0.35" />
+</svg>
