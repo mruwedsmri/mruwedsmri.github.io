@@ -3,9 +3,10 @@
  * Zero stray hues across Cover, Sangeet, Wedding, Reception, RSVP, Archive.
  * ===================================================================== */
 :root {
-  --font-serif: 'Cormorant Infant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-display);
+  --font-prose: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Core Pichwai Ink Box */
   --paper: #f6efe2;

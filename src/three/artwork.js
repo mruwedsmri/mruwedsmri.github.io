@@ -143,27 +143,39 @@ export function createSignTexture({
     ctx.restore();
   });
 
-  // Top ornamental divider
-  ctx.fillStyle = border;
-  ctx.font = '400 26px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('✦   ─   ✦', canvas.width / 2, 88);
+  // Top ornamental divider (crisp vector diamonds & rule — no OS glyph fallback)
+  const midX = canvas.width / 2;
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(midX - 42, 79);
+  ctx.lineTo(midX + 42, 79);
+  ctx.stroke();
+  [-62, 62].forEach((offsetX) => {
+    ctx.save();
+    ctx.translate(midX + offsetX, 79);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = border;
+    ctx.fillRect(-5.5, -5.5, 11, 11);
+    ctx.restore();
+  });
 
   // Main Serif Title
+  ctx.textAlign = 'center';
   ctx.fillStyle = textColor;
   ctx.font = '600 68px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(title, canvas.width / 2, extraLine ? 162 : 178);
+  ctx.fillText(title, midX, extraLine ? 162 : 178);
 
   // Subtitle
   ctx.fillStyle = subColor;
-  ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(subtitle, canvas.width / 2, extraLine ? 214 : 236);
+  ctx.font = '600 30px "Instrument Sans", sans-serif';
+  ctx.fillText(subtitle, midX, extraLine ? 214 : 236);
 
   // Optional Barat / Venue highlight line
   if (extraLine) {
     ctx.fillStyle = accentTextColor;
-    ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(extraLine, canvas.width / 2, 260);
+    ctx.font = '600 25px "Instrument Sans", sans-serif';
+    ctx.fillText(extraLine, midX, 260);
   }
 
   // Rule
@@ -184,8 +196,10 @@ export function createSignTexture({
   ctx.fill();
 
   ctx.fillStyle = ctaText;
-  ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '700 24px "Instrument Sans", sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '2.5px';
   ctx.fillText(cta.toUpperCase(), canvas.width / 2, btnY + 46);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -242,8 +256,10 @@ export function createArchivePortraitTexture({
   ctx.fillText(title, 256, 610);
 
   ctx.fillStyle = '#9e333e';
-  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '700 20px "Instrument Sans", sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
   ctx.fillText(subtitle.toUpperCase(), 256, 644);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -291,12 +307,15 @@ export function createRsvpEnvelopeTexture() {
   // Top monogram & large crisp RSVP typography
   ctx.textAlign = 'center';
   ctx.fillStyle = '#9e333e';
-  ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('M  &  M  ·  2 0 2 7', 384, 96);
+  ctx.font = '600 26px "Instrument Sans", sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
+  ctx.fillText('M & M · 2027', 384, 96);
 
   ctx.fillStyle = '#162936';
   ctx.font = '600 94px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText('R . S . V . P .', 384, 198);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '12px';
+  ctx.fillText('R.S.V.P.', 384, 198);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
   // Decorative calligraphy reply lines
   ctx.strokeStyle = 'rgba(74, 51, 33, 0.25)';

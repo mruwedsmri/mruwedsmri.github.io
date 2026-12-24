@@ -99,19 +99,19 @@
 
 .modal-eyebrow {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--sindoor);
 }
 
 .modal-title {
   margin: 0.22rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 5vw, 2.2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.68rem, 5vw, 2.24rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.1;
   color: var(--slate);
 }
 
@@ -193,8 +193,9 @@
 
 .modal-lead {
   margin: 0 0 1.15rem;
-  font-size: 0.92rem;
-  line-height: 1.56;
+  font-family: var(--font-prose);
+  font-size: 1rem;
+  line-height: 1.58;
   color: var(--ink-muted);
 }
 
@@ -215,8 +216,8 @@
 
 .detail-box strong {
   display: block;
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sindoor);
   margin-bottom: 0.3rem;
@@ -224,8 +225,10 @@
 
 .detail-box p {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.48;
+  font-family: var(--font-prose);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   color: var(--slate);
 }
 
@@ -234,8 +237,10 @@
   padding-left: 1.1rem;
   display: grid;
   gap: 0.28rem;
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-family: var(--font-prose);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   color: var(--slate);
 }
 
@@ -298,14 +303,18 @@
 
 .schedule-item h3 {
   margin: 0.16rem 0 0.2rem;
-  font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.42rem;
   color: var(--slate);
 }
 
 .schedule-item p {
   margin: 0;
-  font-size: 0.82rem;
+  font-family: var(--font-prose);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }
 
@@ -318,9 +327,9 @@
 .chip-btn {
   border-radius: var(--radius-pill);
   padding: 0.44rem 0.92rem;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 1px solid var(--gold);
   background: transparent;
@@ -353,9 +362,9 @@
 }
 
 .field-group label {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--sindoor);
 }
@@ -447,12 +456,14 @@
 
 .rsvp-event-meta strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--slate);
 }
 
 .rsvp-event-meta span {
-  font-size: 0.76rem;
+  font-family: var(--font-prose);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }
 
@@ -469,7 +480,7 @@
   border: 0;
   background: transparent;
   padding: 0.38rem 0.85rem;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -497,8 +508,9 @@
   margin: 0;
   padding: 0.72rem 0.9rem;
   border-radius: 10px;
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-family: var(--font-prose);
+  font-size: 0.94rem;
+  line-height: 1.48;
 }
 
 .rsvp-status.is-success {
@@ -527,7 +539,7 @@
   border: 1px solid rgba(200, 157, 76, 0.45);
   background: transparent;
   color: var(--slate);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -569,6 +581,12 @@
   border-radius: 14px;
   border: 1px dashed var(--gold);
   background: rgba(246, 239, 226, 0.55);
+}
+
+.archive-empty p:not(.eyebrow) {
+  font-family: var(--font-prose);
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .lightbox-frame {

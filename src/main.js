@@ -95,12 +95,24 @@ let experience = null;
 let experiencePromise = null;
 let captionSwapTimer = null;
 
+function waitForCanvasFonts() {
+  if (!document.fonts?.load) return Promise.resolve();
+  const fontLoads = Promise.all([
+    document.fonts.load('600 68px "Cormorant Garamond"'),
+    document.fonts.load('600 30px "Instrument Sans"'),
+    document.fonts.load('700 24px "Instrument Sans"'),
+    document.fonts.ready,
+  ]).catch(() => {});
+  const timeout = new Promise((resolve) => setTimeout(resolve, 2000));
+  return Promise.race([fontLoads, timeout]);
+}
+
 function ensureExperience() {
   if (experience) return Promise.resolve(experience);
   if (experiencePromise) return experiencePromise;
 
-  experiencePromise = import('./three/engine.js')
-    .then(({ initThreeExperience }) => {
+  experiencePromise = Promise.all([import('./three/engine.js'), waitForCanvasFonts()])
+    .then(([{ initThreeExperience }]) => {
       const canvas = document.getElementById('webgl-canvas');
       experience = initThreeExperience({
         canvas,
