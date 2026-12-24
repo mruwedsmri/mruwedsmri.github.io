@@ -40,7 +40,7 @@ export const SITE_CONFIG = {
     title: "We're Getting Married",
     artist: 'Peter Cat Recording Co.',
     youtubeUrl: 'https://www.youtube.com/watch?v=X7v0dFCWH7k',
-    startSeconds: 7,
+    startSeconds: 35,
   },
 
   /**

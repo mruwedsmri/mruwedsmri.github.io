@@ -455,7 +455,7 @@ function setupAmbientAudio() {
     let ytFailed = false;
     const ytController = createYouTubeAudioController({
       videoId: SITE_CONFIG.music.youtubeVideoId,
-      startSeconds: SITE_CONFIG.music.startSeconds ?? 7,
+      startSeconds: SITE_CONFIG.music.startSeconds ?? 35,
       mountEl,
       onStateChange: (state) => syncMusicButtons(state),
       onError: () => {
@@ -476,7 +476,7 @@ function setupAmbientAudio() {
     muteBtn.addEventListener('click', handleToggleClick);
     entryMuteBtn.addEventListener('click', handleToggleClick);
 
-    // If browser blocks unmuted autoplay on initial load, start from 0:07 on very first interaction
+    // If browser blocks unmuted autoplay on initial load, start from 0:35 on very first interaction
     const gestureEvents = ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'keydown'];
     const onFirstGesture = (e) => {
       if (e.target?.closest?.('#entry-mute-btn, #mute-btn')) {
@@ -503,7 +503,7 @@ function setupAmbientAudio() {
   if (!SITE_CONFIG.ambientAudioUrl) return null;
   const audio = new Audio(SITE_CONFIG.ambientAudioUrl);
   audio.loop = true;
-  const startAt = SITE_CONFIG.music?.startSeconds ?? 7;
+  const startAt = SITE_CONFIG.music?.startSeconds ?? 35;
   muteBtn.hidden = false;
   entryMuteBtn.hidden = false;
   let playing = false;
