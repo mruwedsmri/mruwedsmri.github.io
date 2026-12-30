@@ -268,6 +268,8 @@ body {
 }
 
 .entry-stage {
+  --entry-card-w: min(84vw, 560px);
+  position: relative;
   margin: auto 0;
   width: 100%;
   max-width: 100%;
@@ -276,11 +278,28 @@ body {
   align-items: center;
 }
 
-.entry-ganpati {
+.entry-card {
   position: relative;
-  z-index: 5;
-  width: clamp(74px, 19vw, 108px);
-  margin-bottom: clamp(-2.2rem, -5.4vw, -1.35rem);
+  container-type: inline-size;
+  z-index: 3;
+  width: var(--entry-card-w);
+  max-width: 100%;
+  margin-top: calc(var(--entry-card-w) * 0.26);
+  margin-bottom: calc(var(--entry-card-w) * 0.11);
+  padding: clamp(0.38rem, 0.9cqw, 0.5rem);
+  border-radius: 320px 320px var(--radius-arch) var(--radius-arch);
+  border: 1.5px solid var(--gold);
+  background: #fcf8f0;
+  box-shadow: 0 22px 58px rgba(74, 51, 33, 0.12);
+}
+
+.entry-ganpati {
+  position: absolute;
+  top: -24.5cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: 18cqw;
   pointer-events: none;
   filter: drop-shadow(0 6px 14px rgba(74, 51, 33, 0.1));
 }
@@ -292,13 +311,14 @@ body {
 }
 
 .entry-toran {
-  position: relative;
-  z-index: 4;
-  width: min(100%, 440px);
-  max-width: 100%;
-  margin-bottom: clamp(-5.6rem, -15.5vw, -3.5rem);
+  position: absolute;
+  top: -13.2cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 118cqw;
   pointer-events: none;
-  filter: drop-shadow(0 10px 22px rgba(74, 51, 33, 0.1));
+  filter: drop-shadow(0 10px 20px rgba(74, 51, 33, 0.09));
 }
 
 .entry-toran img {
@@ -307,38 +327,47 @@ body {
   object-fit: contain;
 }
 
-.entry-card {
-  position: relative;
-  z-index: 3;
-  width: min(560px, 100%);
-  max-width: 100%;
-  padding: 0.48rem;
-  border-radius: 175px 175px var(--radius-arch) var(--radius-arch);
-  border: 1.5px solid var(--gold);
-  background: #fcf8f0;
-  box-shadow: 0 22px 58px rgba(74, 51, 33, 0.12);
+.entry-lotus-base {
+  position: absolute;
+  bottom: -7.5cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 138cqw;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(74, 51, 33, 0.09));
+}
+
+.entry-lotus-base img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .entry-card-inner {
-  border-radius: 169px 169px calc(var(--radius-arch) - 6px) calc(var(--radius-arch) - 6px);
+  position: relative;
+  z-index: 2;
+  border-radius: 314px 314px calc(var(--radius-arch) - 6px) calc(var(--radius-arch) - 6px);
   border: 1px dashed rgba(200, 157, 76, 0.6);
-  padding: clamp(4.2rem, 15vw, 5.0rem) clamp(1rem, 4vw, 2.2rem) clamp(1.3rem, 3.8vw, 2.1rem);
+  padding: 29.5cqw clamp(0.85rem, 4cqw, 2.3rem) 16cqw;
   text-align: center;
 }
 
 .entry-invocation {
-  margin: 0;
-  font-size: clamp(0.64rem, 2.6vw, 0.72rem);
+  margin: 0 auto;
+  max-width: 52cqw;
+  font-size: clamp(0.52rem, 1.95cqw, 0.72rem);
   font-weight: 600;
-  letter-spacing: clamp(0.11em, 0.35vw, 0.16em);
+  letter-spacing: clamp(0.08em, 0.24cqw, 0.16em);
+  line-height: 1.45;
   text-transform: uppercase;
   color: var(--ink-sepia);
 }
 
 .entry-crest {
-  width: clamp(84px, 22vw, 126px);
-  height: clamp(72px, 18vw, 106px);
-  margin: 0.5rem auto 0.4rem;
+  width: clamp(82px, 24cqw, 134px);
+  height: clamp(82px, 24cqw, 134px);
+  margin: 0.4rem auto 0.3rem;
   display: grid;
   place-items: center;
 }
@@ -354,7 +383,7 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.25rem, 10vw, 4.05rem);
+  font-size: clamp(1.95rem, 11.2cqw, 3.85rem);
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--slate);
@@ -362,16 +391,16 @@ body {
 }
 
 .entry-tagline {
-  margin: 0.5rem auto 0;
+  margin: 0.45rem auto 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.06rem, 3.6vw, 1.32rem);
+  font-size: clamp(0.95rem, 3.6cqw, 1.28rem);
   color: var(--ink-sepia);
 }
 
 .entry-dates {
-  margin: 0.65rem 0 1.15rem;
-  font-size: clamp(0.72rem, 2.5vw, 0.76rem);
+  margin: 0.6rem 0 1.05rem;
+  font-size: clamp(0.62rem, 2.2cqw, 0.76rem);
   font-weight: 600;
   letter-spacing: 0.11em;
   line-height: 1.5;
@@ -390,45 +419,26 @@ body {
 
 @media (min-width: 680px) {
   .entry-overlay {
-    padding-top: max(1.65rem, env(safe-area-inset-top));
+    padding-top: max(1.25rem, env(safe-area-inset-top));
   }
-  .entry-ganpati {
-    width: clamp(92px, 12.5vw, 118px);
-    margin-bottom: clamp(-2.6rem, -3.4vw, -1.9rem);
-  }
-  .entry-toran {
-    width: min(84vw, 635px);
-    margin-bottom: clamp(-7.4rem, -10.5vw, -5.8rem);
-  }
-  .entry-card {
-    width: min(540px, 100%);
-    border-radius: 270px 270px var(--radius-arch) var(--radius-arch);
+  .entry-stage {
+    --entry-card-w: min(74vw, 60vh, 540px);
   }
   .entry-card-inner {
-    border-radius: 264px 264px calc(var(--radius-arch) - 6px) calc(var(--radius-arch) - 6px);
-    padding: 4.8rem 2.1rem 2.1rem;
+    padding-bottom: 19.5cqw;
+  }
+  .entry-lotus-base {
+    bottom: -9.5cqw;
+    width: 144cqw;
   }
 }
 
 @media (min-width: 900px) {
   .entry-overlay {
-    padding-top: max(1.25rem, env(safe-area-inset-top));
+    padding-top: max(1rem, env(safe-area-inset-top));
   }
-  .entry-ganpati {
-    width: clamp(96px, 9.5vw, 122px);
-    margin-bottom: clamp(-2.75rem, -2.9vw, -2.1rem);
-  }
-  .entry-toran {
-    width: min(62vw, 665px);
-    margin-bottom: -7.5rem;
-  }
-  .entry-card {
-    width: min(560px, 100%);
-    border-radius: 280px 280px var(--radius-arch) var(--radius-arch);
-  }
-  .entry-card-inner {
-    border-radius: 274px 274px calc(var(--radius-arch) - 6px) calc(var(--radius-arch) - 6px);
-    padding: 5.1rem 2.2rem 2.2rem;
+  .entry-stage {
+    --entry-card-w: min(62vw, 58vh, 540px);
   }
 }
 

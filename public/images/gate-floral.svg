@@ -1,310 +1,344 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 385" fill="none" role="img" aria-label="South Indian pink, white, and red lotus and jasmine toranam garland with brass bells">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 35 760 515" fill="none" role="img" aria-label="Arch-hugging South Indian pink, white, and red lotus garland with plump braided jasmine swags, brass bells, and lotus buds">
   <defs>
-    <!-- Gradients matching Heirloom Pichwai ink box -->
-    <linearGradient id="pinkLotusOuter" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f9dce1" />
-      <stop offset="55%" stop-color="#eb9dad" />
-      <stop offset="100%" stop-color="#d26d82" />
+    <!-- Soft Watercolor Gradients (Zero Dark Ink Outlines) -->
+    <linearGradient id="pLotusBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7ced6" />
+      <stop offset="60%" stop-color="#e38fa2" />
+      <stop offset="100%" stop-color="#c9647a" />
     </linearGradient>
-    <linearGradient id="pinkLotusInner" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fdf0f2" />
-      <stop offset="65%" stop-color="#f2b7c2" />
-      <stop offset="100%" stop-color="#dd8497" />
+    <linearGradient id="pLotusMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fce5ea" />
+      <stop offset="58%" stop-color="#f0a8b8" />
+      <stop offset="100%" stop-color="#d7758c" />
     </linearGradient>
-    <linearGradient id="whiteLotusPetal" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="pLotusCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4f6" />
+      <stop offset="65%" stop-color="#f5c0cb" />
+      <stop offset="100%" stop-color="#df869b" />
+    </linearGradient>
+
+    <linearGradient id="wLotusBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf8f0" />
+      <stop offset="65%" stop-color="#efe4d2" />
+      <stop offset="100%" stop-color="#dccbb0" />
+    </linearGradient>
+    <linearGradient id="wLotusFront" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="65%" stop-color="#f7efe2" />
-      <stop offset="100%" stop-color="#e5d5bc" />
+      <stop offset="70%" stop-color="#faf3e6" />
+      <stop offset="100%" stop-color="#e9dbc4" />
     </linearGradient>
-    <linearGradient id="redRoseGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#bd3a48" />
-      <stop offset="55%" stop-color="#9e333e" />
-      <stop offset="100%" stop-color="#6d1c25" />
-    </linearGradient>
-    <linearGradient id="leafGreen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#5d8a6d" />
-      <stop offset="55%" stop-color="#3f6851" />
-      <stop offset="100%" stop-color="#2b4a39" />
-    </linearGradient>
-    <linearGradient id="leafLight" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#76a382" />
-      <stop offset="100%" stop-color="#436e56" />
-    </linearGradient>
-    <linearGradient id="lotusPadGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6b9676" />
-      <stop offset="65%" stop-color="#477259" />
-      <stop offset="100%" stop-color="#2e4f3c" />
-    </linearGradient>
-    <linearGradient id="brassBellGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8f6523" />
-      <stop offset="35%" stop-color="#ebd08a" />
-      <stop offset="65%" stop-color="#c89d4c" />
-      <stop offset="100%" stop-color="#7e5619" />
-    </linearGradient>
-    <radialGradient id="jasminePearl" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="60%" stop-color="#f7f0e2" />
-      <stop offset="100%" stop-color="#dcd0b8" />
+
+    <radialGradient id="roseOuter" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#cc4755" />
+      <stop offset="55%" stop-color="#a22b38" />
+      <stop offset="100%" stop-color="#701722" />
+    </radialGradient>
+    <radialGradient id="roseHeart" cx="45%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#9e2431" />
+      <stop offset="65%" stop-color="#721620" />
+      <stop offset="100%" stop-color="#520c14" />
     </radialGradient>
 
-    <!-- Reusable Botanical Motifs (soft watercolor tonal edges, zero dark ink outlines) -->
+    <linearGradient id="leafRich" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6fa07b" />
+      <stop offset="55%" stop-color="#447056" />
+      <stop offset="100%" stop-color="#2c4e3b" />
+    </linearGradient>
+    <linearGradient id="leafSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ab58e" />
+      <stop offset="100%" stop-color="#4d795c" />
+    </linearGradient>
+    <radialGradient id="padGrad" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#82ad89" />
+      <stop offset="60%" stop-color="#527e62" />
+      <stop offset="100%" stop-color="#355a44" />
+    </radialGradient>
+
+    <linearGradient id="brassBellGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a601f" />
+      <stop offset="32%" stop-color="#efd592" />
+      <stop offset="65%" stop-color="#c69844" />
+      <stop offset="100%" stop-color="#785016" />
+    </linearGradient>
+    <radialGradient id="malliPearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#f7efe1" />
+      <stop offset="100%" stop-color="#d7cab0" />
+    </radialGradient>
+
     <g id="leafSprig">
-      <path d="M0 0 C-9 -16 -9 -36 0 -52 C9 -36 9 -16 0 0 Z" fill="url(#leafGreen)" stroke="#2f543f" stroke-width="0.6" stroke-opacity="0.35" />
-      <path d="M0 -3 L0 -46" stroke="#85af8f" stroke-width="0.85" opacity="0.65" />
+      <path d="M0 0 C-9.5 -16 -9.5 -38 0 -55 C9.5 -38 9.5 -16 0 0 Z" fill="url(#leafRich)" />
+      <path d="M0 -3 L0 -49" stroke="#9ac2a1" stroke-width="0.85" opacity="0.62" />
+    </g>
+
+    <g id="leafSoftSprig">
+      <path d="M0 0 C-8 -14 -8 -32 0 -46 C8 -32 8 -14 0 0 Z" fill="url(#leafSoft)" />
+      <path d="M0 -3 L0 -41" stroke="#b5d6b8" stroke-width="0.75" opacity="0.55" />
     </g>
 
     <g id="lotusPad">
-      <path d="M0 0 L-22 -14 A26 26 0 1 0 18 -18 Z" fill="url(#lotusPadGrad)" stroke="#2e4f3c" stroke-width="0.6" stroke-opacity="0.35" />
-      <path d="M0 0 L-16 14 M0 0 L4 21 M0 0 L19 7 M0 0 L-21 -2" stroke="#7ea888" stroke-width="0.85" opacity="0.55" />
+      <path d="M0 0 L-24 -14 A28 28 0 1 0 19 -19 Z" fill="url(#padGrad)" />
+      <path d="M0 0 L-18 16 M0 0 L4 23 M0 0 L21 7 M0 0 L-22 -2 M0 0 L12 -15" stroke="#a3cba9" stroke-width="0.85" opacity="0.48" />
     </g>
 
-    <!-- Blooming Pink Lotus -->
     <g id="pinkLotus">
-      <!-- Back outer petals -->
-      <path d="M-8 6 C-34 2 -46 -18 -34 -34 C-18 -26 -8 -10 -8 6 Z" fill="url(#pinkLotusOuter)" stroke="#c76479" stroke-width="0.65" stroke-opacity="0.4" />
-      <path d="M8 6 C34 2 46 -18 34 -34 C18 -26 8 -10 8 6 Z" fill="url(#pinkLotusOuter)" stroke="#c76479" stroke-width="0.65" stroke-opacity="0.4" />
-      <!-- Mid petals -->
-      <path d="M-4 8 C-26 2 -32 -26 -18 -42 C-6 -30 -2 -10 -4 8 Z" fill="url(#pinkLotusOuter)" stroke="#c76479" stroke-width="0.65" stroke-opacity="0.4" />
-      <path d="M4 8 C26 2 32 -26 18 -42 C6 -30 2 -10 4 8 Z" fill="url(#pinkLotusOuter)" stroke="#c76479" stroke-width="0.65" stroke-opacity="0.4" />
-      <!-- Center upright petal -->
-      <path d="M0 10 C-14 -4 -14 -34 0 -50 C14 -34 14 -4 0 10 Z" fill="url(#pinkLotusInner)" stroke="#c76479" stroke-width="0.65" stroke-opacity="0.42" />
-      <!-- Front cupped petals -->
-      <path d="M-2 10 C-18 8 -26 -6 -16 -22 C-8 -12 -4 0 -2 10 Z" fill="url(#pinkLotusInner)" stroke="#c76479" stroke-width="0.6" stroke-opacity="0.38" />
-      <path d="M2 10 C18 8 26 -6 16 -22 C8 -12 4 0 2 10 Z" fill="url(#pinkLotusInner)" stroke="#c76479" stroke-width="0.6" stroke-opacity="0.38" />
-      <!-- Warm gold stamen hint -->
-      <ellipse cx="0" cy="-16" rx="5" ry="2.6" fill="#e5c16c" opacity="0.88" />
+      <path d="M-12 6 C-42 6 -56 -14 -44 -32 C-24 -26 -12 -10 -12 6 Z" fill="url(#pLotusBack)" />
+      <path d="M12 6 C42 6 56 -14 44 -32 C24 -26 12 -10 12 6 Z" fill="url(#pLotusBack)" />
+      <path d="M-8 8 C-36 3 -46 -26 -30 -44 C-14 -32 -6 -12 -8 8 Z" fill="url(#pLotusBack)" />
+      <path d="M8 8 C36 3 46 -26 30 -44 C14 -32 6 -12 8 8 Z" fill="url(#pLotusBack)" />
+      <path d="M-4 10 C-24 2 -28 -32 -14 -50 C-4 -36 -2 -12 -4 10 Z" fill="url(#pLotusMid)" />
+      <path d="M4 10 C24 2 28 -32 14 -50 C4 -36 2 -12 4 10 Z" fill="url(#pLotusMid)" />
+      <path d="M0 11 C-15 -6 -15 -40 0 -58 C15 -40 15 -6 0 11 Z" fill="url(#pLotusCore)" />
+      <path d="M-3 11 C-22 10 -31 -6 -20 -25 C-10 -14 -5 0 -3 11 Z" fill="url(#pLotusCore)" opacity="0.95" />
+      <path d="M3 11 C22 10 31 -6 20 -25 C10 -14 5 0 3 11 Z" fill="url(#pLotusCore)" opacity="0.95" />
+      <ellipse cx="0" cy="-16" rx="7.5" ry="3.2" fill="#e5be62" opacity="0.9" />
+      <circle cx="-4" cy="-18" r="1.1" fill="#f7e2a0" /><circle cx="0" cy="-19.5" r="1.2" fill="#f7e2a0" /><circle cx="4" cy="-18" r="1.1" fill="#f7e2a0" />
     </g>
 
-    <!-- Blooming White Lotus -->
     <g id="whiteLotus">
-      <path d="M-7 5 C-30 1 -40 -16 -29 -30 C-16 -23 -7 -8 -7 5 Z" fill="url(#whiteLotusPetal)" stroke="#d6c5ab" stroke-width="0.7" stroke-opacity="0.55" />
-      <path d="M7 5 C30 1 40 -16 29 -30 C16 -23 7 -8 7 5 Z" fill="url(#whiteLotusPetal)" stroke="#d6c5ab" stroke-width="0.7" stroke-opacity="0.55" />
-      <path d="M-3 7 C-22 1 -27 -22 -15 -37 C-5 -26 -2 -8 -3 7 Z" fill="url(#whiteLotusPetal)" stroke="#d6c5ab" stroke-width="0.7" stroke-opacity="0.55" />
-      <path d="M3 7 C22 1 27 -22 15 -37 C5 -26 2 -8 3 7 Z" fill="url(#whiteLotusPetal)" stroke="#d6c5ab" stroke-width="0.7" stroke-opacity="0.55" />
-      <path d="M0 9 C-12 -3 -12 -30 0 -44 C12 -30 12 -3 0 9 Z" fill="#ffffff" stroke="#d6c5ab" stroke-width="0.7" stroke-opacity="0.55" />
-      <ellipse cx="0" cy="-13" rx="5.5" ry="2.8" fill="#e2ba62" stroke="#c89d4c" stroke-width="0.45" stroke-opacity="0.6" />
+      <path d="M-10 5 C-38 4 -50 -14 -38 -30 C-20 -24 -10 -8 -10 5 Z" fill="url(#wLotusBack)" />
+      <path d="M10 5 C38 4 50 -14 38 -30 C20 -24 10 -8 10 5 Z" fill="url(#wLotusBack)" />
+      <path d="M-6 7 C-31 2 -39 -23 -24 -40 C-11 -29 -5 -10 -6 7 Z" fill="url(#wLotusBack)" />
+      <path d="M6 7 C31 2 39 -23 24 -40 C11 -29 5 -10 6 7 Z" fill="url(#wLotusBack)" />
+      <path d="M-3 9 C-20 1 -24 -28 -11 -45 C-3 -32 -1 -10 -3 9 Z" fill="url(#wLotusFront)" />
+      <path d="M3 9 C20 1 24 -28 11 -45 C3 -32 1 -10 3 9 Z" fill="url(#wLotusFront)" />
+      <path d="M0 10 C-13 -5 -13 -36 0 -52 C13 -36 13 -5 0 10 Z" fill="#ffffff" />
+      <ellipse cx="0" cy="-14" rx="7" ry="3.2" fill="#e5be62" opacity="0.92" />
+      <circle cx="-3.5" cy="-16.5" r="1.1" fill="#fff0b8" /><circle cx="0" cy="-17.5" r="1.2" fill="#fff0b8" /><circle cx="3.5" cy="-16.5" r="1.1" fill="#fff0b8" />
     </g>
 
-    <!-- Deep Red Rose -->
     <g id="redRose">
-      <circle cx="0" cy="0" r="18" fill="url(#redRoseGrad)" />
-      <path d="M-14 -4 C-15 -14 2 -18 11 -10 C18 -2 13 13 1 14 C-10 15 -15 5 -14 -4 Z" fill="#a8333f" stroke="#7a1f29" stroke-width="0.65" stroke-opacity="0.48" />
-      <path d="M-9 -2 C-9 -9 2 -12 7 -6 C11 0 7 9 0 9 C-6 9 -9 3 -9 -2 Z" fill="#89212c" stroke="#6c1a24" stroke-width="0.6" stroke-opacity="0.48" />
-      <path d="M-4 -1 C-4 -5 2 -6 4 -2 C6 1 3 5 -1 4 C-3 4 -4 1 -4 -1 Z" fill="#6d1c25" stroke="#e5a6ad" stroke-width="0.55" opacity="0.85" />
+      <circle cx="0" cy="0" r="20" fill="url(#roseOuter)" />
+      <path d="M-19 -2 C-20 -15 -4 -22 8 -16 C14 -12 18 -4 16 4 C10 -8 -8 -10 -19 -2 Z" fill="#cf4b58" opacity="0.72" />
+      <path d="M18 3 C18 16 2 22 -11 16 C-17 12 -19 4 -15 -4 C-9 9 9 11 18 3 Z" fill="#7d1823" opacity="0.78" />
+      <path d="M-14 -4 C-14 -14 2 -17 11 -9 C17 -2 12 12 1 13 C-9 14 -14 4 -14 -4 Z" fill="#b3303d" />
+      <path d="M-10 -2 C-9 -10 3 -12 8 -5 C12 1 7 10 0 10 C-7 10 -11 3 -10 -2 Z" fill="url(#roseHeart)" />
+      <path d="M-6 -2 C-5 -7 3 -8 5 -3 C7 1 3 6 -1 5 C-4 5 -6 1 -6 -2 Z" fill="#d96370" opacity="0.5" />
+      <path d="M-3 -1 C-3 -4 2 -5 3 -1 C4 1 2 4 -1 3 C-3 3 -3 1 -3 -1 Z" fill="#590d16" />
     </g>
 
-    <!-- Closed Hanging Pink Lotus Bud (pointing downward) -->
+    <g id="blushRose">
+      <circle cx="0" cy="0" r="15" fill="#efb2bf" />
+      <path d="M-11 -3 C-12 -11 2 -14 9 -7 C14 -1 10 10 1 11 C-8 11 -11 3 -11 -3 Z" fill="#e28d9f" />
+      <path d="M-6 -1 C-6 -7 2 -8 5 -3 C8 1 4 7 0 7 C-5 7 -6 2 -6 -1 Z" fill="#cf6b81" />
+      <circle cx="0" cy="0" r="2.5" fill="#b04960" />
+    </g>
+
     <g id="lotusBudDown">
-      <path d="M0 0 C-8 6 -10 18 0 30 C10 18 8 6 0 0 Z" fill="url(#pinkLotusOuter)" stroke="#c76479" stroke-width="0.6" stroke-opacity="0.38" />
-      <path d="M0 3 C-4 10 -4 19 0 26 C4 19 4 10 0 3 Z" fill="url(#pinkLotusInner)" stroke="#c76479" stroke-width="0.5" stroke-opacity="0.35" />
-      <!-- Green calyx sepals -->
-      <path d="M-6 2 Q0 10 6 2 Q0 5 -6 2 Z" fill="url(#leafGreen)" stroke="#2f543f" stroke-width="0.5" stroke-opacity="0.35" />
+      <path d="M0 0 C-8.5 7 -11 20 0 32 C11 20 8.5 7 0 0 Z" fill="url(#pLotusBack)" />
+      <path d="M0 3 C-4.5 11 -4.5 20 0 28 C4.5 20 4.5 11 0 3 Z" fill="url(#pLotusCore)" />
+      <path d="M-6 2 Q0 11 6 2 Q0 5 -6 2 Z" fill="url(#leafRich)" />
     </g>
 
-    <!-- Closed Upright Pink Lotus Bud -->
     <g id="lotusBudUp">
-      <path d="M0 0 C-7 -5 -9 -17 0 -27 C9 -17 7 -5 0 0 Z" fill="url(#pinkLotusOuter)" stroke="#c76479" stroke-width="0.6" stroke-opacity="0.38" />
-      <path d="M-5 -2 Q0 -8 5 -2 Q0 -5 -5 -2 Z" fill="url(#leafGreen)" stroke="#2f543f" stroke-width="0.5" stroke-opacity="0.35" />
+      <path d="M0 0 C-7.5 -6 -9.5 -18 0 -29 C9.5 -18 7.5 -6 0 0 Z" fill="url(#pLotusBack)" />
+      <path d="M0 -3 C-3.5 -10 -3.5 -19 0 -26 C3.5 -19 3.5 -10 0 -3 Z" fill="url(#pLotusCore)" />
+      <path d="M-5.5 -2 Q0 -9 5.5 -2 Q0 -5 -5.5 -2 Z" fill="url(#leafRich)" />
     </g>
 
-    <!-- Antique Brass Temple Bell -->
     <g id="brassBell">
-      <line x1="0" y1="-10" x2="0" y2="0" stroke="#a67c33" stroke-width="1.6" />
-      <circle cx="0" cy="0" r="3" fill="#c89d4c" stroke="#8f6523" stroke-width="0.55" stroke-opacity="0.55" />
-      <path d="M-5 3 C-8 10 -9 18 -13 24 L13 24 C9 18 8 10 5 3 Z" fill="url(#brassBellGrad)" stroke="#8f6523" stroke-width="0.65" stroke-opacity="0.55" />
-      <path d="M-11 20 L11 20" stroke="#8f6523" stroke-width="0.9" opacity="0.55" />
-      <ellipse cx="0" cy="24.5" rx="13.5" ry="2.6" fill="#a67c33" stroke="#8f6523" stroke-width="0.55" stroke-opacity="0.5" />
-      <circle cx="0" cy="27.5" r="2.8" fill="#8f6523" />
+      <line x1="0" y1="-10" x2="0" y2="0" stroke="#a67c33" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="2.9" fill="#c89d4c" />
+      <path d="M-5 3 C-8 10 -9 18 -13 24 L13 24 C9 18 8 10 5 3 Z" fill="url(#brassBellGrad)" />
+      <path d="M-11 19.5 L11 19.5" stroke="#8a601f" stroke-width="0.9" opacity="0.55" />
+      <ellipse cx="0" cy="24.5" rx="13.5" ry="2.4" fill="#a67c33" />
+      <circle cx="0" cy="27.2" r="2.6" fill="#8a601f" />
     </g>
 
-    <!-- Single Malli (Jasmine) Bud Pearl -->
+    <!-- Dense plump jasmine cluster so braided gajras look thick and organic -->
     <g id="malli">
-      <circle cx="0" cy="0" r="4.6" fill="url(#jasminePearl)" stroke="#d4c4a8" stroke-width="0.55" stroke-opacity="0.6" />
+      <circle cx="-2.4" cy="-1.1" r="4.1" fill="url(#malliPearl)" />
+      <circle cx="2.3" cy="-0.8" r="4.0" fill="url(#malliPearl)" />
+      <circle cx="-1.2" cy="2.1" r="3.9" fill="url(#malliPearl)" />
+      <circle cx="1.8" cy="2.2" r="3.8" fill="url(#malliPearl)" />
+      <circle cx="0" cy="0.2" r="4.2" fill="#ffffff" opacity="0.88" />
     </g>
   </defs>
 
-  <!-- ============== LOOPING WHITE MALLI (JASMINE) SWAG CHAINS ============== -->
-  <!-- Fine gold guide filament behind jasmine strands -->
-  <path d="M126 112 Q220 220 314 142 Q460 236 606 142 Q700 220 794 112" stroke="#c89d4c" stroke-width="1.4" opacity="0.65" />
-  <path d="M150 105 Q232 192 318 134 Q460 206 602 134 Q688 192 770 105" stroke="#c89d4c" stroke-width="1.2" opacity="0.55" />
+  <!-- ============== BRAIDED WHITE MALLI (JASMINE) GARLAND LOOPS ============== -->
+  <!-- Soft cream core ribbons behind jasmine buds -->
+  <path d="M382 134 Q460 204 538 134" stroke="#efe6d2" stroke-width="9" stroke-linecap="round" />
+  <path d="M232 262 Q312 240 380 142" stroke="#efe6d2" stroke-width="8.5" stroke-linecap="round" />
+  <path d="M234 274 Q324 268 384 158" stroke="#efe6d2" stroke-width="8.5" stroke-linecap="round" />
+  <path d="M688 262 Q608 240 540 142" stroke="#efe6d2" stroke-width="8.5" stroke-linecap="round" />
+  <path d="M686 274 Q596 268 536 158" stroke="#efe6d2" stroke-width="8.5" stroke-linecap="round" />
 
-  <!-- Left Swag Jasmine Strands -->
-  <g>
-    <use href="#malli" x="150" y="132" /><use href="#malli" x="160" y="143" /><use href="#malli" x="172" y="153" />
-    <use href="#malli" x="185" y="161" /><use href="#malli" x="199" y="167" /><use href="#malli" x="214" y="170" />
-    <use href="#malli" x="229" y="170" /><use href="#malli" x="244" y="167" /><use href="#malli" x="258" y="161" />
-    <use href="#malli" x="271" y="153" /><use href="#malli" x="284" y="143" /><use href="#malli" x="296" y="132" />
-
-    <!-- Second lower left jasmine loop -->
-    <use href="#malli" x="140" y="144" /><use href="#malli" x="151" y="158" /><use href="#malli" x="164" y="171" />
-    <use href="#malli" x="179" y="182" /><use href="#malli" x="195" y="190" /><use href="#malli" x="212" y="194" />
-    <use href="#malli" x="229" y="194" /><use href="#malli" x="246" y="190" /><use href="#malli" x="262" y="182" />
-    <use href="#malli" x="277" y="171" /><use href="#malli" x="290" y="158" /><use href="#malli" x="302" y="144" />
+  <!-- Center scalloped jasmine loop directly beneath Ganpati -->
+  <g id="center-braided-malli">
+    <use href="#malli" x="382.0" y="134.0" /><use href="#malli" x="388.5" y="139.6" /><use href="#malli" x="395.0" y="144.7" />
+    <use href="#malli" x="401.5" y="149.3" /><use href="#malli" x="408.0" y="153.4" /><use href="#malli" x="414.5" y="157.1" />
+    <use href="#malli" x="421.0" y="160.3" /><use href="#malli" x="427.5" y="162.9" /><use href="#malli" x="434.0" y="165.1" />
+    <use href="#malli" x="440.5" y="166.8" /><use href="#malli" x="447.0" y="168.0" /><use href="#malli" x="453.5" y="168.8" />
+    <use href="#malli" x="460.0" y="169.0" /><use href="#malli" x="466.5" y="168.8" /><use href="#malli" x="473.0" y="168.0" />
+    <use href="#malli" x="479.5" y="166.8" /><use href="#malli" x="486.0" y="165.1" /><use href="#malli" x="492.5" y="162.9" />
+    <use href="#malli" x="499.0" y="160.3" /><use href="#malli" x="505.5" y="157.1" /><use href="#malli" x="512.0" y="153.4" />
+    <use href="#malli" x="518.5" y="149.3" /><use href="#malli" x="525.0" y="144.7" /><use href="#malli" x="531.5" y="139.6" />
+    <use href="#malli" x="538.0" y="134.0" />
   </g>
 
-  <!-- Center Open-Dip Jasmine Loops (framing Ganpati below!) -->
-  <g>
-    <use href="#malli" x="328" y="146" /><use href="#malli" x="342" y="157" /><use href="#malli" x="357" y="167" />
-    <use href="#malli" x="373" y="176" /><use href="#malli" x="390" y="183" /><use href="#malli" x="407" y="188" />
-    <use href="#malli" x="425" y="191" /><use href="#malli" x="442" y="193" /><use href="#malli" x="460" y="194" />
-    <use href="#malli" x="478" y="193" /><use href="#malli" x="495" y="191" /><use href="#malli" x="513" y="188" />
-    <use href="#malli" x="530" y="183" /><use href="#malli" x="547" y="176" /><use href="#malli" x="563" y="167" />
-    <use href="#malli" x="578" y="157" /><use href="#malli" x="592" y="146" />
+  <!-- Left Double Braided Jasmine Swag + Peak Brass Bell -->
+  <g id="left-braided-swags">
+    <use href="#malli" x="232.0" y="262.0" /><use href="#malli" x="239.2" y="259.8" /><use href="#malli" x="246.4" y="257.4" />
+    <use href="#malli" x="253.6" y="254.6" /><use href="#malli" x="260.7" y="251.5" /><use href="#malli" x="267.7" y="248.1" />
+    <use href="#malli" x="274.7" y="244.3" /><use href="#malli" x="281.7" y="240.3" /><use href="#malli" x="288.6" y="236.0" />
+    <use href="#malli" x="295.4" y="231.3" /><use href="#malli" x="302.2" y="226.3" /><use href="#malli" x="309.0" y="221.0" />
+    <use href="#malli" x="315.7" y="215.4" /><use href="#malli" x="322.4" y="209.5" /><use href="#malli" x="329.0" y="203.2" />
+    <use href="#malli" x="335.5" y="196.7" /><use href="#malli" x="342.0" y="189.8" /><use href="#malli" x="348.5" y="182.6" />
+    <use href="#malli" x="354.9" y="175.1" /><use href="#malli" x="361.2" y="167.3" /><use href="#malli" x="367.5" y="159.2" />
+    <use href="#malli" x="373.8" y="150.8" /><use href="#malli" x="380.0" y="142.0" />
 
-    <!-- Subtle upper inner jasmine arc -->
-    <use href="#malli" x="346" y="138" /><use href="#malli" x="362" y="147" /><use href="#malli" x="379" y="155" />
-    <use href="#malli" x="397" y="161" /><use href="#malli" x="415" y="166" /><use href="#malli" x="433" y="169" />
-    <use href="#malli" x="451" y="170" /><use href="#malli" x="469" y="170" /><use href="#malli" x="487" y="169" />
-    <use href="#malli" x="505" y="166" /><use href="#malli" x="523" y="161" /><use href="#malli" x="541" y="155" />
-    <use href="#malli" x="558" y="147" /><use href="#malli" x="574" y="138" />
+    <use href="#malli" x="234.0" y="274.0" /><use href="#malli" x="242.1" y="273.2" /><use href="#malli" x="250.1" y="272.0" />
+    <use href="#malli" x="258.0" y="270.4" /><use href="#malli" x="265.7" y="268.4" /><use href="#malli" x="273.4" y="265.9" />
+    <use href="#malli" x="280.9" y="263.0" /><use href="#malli" x="288.2" y="259.7" /><use href="#malli" x="295.5" y="255.9" />
+    <use href="#malli" x="302.6" y="251.7" /><use href="#malli" x="309.6" y="247.1" /><use href="#malli" x="316.5" y="242.0" />
+    <use href="#malli" x="323.3" y="236.5" /><use href="#malli" x="329.9" y="230.6" /><use href="#malli" x="336.4" y="224.2" />
+    <use href="#malli" x="342.8" y="217.5" /><use href="#malli" x="349.0" y="210.3" /><use href="#malli" x="355.2" y="202.6" />
+    <use href="#malli" x="361.2" y="194.6" /><use href="#malli" x="367.1" y="186.1" /><use href="#malli" x="372.8" y="177.1" />
+    <use href="#malli" x="378.5" y="167.8" /><use href="#malli" x="384.0" y="158.0" />
+    <use href="#brassBell" transform="translate(376 176) scale(0.95)" />
   </g>
 
-  <!-- Right Swag Jasmine Strands -->
-  <g>
-    <use href="#malli" x="624" y="132" /><use href="#malli" x="636" y="143" /><use href="#malli" x="649" y="153" />
-    <use href="#malli" x="662" y="161" /><use href="#malli" x="676" y="167" /><use href="#malli" x="691" y="170" />
-    <use href="#malli" x="706" y="170" /><use href="#malli" x="721" y="167" /><use href="#malli" x="735" y="161" />
-    <use href="#malli" x="748" y="153" /><use href="#malli" x="760" y="143" /><use href="#malli" x="770" y="132" />
+  <!-- Right Double Braided Jasmine Swag + Peak Brass Bell (Mirror) -->
+  <g id="right-braided-swags" transform="translate(920 0) scale(-1 1)">
+    <use href="#malli" x="232.0" y="262.0" /><use href="#malli" x="239.2" y="259.8" /><use href="#malli" x="246.4" y="257.4" />
+    <use href="#malli" x="253.6" y="254.6" /><use href="#malli" x="260.7" y="251.5" /><use href="#malli" x="267.7" y="248.1" />
+    <use href="#malli" x="274.7" y="244.3" /><use href="#malli" x="281.7" y="240.3" /><use href="#malli" x="288.6" y="236.0" />
+    <use href="#malli" x="295.4" y="231.3" /><use href="#malli" x="302.2" y="226.3" /><use href="#malli" x="309.0" y="221.0" />
+    <use href="#malli" x="315.7" y="215.4" /><use href="#malli" x="322.4" y="209.5" /><use href="#malli" x="329.0" y="203.2" />
+    <use href="#malli" x="335.5" y="196.7" /><use href="#malli" x="342.0" y="189.8" /><use href="#malli" x="348.5" y="182.6" />
+    <use href="#malli" x="354.9" y="175.1" /><use href="#malli" x="361.2" y="167.3" /><use href="#malli" x="367.5" y="159.2" />
+    <use href="#malli" x="373.8" y="150.8" /><use href="#malli" x="380.0" y="142.0" />
 
-    <!-- Second lower right jasmine loop -->
-    <use href="#malli" x="618" y="144" /><use href="#malli" x="630" y="158" /><use href="#malli" x="643" y="171" />
-    <use href="#malli" x="658" y="182" /><use href="#malli" x="674" y="190" /><use href="#malli" x="691" y="194" />
-    <use href="#malli" x="708" y="194" /><use href="#malli" x="725" y="190" /><use href="#malli" x="741" y="182" />
-    <use href="#malli" x="756" y="171" /><use href="#malli" x="769" y="158" /><use href="#malli" x="780" y="144" />
+    <use href="#malli" x="234.0" y="274.0" /><use href="#malli" x="242.1" y="273.2" /><use href="#malli" x="250.1" y="272.0" />
+    <use href="#malli" x="258.0" y="270.4" /><use href="#malli" x="265.7" y="268.4" /><use href="#malli" x="273.4" y="265.9" />
+    <use href="#malli" x="280.9" y="263.0" /><use href="#malli" x="288.2" y="259.7" /><use href="#malli" x="295.5" y="255.9" />
+    <use href="#malli" x="302.6" y="251.7" /><use href="#malli" x="309.6" y="247.1" /><use href="#malli" x="316.5" y="242.0" />
+    <use href="#malli" x="323.3" y="236.5" /><use href="#malli" x="329.9" y="230.6" /><use href="#malli" x="336.4" y="224.2" />
+    <use href="#malli" x="342.8" y="217.5" /><use href="#malli" x="349.0" y="210.3" /><use href="#malli" x="355.2" y="202.6" />
+    <use href="#malli" x="361.2" y="194.6" /><use href="#malli" x="367.1" y="186.1" /><use href="#malli" x="372.8" y="177.1" />
+    <use href="#malli" x="378.5" y="167.8" /><use href="#malli" x="384.0" y="158.0" />
+    <use href="#brassBell" transform="translate(376 176) scale(0.95)" />
   </g>
 
-  <!-- ============== VERTICAL HANGING MALLI, LOTUS BUDS & BRASS BELLS ============== -->
-  <!-- Far-left shoulder drop (frames card shoulder on desktop/iPad & curved corner on mobile) -->
-  <g>
-    <line x1="78" y1="145" x2="78" y2="316" stroke="#c89d4c" stroke-width="1.3" />
-    <use href="#malli" x="78" y="156" /><use href="#malli" x="78" y="170" /><use href="#malli" x="78" y="184" />
-    <use href="#malli" x="78" y="198" /><use href="#malli" x="78" y="212" /><use href="#malli" x="78" y="226" />
-    <use href="#malli" x="78" y="240" /><use href="#malli" x="78" y="254" /><use href="#malli" x="78" y="268" />
-    <use href="#malli" x="78" y="282" /><use href="#malli" x="78" y="296" />
-    <use href="#lotusBudDown" transform="translate(78 308) scale(1.05)" />
+  <!-- ============== LEFT ARCH SHOULDER FLOWERS & HANGING DROPS ============== -->
+  <g id="left-floral-arch">
+    <!-- Long vertical braided malli drops + brass bells framing the upper arch edge -->
+    <g>
+      <path d="M242 268 V414" stroke="#efe6d2" stroke-width="7.5" stroke-linecap="round" />
+      <use href="#malli" x="242" y="276" /><use href="#malli" x="242" y="286" /><use href="#malli" x="242" y="296" />
+      <use href="#malli" x="242" y="306" /><use href="#malli" x="242" y="316" /><use href="#malli" x="242" y="326" />
+      <use href="#malli" x="242" y="336" /><use href="#malli" x="242" y="346" /><use href="#malli" x="242" y="356" />
+      <use href="#malli" x="242" y="366" /><use href="#malli" x="242" y="376" /><use href="#malli" x="242" y="386" />
+      <use href="#malli" x="242" y="396" /><use href="#malli" x="242" y="406" />
+      <use href="#brassBell" transform="translate(242 414) scale(0.92)" />
+    </g>
+    <g>
+      <path d="M214 294 V466" stroke="#efe6d2" stroke-width="7.5" stroke-linecap="round" />
+      <use href="#malli" x="214" y="302" /><use href="#malli" x="214" y="312" /><use href="#malli" x="214" y="322" />
+      <use href="#malli" x="214" y="332" /><use href="#malli" x="214" y="342" /><use href="#malli" x="214" y="352" />
+      <use href="#malli" x="214" y="362" /><use href="#malli" x="214" y="372" /><use href="#malli" x="214" y="382" />
+      <use href="#malli" x="214" y="392" /><use href="#malli" x="214" y="402" /><use href="#malli" x="214" y="412" />
+      <use href="#malli" x="214" y="422" /><use href="#malli" x="214" y="432" /><use href="#malli" x="214" y="442" />
+      <use href="#malli" x="214" y="452" /><use href="#malli" x="214" y="460" />
+      <use href="#brassBell" transform="translate(214 468) scale(0.95)" />
+    </g>
+
+    <!-- Cascading outer green leaves & hanging closed pink lotus buds -->
+    <use href="#leafSoftSprig" transform="translate(174 374) rotate(-142) scale(1.06)" />
+    <use href="#leafSprig" transform="translate(154 398) rotate(-156) scale(1.08)" />
+    <use href="#leafSoftSprig" transform="translate(186 404) rotate(-162) scale(0.96)" />
+    <use href="#leafSprig" transform="translate(166 440) rotate(-170) scale(0.92)" />
+    <use href="#leafSoftSprig" transform="translate(182 470) rotate(-178) scale(0.84)" />
+
+    <use href="#lotusBudDown" transform="translate(152 442) rotate(12) scale(0.98)" />
+    <use href="#lotusBudDown" transform="translate(174 504) scale(1.1)" />
+
+    <!-- Leafy backing fans around the arch curve -->
+    <use href="#leafSprig" transform="translate(360 112) rotate(14) scale(0.92)" />
+    <use href="#leafSoftSprig" transform="translate(336 96) rotate(-16) scale(0.96)" />
+    <use href="#leafSprig" transform="translate(284 114) rotate(-26) scale(1.02)" />
+    <use href="#leafSoftSprig" transform="translate(250 132) rotate(-38) scale(1.0)" />
+    <use href="#leafSprig" transform="translate(206 168) rotate(-54) scale(1.02)" />
+    <use href="#leafSoftSprig" transform="translate(168 228) rotate(-84) scale(0.98)" />
+    <use href="#leafSprig" transform="translate(154 278) rotate(-108) scale(1.02)" />
+    <use href="#leafSoftSprig" transform="translate(154 334) rotate(-132) scale(0.96)" />
+
+    <!-- Green lotus pads tucked under the blooms -->
+    <use href="#lotusPad" transform="translate(316 142) rotate(-18) scale(0.95)" />
+    <use href="#lotusPad" transform="translate(242 204) rotate(-34) scale(0.86)" />
+    <use href="#lotusPad" transform="translate(162 288) rotate(-62) scale(0.95)" />
+    <use href="#lotusPad" transform="translate(162 344) rotate(-78) scale(0.82)" />
+
+    <!-- Upright pink lotus buds peeking out from the arch -->
+    <use href="#lotusBudUp" transform="translate(292 84) rotate(-12) scale(0.98)" />
+    <use href="#lotusBudUp" transform="translate(182 178) rotate(-42) scale(0.94)" />
+    <use href="#lotusBudUp" transform="translate(154 238) rotate(-68) scale(0.9)" />
+
+    <!-- Hero Blooming Pink Lotuses, White Lotuses, Crimson Roses & Blush Rose -->
+    <use href="#pinkLotus" transform="translate(348 118) rotate(-12) scale(1.08)" />
+    <use href="#whiteLotus" transform="translate(284 152) rotate(-22) scale(0.96)" />
+    <use href="#blushRose" transform="translate(254 188) scale(0.95)" />
+    <use href="#pinkLotus" transform="translate(218 134) rotate(-34) scale(0.92)" />
+    <use href="#redRose" transform="translate(214 216) scale(1.08)" />
+    <use href="#whiteLotus" transform="translate(188 278) rotate(-44) scale(0.94)" />
+    <use href="#redRose" transform="translate(184 344) scale(0.98)" />
   </g>
 
-  <!-- Inner-left brass bell drop -->
-  <g>
-    <line x1="118" y1="138" x2="118" y2="262" stroke="#c89d4c" stroke-width="1.3" />
-    <use href="#malli" x="118" y="150" /><use href="#malli" x="118" y="164" /><use href="#malli" x="118" y="178" />
-    <use href="#malli" x="118" y="192" /><use href="#malli" x="118" y="206" /><use href="#malli" x="118" y="220" />
-    <use href="#malli" x="118" y="234" />
-    <use href="#brassBell" transform="translate(118 248) scale(0.95)" />
-  </g>
+  <!-- ============== RIGHT ARCH SHOULDER FLOWERS & HANGING DROPS (MIRROR) ============== -->
+  <g id="right-floral-arch" transform="translate(920 0) scale(-1 1)">
+    <g>
+      <path d="M242 268 V414" stroke="#efe6d2" stroke-width="7.5" stroke-linecap="round" />
+      <use href="#malli" x="242" y="276" /><use href="#malli" x="242" y="286" /><use href="#malli" x="242" y="296" />
+      <use href="#malli" x="242" y="306" /><use href="#malli" x="242" y="316" /><use href="#malli" x="242" y="326" />
+      <use href="#malli" x="242" y="336" /><use href="#malli" x="242" y="346" /><use href="#malli" x="242" y="356" />
+      <use href="#malli" x="242" y="366" /><use href="#malli" x="242" y="376" /><use href="#malli" x="242" y="386" />
+      <use href="#malli" x="242" y="396" /><use href="#malli" x="242" y="406" />
+      <use href="#brassBell" transform="translate(242 414) scale(0.92)" />
+    </g>
+    <g>
+      <path d="M214 294 V466" stroke="#efe6d2" stroke-width="7.5" stroke-linecap="round" />
+      <use href="#malli" x="214" y="302" /><use href="#malli" x="214" y="312" /><use href="#malli" x="214" y="322" />
+      <use href="#malli" x="214" y="332" /><use href="#malli" x="214" y="342" /><use href="#malli" x="214" y="352" />
+      <use href="#malli" x="214" y="362" /><use href="#malli" x="214" y="372" /><use href="#malli" x="214" y="382" />
+      <use href="#malli" x="214" y="392" /><use href="#malli" x="214" y="402" /><use href="#malli" x="214" y="412" />
+      <use href="#malli" x="214" y="422" /><use href="#malli" x="214" y="432" /><use href="#malli" x="214" y="442" />
+      <use href="#malli" x="214" y="452" /><use href="#malli" x="214" y="460" />
+      <use href="#brassBell" transform="translate(214 468) scale(0.95)" />
+    </g>
 
-  <!-- Mid-left lotus bud drop -->
-  <g>
-    <line x1="168" y1="126" x2="168" y2="220" stroke="#c89d4c" stroke-width="1.2" />
-    <use href="#malli" x="168" y="142" /><use href="#malli" x="168" y="156" /><use href="#malli" x="168" y="170" />
-    <use href="#malli" x="168" y="184" />
-    <use href="#lotusBudDown" transform="translate(168 194) scale(0.9)" />
-  </g>
+    <use href="#leafSoftSprig" transform="translate(174 374) rotate(-142) scale(1.06)" />
+    <use href="#leafSprig" transform="translate(154 398) rotate(-156) scale(1.08)" />
+    <use href="#leafSoftSprig" transform="translate(186 404) rotate(-162) scale(0.96)" />
+    <use href="#leafSprig" transform="translate(166 440) rotate(-170) scale(0.92)" />
+    <use href="#leafSoftSprig" transform="translate(182 470) rotate(-178) scale(0.84)" />
 
-  <!-- Center-left brass bell -->
-  <g>
-    <line x1="306" y1="126" x2="306" y2="206" stroke="#c89d4c" stroke-width="1.2" />
-    <use href="#malli" x="306" y="146" /><use href="#malli" x="306" y="160" /><use href="#malli" x="306" y="174" />
-    <use href="#brassBell" transform="translate(306 188) scale(0.88)" />
-  </g>
+    <use href="#lotusBudDown" transform="translate(152 442) rotate(12) scale(0.98)" />
+    <use href="#lotusBudDown" transform="translate(174 504) scale(1.1)" />
 
-  <!-- Center-right brass bell -->
-  <g>
-    <line x1="614" y1="126" x2="614" y2="206" stroke="#c89d4c" stroke-width="1.2" />
-    <use href="#malli" x="614" y="146" /><use href="#malli" x="614" y="160" /><use href="#malli" x="614" y="174" />
-    <use href="#brassBell" transform="translate(614 188) scale(0.88)" />
-  </g>
+    <use href="#leafSprig" transform="translate(360 112) rotate(14) scale(0.92)" />
+    <use href="#leafSoftSprig" transform="translate(336 96) rotate(-16) scale(0.96)" />
+    <use href="#leafSprig" transform="translate(284 114) rotate(-26) scale(1.02)" />
+    <use href="#leafSoftSprig" transform="translate(250 132) rotate(-38) scale(1.0)" />
+    <use href="#leafSprig" transform="translate(206 168) rotate(-54) scale(1.02)" />
+    <use href="#leafSoftSprig" transform="translate(168 228) rotate(-84) scale(0.98)" />
+    <use href="#leafSprig" transform="translate(154 278) rotate(-108) scale(1.02)" />
+    <use href="#leafSoftSprig" transform="translate(154 334) rotate(-132) scale(0.96)" />
 
-  <!-- Mid-right lotus bud drop -->
-  <g>
-    <line x1="752" y1="126" x2="752" y2="220" stroke="#c89d4c" stroke-width="1.2" />
-    <use href="#malli" x="752" y="142" /><use href="#malli" x="752" y="156" /><use href="#malli" x="752" y="170" />
-    <use href="#malli" x="752" y="184" />
-    <use href="#lotusBudDown" transform="translate(752 194) scale(0.9)" />
-  </g>
+    <use href="#lotusPad" transform="translate(316 142) rotate(-18) scale(0.95)" />
+    <use href="#lotusPad" transform="translate(242 204) rotate(-34) scale(0.86)" />
+    <use href="#lotusPad" transform="translate(162 288) rotate(-62) scale(0.95)" />
+    <use href="#lotusPad" transform="translate(162 344) rotate(-78) scale(0.82)" />
 
-  <!-- Inner-right brass bell drop -->
-  <g>
-    <line x1="802" y1="138" x2="802" y2="262" stroke="#c89d4c" stroke-width="1.3" />
-    <use href="#malli" x="802" y="150" /><use href="#malli" x="802" y="164" /><use href="#malli" x="802" y="178" />
-    <use href="#malli" x="802" y="192" /><use href="#malli" x="802" y="206" /><use href="#malli" x="802" y="220" />
-    <use href="#malli" x="802" y="234" />
-    <use href="#brassBell" transform="translate(802 248) scale(0.95)" />
-  </g>
+    <use href="#lotusBudUp" transform="translate(292 84) rotate(-12) scale(0.98)" />
+    <use href="#lotusBudUp" transform="translate(182 178) rotate(-42) scale(0.94)" />
+    <use href="#lotusBudUp" transform="translate(154 238) rotate(-68) scale(0.9)" />
 
-  <!-- Far-right shoulder drop -->
-  <g>
-    <line x1="842" y1="145" x2="842" y2="316" stroke="#c89d4c" stroke-width="1.3" />
-    <use href="#malli" x="842" y="156" /><use href="#malli" x="842" y="170" /><use href="#malli" x="842" y="184" />
-    <use href="#malli" x="842" y="198" /><use href="#malli" x="842" y="212" /><use href="#malli" x="842" y="226" />
-    <use href="#malli" x="842" y="240" /><use href="#malli" x="842" y="254" /><use href="#malli" x="842" y="268" />
-    <use href="#malli" x="842" y="282" /><use href="#malli" x="842" y="296" />
-    <use href="#lotusBudDown" transform="translate(842 308) scale(1.05)" />
-  </g>
-
-  <!-- ============== LEFT BOTANICAL CLUSTER (LOTUSES, ROSES & LEAVES) ============== -->
-  <g id="left-lotus-cluster">
-    <!-- Green mango & lotus leaves fan -->
-    <use href="#leafSprig" transform="translate(82 128) rotate(-52) scale(1.05)" />
-    <use href="#leafSprig" transform="translate(96 110) rotate(-32) scale(1.1)" />
-    <use href="#leafSprig" transform="translate(132 102) rotate(-12) scale(1.0)" />
-    <use href="#leafSprig" transform="translate(186 106) rotate(18) scale(1.02)" />
-    <use href="#leafSprig" transform="translate(248 112) rotate(36) scale(0.96)" />
-    <use href="#leafSprig" transform="translate(310 124) rotate(68) scale(0.88)" />
-    <use href="#leafSprig" transform="translate(76 154) rotate(-118) scale(0.95)" />
-    <use href="#leafSprig" transform="translate(98 164) rotate(-142) scale(0.88)" />
-
-    <!-- Lotus pads -->
-    <use href="#lotusPad" transform="translate(122 120) rotate(-18) scale(0.82)" />
-    <use href="#lotusPad" transform="translate(226 118) rotate(15) scale(0.76)" />
-
-    <!-- Upright buds -->
-    <use href="#lotusBudUp" transform="translate(154 78) rotate(-10) scale(0.9)" />
-    <use href="#lotusBudUp" transform="translate(264 90) rotate(16) scale(0.85)" />
-    <use href="#lotusBudUp" transform="translate(338 112) rotate(48) scale(0.72)" />
-
-    <!-- Blooming Lotuses & Deep Red Roses -->
-    <use href="#whiteLotus" transform="translate(194 114) rotate(8) scale(0.94)" />
-    <use href="#pinkLotus" transform="translate(116 108) rotate(-14) scale(1.06)" />
-    <use href="#pinkLotus" transform="translate(284 116) rotate(22) scale(0.88)" />
-    <use href="#redRose" transform="translate(158 114) scale(0.94)" />
-    <use href="#redRose" transform="translate(92 142) scale(0.86)" />
-    <use href="#redRose" transform="translate(244 124) scale(0.8)" />
-    <use href="#pinkLotus" transform="translate(132 144) rotate(-154) scale(0.68)" />
-  </g>
-
-  <!-- ============== RIGHT BOTANICAL CLUSTER (SYMMETRIC MIRROR) ============== -->
-  <g id="right-lotus-cluster" transform="translate(920 0) scale(-1 1)">
-    <use href="#leafSprig" transform="translate(82 128) rotate(-52) scale(1.05)" />
-    <use href="#leafSprig" transform="translate(96 110) rotate(-32) scale(1.1)" />
-    <use href="#leafSprig" transform="translate(132 102) rotate(-12) scale(1.0)" />
-    <use href="#leafSprig" transform="translate(186 106) rotate(18) scale(1.02)" />
-    <use href="#leafSprig" transform="translate(248 112) rotate(36) scale(0.96)" />
-    <use href="#leafSprig" transform="translate(310 124) rotate(68) scale(0.88)" />
-    <use href="#leafSprig" transform="translate(76 154) rotate(-118) scale(0.95)" />
-    <use href="#leafSprig" transform="translate(98 164) rotate(-142) scale(0.88)" />
-
-    <use href="#lotusPad" transform="translate(122 120) rotate(-18) scale(0.82)" />
-    <use href="#lotusPad" transform="translate(226 118) rotate(15) scale(0.76)" />
-
-    <use href="#lotusBudUp" transform="translate(154 78) rotate(-10) scale(0.9)" />
-    <use href="#lotusBudUp" transform="translate(264 90) rotate(16) scale(0.85)" />
-    <use href="#lotusBudUp" transform="translate(338 112) rotate(48) scale(0.72)" />
-
-    <use href="#whiteLotus" transform="translate(194 114) rotate(8) scale(0.94)" />
-    <use href="#pinkLotus" transform="translate(116 108) rotate(-14) scale(1.06)" />
-    <use href="#pinkLotus" transform="translate(284 116) rotate(22) scale(0.88)" />
-    <use href="#redRose" transform="translate(158 114) scale(0.94)" />
-    <use href="#redRose" transform="translate(92 142) scale(0.86)" />
-    <use href="#redRose" transform="translate(244 124) scale(0.8)" />
-    <use href="#pinkLotus" transform="translate(132 144) rotate(-154) scale(0.68)" />
-  </g>
-
-  <!-- Subtle bottom center lotus & jasmine rosette -->
-  <g id="center-dip-accent">
-    <use href="#leafSprig" transform="translate(460 198) rotate(-62) scale(0.62)" />
-    <use href="#leafSprig" transform="translate(460 198) rotate(62) scale(0.62)" />
-    <use href="#redRose" transform="translate(460 193) scale(0.72)" />
-    <use href="#lotusBudDown" transform="translate(460 205) scale(0.75)" />
+    <use href="#pinkLotus" transform="translate(348 118) rotate(-12) scale(1.08)" />
+    <use href="#whiteLotus" transform="translate(284 152) rotate(-22) scale(0.96)" />
+    <use href="#blushRose" transform="translate(254 188) scale(0.95)" />
+    <use href="#pinkLotus" transform="translate(218 134) rotate(-34) scale(0.92)" />
+    <use href="#redRose" transform="translate(214 216) scale(1.08)" />
+    <use href="#whiteLotus" transform="translate(188 278) rotate(-44) scale(0.94)" />
+    <use href="#redRose" transform="translate(184 344) scale(0.98)" />
   </g>
 </svg>

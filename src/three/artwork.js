@@ -1,21 +1,26 @@
 import * as THREE from 'three';
 
+const textureCache = new Map();
+
 /**
- * Loads an SVG/PNG illustration onto a Mesh, automatically matching
- * its aspect ratio so artwork never stretches.
- * SVGs are rasterized natively at 2048px vector resolution so crests/logos remain razor-sharp.
+ * Loads and caches an SVG/PNG illustration texture with proper aspect metadata.
+ * SVGs are rasterized natively at 2048px vector resolution; PNGs up to 1536px.
+ * Supports `nightShade: true` to grade daylight watercolor artwork for moonlit/lanternlit venues.
  */
-export function loadArtworkIntoMesh(mesh, url, { targetHeight, targetWidth } = {}) {
-  if (!url) return;
+export function loadCachedArtworkTexture(url, { nightShade = false } = {}) {
+  if (!url) return Promise.resolve(null);
+  const cacheKey = `${url}::${nightShade ? 'night' : 'day'}`;
+  if (textureCache.has(cacheKey)) return textureCache.get(cacheKey);
+
   const isSvg = /\.svg(\?|#|$)/i.test(url);
 
-  const renderImgToMesh = (img, forcedAspect) => {
+  const renderImg = (img, forcedAspect) => {
     const rawW = img.naturalWidth || img.width || 1024;
     const rawH = img.naturalHeight || img.height || 1024;
     const aspect = forcedAspect || rawW / rawH || 1;
 
     const canvas = document.createElement('canvas');
-    const maxDim = isSvg ? 2048 : Math.max(1024, Math.min(1280, Math.max(rawW, rawH)));
+    const maxDim = isSvg ? 2048 : Math.max(1024, Math.min(1536, Math.max(rawW, rawH)));
     if (aspect >= 1) {
       canvas.width = maxDim;
       canvas.height = Math.round(maxDim / aspect);
@@ -27,65 +32,158 @@ export function loadArtworkIntoMesh(mesh, url, { targetHeight, targetWidth } = {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
+    if (nightShade) {
+      // Grade only non-transparent pixels in-place so alpha transparency stays 100% intact
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      const w = canvas.width;
+      const h = canvas.height;
+      for (let y = 0; y < h; y += 1) {
+        const t = y / Math.max(1, h - 1);
+        // Smooth transition from cool twilight canopy shadow (top) to warm brass-lamp amber light (bottom)
+        const rMul = 0.64 + 0.34 * t;
+        const gMul = 0.66 + 0.22 * t;
+        const bMul = 0.76 - 0.10 * t;
+        for (let x = 0; x < w; x += 1) {
+          const i = (y * w + x) * 4;
+          if (data[i + 3] === 0) continue;
+          data[i] = Math.min(255, Math.round(data[i] * rMul));
+          data[i + 1] = Math.min(255, Math.round(data[i + 1] * gMul));
+          data[i + 2] = Math.min(255, Math.round(data[i + 2] * bMul));
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
+    texture.anisotropy = 16;
     texture.generateMipmaps = true;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
-    mesh.material.map = texture;
-    mesh.material.alphaTest = isSvg ? 0.005 : 0.04;
+    return { texture, aspect, isSvg };
+  };
+
+  const promise = isSvg
+    ? fetch(url)
+        .then((r) => r.text())
+        .then(
+          (svgText) =>
+            new Promise((resolve, reject) => {
+              const vbMatch = svgText.match(
+                /viewBox=["']\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*["']/i,
+              );
+              const aspect = vbMatch ? Number(vbMatch[3]) / Number(vbMatch[4]) : 1;
+              const targetW = aspect >= 1 ? 2048 : Math.round(2048 * aspect);
+              const targetH = aspect >= 1 ? Math.round(2048 / aspect) : 2048;
+              const sizedSvg = svgText.replace(/<svg\b([^>]*)>/i, (_, attrs) => {
+                const cleanAttrs = attrs.replace(/\s+(width|height)=["'][^"']*["']/gi, '');
+                return `<svg${cleanAttrs} width="${targetW}" height="${targetH}">`;
+              });
+              const blob = new Blob([sizedSvg], { type: 'image/svg+xml;charset=utf-8' });
+              const blobUrl = URL.createObjectURL(blob);
+              const img = new Image();
+              img.onload = () => {
+                const result = renderImg(img, aspect);
+                URL.revokeObjectURL(blobUrl);
+                resolve(result);
+              };
+              img.onerror = (err) => {
+                URL.revokeObjectURL(blobUrl);
+                reject(err);
+              };
+              img.src = blobUrl;
+            }),
+        )
+        .catch(
+          () =>
+            new Promise((resolve) => {
+              const img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => resolve(renderImg(img));
+              img.onerror = () => resolve(null);
+              img.src = url;
+            }),
+        )
+    : new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(renderImg(img));
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+
+  textureCache.set(cacheKey, promise);
+  return promise;
+}
+
+/**
+ * Loads an SVG/PNG illustration onto a Mesh, automatically matching
+ * its aspect ratio so artwork never stretches.
+ */
+export function loadArtworkIntoMesh(mesh, url, { targetHeight, targetWidth, nightShade = false, onLoaded } = {}) {
+  if (!url) return;
+  loadCachedArtworkTexture(url, { nightShade }).then((res) => {
+    if (!res) return;
+    mesh.material.map = res.texture;
+    if (mesh.material.isMeshStandardMaterial) {
+      mesh.material.emissiveMap = res.texture;
+    }
+    mesh.material.alphaTest = res.isSvg ? 0.005 : 0.06;
     mesh.material.needsUpdate = true;
 
     if (targetHeight) {
-      mesh.scale.set(targetHeight * aspect, targetHeight, 1);
+      mesh.scale.set(targetHeight * res.aspect, targetHeight, 1);
     } else if (targetWidth) {
-      mesh.scale.set(targetWidth, targetWidth / aspect, 1);
+      mesh.scale.set(targetWidth, targetWidth / res.aspect, 1);
     }
-  };
+    if (onLoaded) onLoaded(res.aspect);
+  });
+}
 
-  if (isSvg) {
-    fetch(url)
-      .then((r) => r.text())
-      .then((svgText) => {
-        const vbMatch = svgText.match(/viewBox=["']\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*["']/i);
-        const aspect = vbMatch ? Number(vbMatch[3]) / Number(vbMatch[4]) : 1;
-        const targetW = aspect >= 1 ? 2048 : Math.round(2048 * aspect);
-        const targetH = aspect >= 1 ? Math.round(2048 / aspect) : 2048;
-        const sizedSvg = svgText.replace(
-          /<svg\b([^>]*)>/i,
-          (_, attrs) => {
-            const cleanAttrs = attrs
-              .replace(/\s+(width|height)=["'][^"']*["']/gi, '');
-            return `<svg${cleanAttrs} width="${targetW}" height="${targetH}">`;
-          },
-        );
-        const blob = new Blob([sizedSvg], { type: 'image/svg+xml;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-          renderImgToMesh(img, aspect);
-          URL.revokeObjectURL(blobUrl);
-        };
-        img.onerror = () => URL.revokeObjectURL(blobUrl);
-        img.src = blobUrl;
+/**
+ * Creates a transparent watercolor plane Mesh backed by the cached high-res texture loader.
+ */
+export function createWatercolorPlane({
+  url,
+  targetWidth,
+  targetHeight,
+  tint = '#ffffff',
+  nightShade = false,
+  alphaTest = 0.08,
+  depthWrite = true,
+  doubleSide = true,
+  initialWidth = targetWidth || 1,
+  initialHeight = targetHeight || 1,
+  onLoaded,
+} = {}) {
+  const placeholder = createTransparentPlaceholder();
+  const mat = nightShade
+    ? new THREE.MeshStandardMaterial({
+        map: placeholder,
+        emissiveMap: placeholder,
+        emissive: new THREE.Color('#ffca7a'),
+        emissiveIntensity: 0.24,
+        color: tint,
+        roughness: 0.8,
+        metalness: 0.03,
+        transparent: true,
+        alphaTest,
+        depthWrite,
+        side: doubleSide ? THREE.DoubleSide : THREE.FrontSide,
       })
-      .catch(() => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => renderImgToMesh(img);
-        img.src = url;
+    : new THREE.MeshBasicMaterial({
+        map: placeholder,
+        color: tint,
+        transparent: true,
+        alphaTest,
+        depthWrite,
+        side: doubleSide ? THREE.DoubleSide : THREE.FrontSide,
       });
-    return;
-  }
-
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = () => renderImgToMesh(img);
-  img.onerror = () => {
-    // Keep fallback silently if absent.
-  };
-  img.src = url;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+  mesh.scale.set(initialWidth, initialHeight, 1);
+  loadArtworkIntoMesh(mesh, url, { targetWidth, targetHeight, nightShade, onLoaded });
+  return mesh;
 }
 
 /**

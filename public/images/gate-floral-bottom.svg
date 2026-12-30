@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" fill="none" role="img" aria-label="Lush bottom lotus pond corners with climbing foliage and buds">
+  <defs>
+    <linearGradient id="bLotusBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7ced6" />
+      <stop offset="60%" stop-color="#e38fa2" />
+      <stop offset="100%" stop-color="#c9647a" />
+    </linearGradient>
+    <linearGradient id="bLotusMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fce5ea" />
+      <stop offset="58%" stop-color="#f0a8b8" />
+      <stop offset="100%" stop-color="#d7758c" />
+    </linearGradient>
+    <linearGradient id="bLotusCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4f6" />
+      <stop offset="65%" stop-color="#f5c0cb" />
+      <stop offset="100%" stop-color="#df869b" />
+    </linearGradient>
+    <linearGradient id="bWhiteBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf8f0" />
+      <stop offset="70%" stop-color="#efe3cf" />
+      <stop offset="100%" stop-color="#dccbb0" />
+    </linearGradient>
+    <radialGradient id="bPadGrad" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#82ad89" />
+      <stop offset="60%" stop-color="#527e62" />
+      <stop offset="100%" stop-color="#355a44" />
+    </radialGradient>
+    <linearGradient id="bLeafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#76a380" />
+      <stop offset="100%" stop-color="#38624a" />
+    </linearGradient>
+    <radialGradient id="bMalli" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8f1e4" />
+      <stop offset="100%" stop-color="#dfd2ba" />
+    </radialGradient>
+
+    <g id="bPad">
+      <path d="M0 0 L-28 -16 A32 32 0 1 0 22 -22 Z" fill="url(#bPadGrad)" />
+      <path d="M0 0 L-20 18 M0 0 L5 26 M0 0 L24 9 M0 0 L-25 -2" stroke="#a3cba9" stroke-width="0.9" opacity="0.48" />
+    </g>
+
+    <g id="bLeaf">
+      <path d="M0 0 C-8.5 -16 -8.5 -36 0 -54 C8.5 -36 8.5 -16 0 0 Z" fill="url(#bLeafGrad)" />
+      <path d="M0 -3 L0 -48" stroke="#9ec4a3" stroke-width="0.8" opacity="0.55" />
+    </g>
+
+    <g id="bLotus">
+      <path d="M-12 6 C-42 6 -56 -14 -44 -32 C-24 -26 -12 -10 -12 6 Z" fill="url(#bLotusBack)" />
+      <path d="M12 6 C42 6 56 -14 44 -32 C24 -26 12 -10 12 6 Z" fill="url(#bLotusBack)" />
+      <path d="M-8 8 C-36 3 -46 -26 -30 -44 C-14 -32 -6 -12 -8 8 Z" fill="url(#bLotusBack)" />
+      <path d="M8 8 C36 3 46 -26 30 -44 C14 -32 6 -12 8 8 Z" fill="url(#bLotusBack)" />
+      <path d="M-4 10 C-24 2 -28 -32 -14 -50 C-4 -36 -2 -12 -4 10 Z" fill="url(#bLotusMid)" />
+      <path d="M4 10 C24 2 28 -32 14 -50 C4 -36 2 -12 4 10 Z" fill="url(#bLotusMid)" />
+      <path d="M0 11 C-15 -6 -15 -40 0 -58 C15 -40 15 -6 0 11 Z" fill="url(#bLotusCore)" />
+      <path d="M-3 11 C-22 10 -31 -6 -20 -25 C-10 -14 -5 0 -3 11 Z" fill="url(#bLotusCore)" opacity="0.95" />
+      <path d="M3 11 C22 10 31 -6 20 -25 C10 -14 5 0 3 11 Z" fill="url(#bLotusCore)" opacity="0.95" />
+      <ellipse cx="0" cy="-16" rx="7.5" ry="3.2" fill="#e5be62" opacity="0.9" />
+      <circle cx="-3.5" cy="-18" r="1.1" fill="#f7e2a0" /><circle cx="0" cy="-19.5" r="1.2" fill="#f7e2a0" /><circle cx="3.5" cy="-18" r="1.1" fill="#f7e2a0" />
+    </g>
+
+    <g id="bWhiteLotus">
+      <path d="M-9 5 C-32 3 -42 -12 -32 -26 C-17 -20 -9 -7 -9 5 Z" fill="url(#bWhiteBack)" />
+      <path d="M9 5 C32 3 42 -12 32 -26 C17 -20 9 -7 9 5 Z" fill="url(#bWhiteBack)" />
+      <path d="M-5 7 C-25 2 -32 -20 -19 -35 C-9 -24 -4 -8 -5 7 Z" fill="#faf3e6" />
+      <path d="M5 7 C25 2 32 -20 19 -35 C9 -24 4 -8 5 7 Z" fill="#faf3e6" />
+      <path d="M0 9 C-11 -4 -11 -30 0 -44 C11 -30 11 -4 0 9 Z" fill="#ffffff" />
+      <ellipse cx="0" cy="-12" rx="6" ry="2.8" fill="#e5be62" opacity="0.9" />
+    </g>
+
+    <g id="bBud">
+      <path d="M0 0 C-7.5 -6 -9.5 -18 0 -29 C9.5 -18 7.5 -6 0 0 Z" fill="url(#bLotusBack)" />
+      <path d="M0 -3 C-3.5 -10 -3.5 -19 0 -26 C3.5 -19 3.5 -10 0 -3 Z" fill="url(#bLotusCore)" />
+      <path d="M-5.5 -2 Q0 -9 5.5 -2 Q0 -5 -5.5 -2 Z" fill="url(#bLeafGrad)" />
+    </g>
+
+    <g id="bJasmine">
+      <circle cx="0" cy="0" r="4" fill="url(#bMalli)" />
+      <circle cx="7" cy="-5" r="3.4" fill="url(#bMalli)" />
+      <circle cx="-6" cy="-4" r="3.1" fill="url(#bMalli)" />
+    </g>
+  </defs>
+
+  <!-- Bottom-Left Lotus Pond Bouquet (climbs gently up outer edge + anchors bottom corner) -->
+  <g id="bottom-left-pond">
+    <!-- Climbing leafy vine rising cleanly along outer edge -->
+    <path d="M98 242 Q96 150 112 46" stroke="#4f7c60" stroke-width="1.6" opacity="0.52" />
+    <use href="#bLeaf" transform="translate(106 86) rotate(-18) scale(0.74)" />
+    <use href="#bLeaf" transform="translate(102 128) rotate(14) scale(0.82)" />
+    <use href="#bLeaf" transform="translate(96 168) rotate(-28) scale(0.9)" />
+
+    <!-- Corner foliage fan -->
+    <use href="#bLeaf" transform="translate(76 246) rotate(-38) scale(1.06)" />
+    <use href="#bLeaf" transform="translate(104 250) rotate(-6) scale(1.12)" />
+    <use href="#bLeaf" transform="translate(132 262) rotate(28) scale(0.94)" />
+    <use href="#bLeaf" transform="translate(56 266) rotate(-64) scale(0.88)" />
+
+    <!-- Lotus pads -->
+    <use href="#bPad" transform="translate(78 264) rotate(12) scale(1.14)" />
+    <use href="#bPad" transform="translate(154 276) rotate(-18) scale(0.96)" />
+
+    <!-- Buds & side lotus climbing corner -->
+    <use href="#bBud" transform="translate(102 114) rotate(-8) scale(0.9)" />
+    <use href="#bBud" transform="translate(182 256) rotate(24) scale(0.92)" />
+    <use href="#bBud" transform="translate(58 214) rotate(-32) scale(0.84)" />
+
+    <use href="#bWhiteLotus" transform="translate(100 184) rotate(-12) scale(0.8)" />
+    <use href="#bLotus" transform="translate(86 238) rotate(-12) scale(0.92)" />
+    <use href="#bLotus" transform="translate(148 272) rotate(8) scale(1.12)" />
+
+    <use href="#bJasmine" transform="translate(208 274)" />
+    <use href="#bJasmine" transform="translate(116 146) rotate(18)" />
+  </g>
+
+  <!-- Bottom-Right Lotus Pond Bouquet (Mirror) -->
+  <g id="bottom-right-pond" transform="translate(920 0) scale(-1 1)">
+    <path d="M98 242 Q96 150 112 46" stroke="#4f7c60" stroke-width="1.6" opacity="0.52" />
+    <use href="#bLeaf" transform="translate(106 86) rotate(-18) scale(0.74)" />
+    <use href="#bLeaf" transform="translate(102 128) rotate(14) scale(0.82)" />
+    <use href="#bLeaf" transform="translate(96 168) rotate(-28) scale(0.9)" />
+
+    <use href="#bLeaf" transform="translate(76 246) rotate(-38) scale(1.06)" />
+    <use href="#bLeaf" transform="translate(104 250) rotate(-6) scale(1.12)" />
+    <use href="#bLeaf" transform="translate(132 262) rotate(28) scale(0.94)" />
+    <use href="#bLeaf" transform="translate(56 266) rotate(-64) scale(0.88)" />
+
+    <use href="#bPad" transform="translate(78 264) rotate(12) scale(1.14)" />
+    <use href="#bPad" transform="translate(154 276) rotate(-18) scale(0.96)" />
+
+    <use href="#bBud" transform="translate(102 114) rotate(-8) scale(0.9)" />
+    <use href="#bBud" transform="translate(182 256) rotate(24) scale(0.92)" />
+    <use href="#bBud" transform="translate(58 214) rotate(-32) scale(0.84)" />
+
+    <use href="#bWhiteLotus" transform="translate(100 184) rotate(-12) scale(0.8)" />
+    <use href="#bLotus" transform="translate(86 238) rotate(-12) scale(0.92)" />
+    <use href="#bLotus" transform="translate(148 272) rotate(8) scale(1.12)" />
+
+    <use href="#bJasmine" transform="translate(208 274)" />
+    <use href="#bJasmine" transform="translate(116 146) rotate(18)" />
+  </g>
+</svg>

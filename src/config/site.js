@@ -56,9 +56,22 @@ export const SITE_CONFIG = {
     monogram: '/images/monogram.svg',
     monogramMark: '/images/monogram-mark.svg',
     monogramMarkLight: '/images/monogram-mark-light.svg',
-    gate: '/images/gate-floral.svg',
+    gate: '/images/gate-floral.png',
+    gateBottom: '/images/gate-floral-bottom.png',
     sangeet: '/images/sangeet-couple.png',
     wedding: '/images/wedding-couple.png',
     reception: '/images/reception-couple.png',
+  },
+
+  stageArtwork: {
+    gateArch: '/images/gate-floral.png',
+    canopySwag: '/images/stage-canopy-swag.png',
+    garlandDrape: '/images/stage-garland-drape.png',
+    lotusCluster: '/images/stage-lotus-cluster.png',
+    bananaTree: '/images/stage-banana-tree.png',
+    pookalam: '/images/stage-pookalam.png',
+    gatewayArch: '/images/stage-gateway-arch.png',
+    sealink: '/images/stage-sealink.png',
+    tajPalace: '/images/stage-taj-palace.png',
   },
 };
