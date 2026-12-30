@@ -20,11 +20,7 @@
     <meta property="og:image" content="https://mruwedsmri.github.io/og-cover.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F6EFE2" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F6EFE2'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23C89D4C' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23162936' font-family='Georgia,serif' font-size='20' font-weight='700'%3EM%26amp%3BM%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +54,7 @@
     <div id="loading-mask" class="loading-mask" role="status" aria-live="polite">
       <div class="loading-emblem" aria-hidden="true">
         <span class="loading-ring"></span>
-        <span class="loading-lotus">✦</span>
+        <img class="loading-monogram" src="/images/monogram-mark.svg" alt="" width="34" height="15" />
       </div>
       <p class="loading-text">Invitation loading...</p>
     </div>
@@ -122,15 +118,17 @@
               <button id="enter-btn" class="btn-sindoor" type="button">
                 <span id="enter-btn-label">Enter 3D Experience</span>
               </button>
-              <button id="quick-schedule-btn" class="btn-outline-gold" type="button">
-                <span>Schedule</span>
-              </button>
-              <button id="entry-rsvp-btn" class="btn-outline-gold" type="button">
-                <span>RSVP</span>
-              </button>
-              <button id="entry-archive-btn" class="btn-outline-gold" type="button" hidden>
-                <span>Archive</span>
-              </button>
+              <div class="entry-actions-row">
+                <button id="quick-schedule-btn" class="btn-outline-gold" type="button">
+                  <span>Schedule</span>
+                </button>
+                <button id="entry-rsvp-btn" class="btn-outline-gold" type="button">
+                  <span>RSVP</span>
+                </button>
+                <button id="entry-archive-btn" class="btn-outline-gold" type="button" hidden>
+                  <span>Archive</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

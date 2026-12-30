@@ -33,9 +33,10 @@ body {
   animation: loadingSpin 1.15s linear infinite;
 }
 
-.loading-lotus {
-  font-size: 1.2rem;
-  color: var(--sindoor);
+.loading-monogram {
+  width: 34px;
+  height: auto;
+  display: block;
   animation: loadingPulse 1.6s ease-in-out infinite;
 }
 
@@ -365,9 +366,9 @@ body {
 }
 
 .entry-crest {
-  width: clamp(82px, 24cqw, 134px);
-  height: clamp(82px, 24cqw, 134px);
-  margin: 0.4rem auto 0.3rem;
+  width: clamp(88px, 25cqw, 136px);
+  height: clamp(70px, 19.7cqw, 107px);
+  margin: 0.45rem auto 0.35rem;
   display: grid;
   place-items: center;
 }
@@ -411,6 +412,18 @@ body {
 }
 
 .entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.52rem;
+}
+
+.entry-card .entry-actions {
+  flex-direction: column;
+  align-items: center;
+}
+
+.entry-actions-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
