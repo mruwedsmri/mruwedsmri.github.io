@@ -52,11 +52,11 @@ export const SITE_CONFIG = {
    * Heirloom Pichwai artwork & monogram marks in public/images/.
    */
   customArtwork: {
-    ganpati: '/images/ganpati.png',
+    ganpati: '/images/ganpati.svg',
     monogram: '/images/monogram.svg',
     monogramMark: '/images/monogram-mark.svg',
     monogramMarkLight: '/images/monogram-mark-light.svg',
-    gate: '/images/gate-floral.png',
+    gate: '/images/gate-floral.svg',
     sangeet: '/images/sangeet-couple.png',
     wedding: '/images/wedding-couple.png',
     reception: '/images/reception-couple.png',

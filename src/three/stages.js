@@ -11,6 +11,7 @@ import {
   createMarbleTexture,
   createMumbaiTerraceFloorTexture,
   createPleatedSilkTexture,
+  createPookalamTexture,
   createSoftGlowTexture,
 } from './textures.js';
 
@@ -117,7 +118,7 @@ export function createStages(scene, { config, events, scenicAtmospheres }) {
   const stops = [];
 
   // -------------------------------------------------------
-  // 1. Welcome Gate — Udaipur Jharokha Palace Ghat
+  // 1. Welcome Gate — South Indian Lotus & Malli Canopy Ghat
   // -------------------------------------------------------
   const gatePos = { x: 0, z: 0, rotY: 0 };
   const gateGroup = buildGateStage({
@@ -127,7 +128,6 @@ export function createStages(scene, { config, events, scenicAtmospheres }) {
     ivoryMat,
     sandstoneMat,
     sindoorSilkMat,
-    jaaliMat,
     lanternGlowMat,
     animatedObjects,
   });
@@ -356,7 +356,7 @@ export function createStages(scene, { config, events, scenicAtmospheres }) {
 }
 
 /* ================================================================
- * 1. Welcome Gate — Udaipur Jharokha Palace Ghat
+ * 1. Welcome Gate — South Indian Pink, White & Red Lotus Canopy Ghat
  * ================================================================ */
 function buildGateStage({
   config,
@@ -365,15 +365,14 @@ function buildGateStage({
   ivoryMat,
   sandstoneMat,
   sindoorSilkMat,
-  jaaliMat,
   lanternGlowMat,
   animatedObjects,
 }) {
   const group = new THREE.Group();
 
-  // Stepped ghat platform descending into water
+  // Stepped ivory ghat platform descending into reflective water
   const dais = createGhatPlatform({
-    radius: 6.5,
+    radius: 6.2,
     baseMat: ivoryMat,
     stepMat: sandstoneMat,
     goldMat,
@@ -383,66 +382,68 @@ function buildGateStage({
   });
   group.add(dais);
 
-  // Pleated sindoor silk ceremonial entrance carpet
-  const runner = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.05, 6.2), sindoorSilkMat);
-  runner.position.set(0, 0.54, 0.85);
+  // Sindoor crimson silk runner with antique gold trim leading through the portico
+  const runner = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.05, 5.4), sindoorSilkMat);
+  runner.position.set(0, 0.54, 0.55);
   group.add(runner);
 
-  // Flanking perforated backlit Jaali wings (pillars & domes removed so peacocks sit unobstructed!)
-  [-3.25, 3.25].forEach((x) => {
-    const wing = createJaaliWing({
-      width: 1.9,
-      height: 3.55,
-      jaaliMat,
-      goldMat,
-      glowColor: '#ffe3a8',
-    });
-    wing.position.set(x + (x < 0 ? -1.2 : 1.2), 0.55, -0.26);
-    group.add(wing);
-  });
-
-  // Grand central Mughal cusped arch
-  const archFrame = createCuspedArchMesh({
-    outerWidth: 6.5,
-    outerHeight: 6.2,
-    openingWidth: 4.5,
-    openingHeight: 4.7,
-    depth: 0.46,
-    material: ivoryMat,
-  });
-  archFrame.position.set(0, 0.52, -0.43);
-  group.add(archFrame);
-
-  // Carved cornice & scalloped parapet merlons cleanly capping the central arch
-  const cornice = new THREE.Mesh(new THREE.BoxGeometry(6.75, 0.28, 0.72), goldMat);
-  cornice.position.set(0, 6.72, -0.2);
-  group.add(cornice);
-
-  for (let i = -3; i <= 3; i += 1) {
-    const merlon = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.42, 4), ivoryMat);
-    merlon.position.set(i * 0.86, 7.08, -0.2);
-    merlon.rotation.y = Math.PI / 4;
-    group.add(merlon);
-  }
-
-  // Real peacock & marigold toran draped gracefully across arch crown
-  const toranMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(1, 1),
-    new THREE.MeshBasicMaterial({
-      map: createTransparentPlaceholder(),
-      transparent: true,
-      side: THREE.DoubleSide,
-    }),
+  // Pink, white, and red lotus Pookalam mandala on the front ghat landing
+  const pookalamTex = createPookalamTexture();
+  const pookalam = new THREE.Mesh(
+    new THREE.CircleGeometry(1.38, 48),
+    new THREE.MeshBasicMaterial({ map: pookalamTex, transparent: true, depthWrite: false }),
   );
-  toranMesh.position.set(0, 5.15, 0.25);
-  toranMesh.scale.set(6.8, 3.0, 1);
-  loadArtworkIntoMesh(toranMesh, config.customArtwork?.gate, { targetWidth: 7.5 });
-  group.add(toranMesh);
+  pookalam.rotation.x = -Math.PI / 2;
+  pookalam.position.set(0, 0.555, 3.85);
+  group.add(pookalam);
 
-  // Gilded M&M monogram crest suspended inside the arch opening
+  // Four slim ivory mandapam columns wrapped in helical white jasmine & green leaf spirals
+  // Positioned within ±2.55m so Mobile portrait (FOV 55°) frames the entire portico cleanly
+  const porticoCols = [
+    [-2.55, 0.45],
+    [2.55, 0.45],
+    [-2.55, -1.15],
+    [2.55, -1.15],
+  ];
+  porticoCols.forEach(([px, pz]) => {
+    const col = createJasmineWrappedPillar({
+      height: 5.05,
+      radius: 0.24,
+      shaftMat: ivoryMat,
+      goldMat,
+    });
+    col.position.set(px, 0.52, pz);
+    group.add(col);
+  });
+
+  // Clean flat-lintel mandapam entablature & antique gold fascia bands
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.36, 2.25), ivoryMat);
+  lintel.position.set(0, 5.74, -0.35);
+  const lintelGoldTop = new THREE.Mesh(new THREE.BoxGeometry(6.15, 0.09, 2.42), goldMat);
+  lintelGoldTop.position.set(0, 5.95, -0.35);
+  const lintelGoldBot = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.08, 2.38), goldMat);
+  lintelGoldBot.position.set(0, 5.54, -0.35);
+  group.add(lintel, lintelGoldTop, lintelGoldBot);
+
+  // Lush overhead South Indian canopy of pink & white lotuses, red roses, and fresh foliage
+  const canopy = createLotusCanopyCrown({ width: 6.2, baseY: 5.98, centerZ: -0.25 });
+  group.add(canopy);
+
+  // Hanging white malli (jasmine) strands tipped with closed pink lotus buds & antique brass bells
+  const malliDrops = createMalliLotusCurtain({
+    width: 4.5,
+    topY: 5.5,
+    z: 0.52,
+    goldMat,
+    count: 11,
+    animatedObjects,
+  });
+  group.add(malliDrops);
+
+  // Gilded M&M monogram crest suspended gracefully in the open center arch
   const crestHalo = new THREE.Sprite(lanternGlowMat.clone());
-  crestHalo.position.set(0, 2.7, -0.35);
-  crestHalo.scale.set(3.8, 3.8, 1);
+  crestHalo.position.set(0, 2.95, -0.25);
+  crestHalo.scale.set(3.6, 3.6, 1);
   group.add(crestHalo);
 
   const crestMesh = new THREE.Mesh(
@@ -453,35 +454,394 @@ function buildGateStage({
       side: THREE.DoubleSide,
     }),
   );
-  crestMesh.position.set(0, 2.75, 0.05);
-  crestMesh.scale.set(2.1, 1.8, 1);
-  loadArtworkIntoMesh(crestMesh, config.customArtwork?.monogram, { targetWidth: 2.35 });
+  crestMesh.position.set(0, 3.0, 0.08);
+  crestMesh.scale.set(2.05, 1.75, 1);
+  loadArtworkIntoMesh(crestMesh, config.customArtwork?.monogram, { targetWidth: 2.25 });
   group.add(crestMesh);
-  animatedObjects.push({ kind: 'bob', mesh: crestMesh, baseY: 2.75, amp: 0.08, phase: 0.2 });
+  animatedObjects.push({ kind: 'bob', mesh: crestMesh, baseY: 3.0, amp: 0.07, phase: 0.2 });
 
-  // Twin brass Urlis & multi-arm Deepstambh temple lamp towers flanking ghat steps
-  [-4.45, 4.45].forEach((x, idx) => {
-    const deepstambh = createDeepstambhLamp({
+  // Flanking South Indian Vaazhai (banana trees), slender Nilavilakku brass lamps, and lotus urlis
+  // Offset horizontally so banana trunks, lamps, and urlis read as three clean silhouettes on all screens
+  [-1, 1].forEach((side, idx) => {
+    const banana = createBananaTree({ side, goldMat });
+    banana.position.set(side * 3.88, 0.52, -0.75);
+    group.add(banana);
+
+    const lamp = createNilavilakkuLamp({
       antiqueBrassMat,
       goldMat,
       lanternGlowMat,
-      height: 2.7,
+      height: 2.24,
       phase: idx * 1.4,
       animatedObjects,
     });
-    deepstambh.position.set(x, 0.52, 2.15);
-    group.add(deepstambh);
+    lamp.position.set(side * 2.86, 0.52, 2.05);
+    group.add(lamp);
 
-    const urli = createUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
-    urli.position.set(x * 0.62, 0.52, 3.25);
+    const urli = createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
+    urli.position.set(side * 3.45, 0.52, 3.15);
     group.add(urli);
   });
 
   return group;
 }
 
+/**
+ * Slim ivory pillar wrapped in a spiral of white malli (jasmine) pearls & mango-leaf greens.
+ */
+function createJasmineWrappedPillar({ height, radius, shaftMat, goldMat }) {
+  const group = createCarvedPillar({ height, radius, shaftMat, goldMat });
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#3f6851', roughness: 0.72 });
+  const jasmineMat = new THREE.MeshStandardMaterial({ color: '#fcf8f0', roughness: 0.55 });
+  const roseMat = new THREE.MeshStandardMaterial({ color: '#9e333e', roughness: 0.65 });
+
+  const steps = 28;
+  for (let i = 0; i < steps; i += 1) {
+    const t = i / (steps - 1);
+    const angle = t * Math.PI * 6;
+    const y = 0.52 + t * (height - 1.05);
+    const r = radius * 1.08;
+    const bead = new THREE.Mesh(
+      new THREE.SphereGeometry(i % 4 === 0 ? 0.085 : 0.07, 8, 6),
+      i % 7 === 0 ? roseMat : i % 3 === 0 ? leafMat : jasmineMat,
+    );
+    bead.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
+    group.add(bead);
+  }
+  return group;
+}
+
+/**
+ * Sculpted 3D blooming pink or white lotus flower with layered petals and golden center.
+ */
+function createLotusBloomMesh({ palette = 'pink', scale = 1 }) {
+  const group = new THREE.Group();
+  const outerColor = palette === 'white' ? '#f6efe2' : '#e5889d';
+  const innerColor = palette === 'white' ? '#ffffff' : '#f7cbd4';
+  const outerMat = new THREE.MeshStandardMaterial({ color: outerColor, roughness: 0.62 });
+  const innerMat = new THREE.MeshStandardMaterial({ color: innerColor, roughness: 0.58 });
+  const stamenMat = new THREE.MeshStandardMaterial({ color: '#e2ba62', roughness: 0.45 });
+
+  for (let i = 0; i < 6; i += 1) {
+    const a = (i / 6) * Math.PI * 2;
+    const petal = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 5), outerMat);
+    petal.position.set(Math.cos(a) * 0.12, 0.06, Math.sin(a) * 0.12);
+    petal.rotation.z = -Math.cos(a) * 0.85;
+    petal.rotation.x = Math.sin(a) * 0.85;
+    group.add(petal);
+  }
+  for (let i = 0; i < 5; i += 1) {
+    const a = (i / 5) * Math.PI * 2 + 0.3;
+    const petal = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.2, 5), innerMat);
+    petal.position.set(Math.cos(a) * 0.07, 0.11, Math.sin(a) * 0.07);
+    petal.rotation.z = -Math.cos(a) * 0.48;
+    petal.rotation.x = Math.sin(a) * 0.48;
+    group.add(petal);
+  }
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), stamenMat);
+  core.position.y = 0.12;
+  group.add(core);
+
+  group.scale.setScalar(scale);
+  return group;
+}
+
+/**
+ * Dense overhead South Indian canopy of pink & white lotuses, crimson roses, and fresh leaves.
+ */
+function createLotusCanopyCrown({ width, baseY, centerZ }) {
+  const group = new THREE.Group();
+  const leafMat = new THREE.MeshStandardMaterial({
+    color: '#3f6851',
+    roughness: 0.7,
+    side: THREE.DoubleSide,
+  });
+  const lightLeafMat = new THREE.MeshStandardMaterial({
+    color: '#558366',
+    roughness: 0.68,
+    side: THREE.DoubleSide,
+  });
+  const redRoseMat = new THREE.MeshStandardMaterial({ color: '#9e333e', roughness: 0.58 });
+  const deepRoseMat = new THREE.MeshStandardMaterial({ color: '#7a202b', roughness: 0.62 });
+  const blushMat = new THREE.MeshStandardMaterial({ color: '#f3b7c4', roughness: 0.6 });
+  const whiteMat = new THREE.MeshStandardMaterial({ color: '#fcf8f0', roughness: 0.55 });
+
+  // Sculpted angled leaf sprays along the lintel rim (avoiding blobby green spheres)
+  for (let i = 0; i < 28; i += 1) {
+    const t = i / 27;
+    const x = -width * 0.52 + t * (width * 1.04);
+    const archLift = Math.sin(t * Math.PI) * 0.22;
+    const leaf = new THREE.Mesh(
+      new THREE.ConeGeometry(0.16, 0.56, 5),
+      i % 2 === 0 ? leafMat : lightLeafMat,
+    );
+    leaf.scale.set(1.2, 1, 0.25);
+    leaf.position.set(x, baseY + 0.08 + archLift, centerZ + 0.72 + (i % 2) * 0.26);
+    leaf.rotation.x = 1.05 + (i % 3) * 0.14;
+    leaf.rotation.z = (t - 0.5) * -0.9 + (i % 2 === 0 ? 0.24 : -0.24);
+    group.add(leaf);
+  }
+
+  // Abundant layered pink & white blooming lotuses + sculpted crimson rose rosettes
+  for (let i = 0; i < 27; i += 1) {
+    const t = i / 26;
+    const x = -width * 0.49 + t * (width * 0.98);
+    const archLift = Math.sin(t * Math.PI) * 0.26;
+    const row = i % 3;
+    const zOffset = 0.88 - row * 0.18;
+    const yOffset = row * 0.18;
+
+    if (i % 2 === 0) {
+      const lotus = createLotusBloomMesh({
+        palette: i % 4 === 0 ? 'pink' : 'white',
+        scale: 1.08 + (i % 3) * 0.14,
+      });
+      lotus.position.set(x, baseY + 0.14 + archLift + yOffset, centerZ + zOffset);
+      lotus.rotation.x = 0.55 - row * 0.18;
+      lotus.rotation.z = (t - 0.5) * -0.25;
+      group.add(lotus);
+    } else {
+      // Sculpted layered crimson rose or blush peony cluster
+      const cluster = new THREE.Group();
+      const mainMat = i % 5 === 1 ? redRoseMat : blushMat;
+      const coreMat = i % 5 === 1 ? deepRoseMat : whiteMat;
+      const outer = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), mainMat);
+      const inner = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 0), coreMat);
+      inner.position.set(0, 0.06, 0.06);
+      cluster.add(outer, inner);
+      cluster.position.set(x, baseY + 0.14 + archLift + yOffset, centerZ + zOffset + 0.06);
+      group.add(cluster);
+    }
+  }
+
+  // Upright pink & white lotus buds crowning the top floral silhouette
+  for (let i = 0; i < 13; i += 1) {
+    const t = i / 12;
+    const x = -width * 0.46 + t * (width * 0.92);
+    const archLift = Math.sin(t * Math.PI) * 0.28;
+    const bud = new THREE.Mesh(
+      new THREE.ConeGeometry(0.085, 0.28, 7),
+      i % 3 === 0 ? whiteMat : blushMat,
+    );
+    bud.position.set(x, baseY + 0.58 + archLift, centerZ + 0.55);
+    bud.rotation.z = (t - 0.5) * -0.22;
+    group.add(bud);
+  }
+
+  return group;
+}
+
+/**
+ * Cascading white malli (jasmine) strands tipped with closed pink lotus buds & antique brass bells.
+ */
+function createMalliLotusCurtain({
+  width,
+  topY,
+  z,
+  goldMat,
+  count,
+  animatedObjects,
+  archedWindow = true,
+}) {
+  const group = new THREE.Group();
+  const malliMat = new THREE.MeshStandardMaterial({ color: '#fcf8f0', roughness: 0.55 });
+  const budMat = new THREE.MeshStandardMaterial({ color: '#e68ea2', roughness: 0.58 });
+  const calyxMat = new THREE.MeshStandardMaterial({ color: '#3f6851', roughness: 0.72 });
+
+  for (let i = 0; i < count; i += 1) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    const x = -width / 2 + t * width;
+    const centerDist = Math.abs(t - 0.5) * 2;
+    const dropLen = archedWindow ? 0.56 + centerDist * 1.15 : 0.88 + Math.sin(t * Math.PI) * 0.42;
+
+    const strand = new THREE.Group();
+    strand.position.set(x, topY, z);
+
+    const beads = Math.max(5, Math.round(dropLen * 6));
+    for (let b = 0; b < beads; b += 1) {
+      const y = -(b / beads) * dropLen;
+      const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.058, 8, 6), malliMat);
+      pearl.position.y = y;
+      strand.add(pearl);
+    }
+
+    if (i % 3 === 1) {
+      const bell = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.17, 10), goldMat);
+      bell.position.y = -dropLen - 0.08;
+      strand.add(bell);
+    } else {
+      const calyx = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), calyxMat);
+      calyx.position.y = -dropLen - 0.02;
+      const bud = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 8), budMat);
+      bud.rotation.x = Math.PI;
+      bud.position.y = -dropLen - 0.14;
+      strand.add(calyx, bud);
+    }
+
+    group.add(strand);
+    if (animatedObjects) {
+      animatedObjects.push({ kind: 'sway', mesh: strand, phase: i * 0.45 });
+    }
+  }
+
+  return group;
+}
+
+/**
+ * South Indian Vaazhai Maram (banana tree) with arching leaf canopy, plantain bud, and jasmine garland.
+ */
+function createBananaTree({ side, goldMat }) {
+  const group = new THREE.Group();
+  const trunkMat = new THREE.MeshStandardMaterial({ color: '#56754f', roughness: 0.78 });
+  const leafMat = new THREE.MeshStandardMaterial({
+    color: '#3f6851',
+    roughness: 0.65,
+    side: THREE.DoubleSide,
+  });
+  const youngLeafMat = new THREE.MeshStandardMaterial({
+    color: '#5a8762',
+    roughness: 0.62,
+    side: THREE.DoubleSide,
+  });
+  const jasmineMat = new THREE.MeshStandardMaterial({ color: '#fcf8f0', roughness: 0.58 });
+  const roseMat = new THREE.MeshStandardMaterial({ color: '#9e333e', roughness: 0.65 });
+
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.18, 2.35, 10), trunkMat);
+  trunk.position.y = 1.18;
+  group.add(trunk);
+
+  // Decorative jasmine & crimson rose band tied around trunk
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.045, 8, 16), roseMat);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.y = 1.58;
+  group.add(collar);
+  [-0.08, 0.08].forEach((ox) => {
+    for (let b = 0; b < 5; b += 1) {
+      const bead = new THREE.Mesh(
+        new THREE.SphereGeometry(0.042, 6, 5),
+        b === 4 ? roseMat : jasmineMat,
+      );
+      bead.position.set(ox, 1.48 - b * 0.11, 0.14);
+      group.add(bead);
+    }
+  });
+
+  // Broad arching banana leaf fronds radiating outward and gracefully drooping
+  for (let i = 0; i < 8; i += 1) {
+    const a = (i / 8) * Math.PI * 2 + side * 0.25;
+    const leafPivot = new THREE.Group();
+    leafPivot.rotation.order = 'YXZ';
+    leafPivot.position.y = 2.3;
+    leafPivot.rotation.y = a;
+    leafPivot.rotation.x = 1.05 + (i % 2) * 0.2;
+
+    const mat = i % 2 === 0 ? leafMat : youngLeafMat;
+    const innerBlade = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.95), mat);
+    innerBlade.position.set(0, 0.48, 0);
+    const outerTip = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.72, 4), mat);
+    outerTip.scale.set(1, 1, 0.08);
+    outerTip.position.set(0, 1.24, -0.14);
+    outerTip.rotation.x = -0.38;
+    leafPivot.add(innerBlade, outerTip);
+    group.add(leafPivot);
+  }
+
+  // Hanging golden-crimson vazhaipoo (plantain flower bud)
+  const budStem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 6), goldMat);
+  budStem.position.set(-side * 0.22, 2.08, 0.12);
+  const plantainBud = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.26, 8), roseMat);
+  plantainBud.rotation.x = Math.PI;
+  plantainBud.position.set(-side * 0.22, 1.82, 0.12);
+  group.add(budStem, plantainBud);
+
+  return group;
+}
+
+/**
+ * Slender South Indian Nilavilakku / Kuthuvilakku standing brass oil lamp.
+ */
+function createNilavilakkuLamp({
+  antiqueBrassMat,
+  goldMat,
+  lanternGlowMat,
+  height,
+  phase,
+  animatedObjects,
+}) {
+  const group = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.34, 0.18, 16), antiqueBrassMat);
+  base.position.y = 0.09;
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.04, 0.09, height - 0.35, 12),
+    antiqueBrassMat,
+  );
+  stem.position.y = 0.18 + (height - 0.35) / 2;
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.08, 0.12, 14), goldMat);
+  bowl.position.y = height - 0.22;
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.22, 10), goldMat);
+  spire.position.y = height - 0.05;
+  group.add(base, stem, bowl, spire);
+
+  [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5].forEach((a, idx) => {
+    const wickGlow = new THREE.Sprite(lanternGlowMat.clone());
+    wickGlow.position.set(Math.cos(a) * 0.21, height - 0.1, Math.sin(a) * 0.21);
+    wickGlow.scale.set(0.36, 0.44, 1);
+    group.add(wickGlow);
+    animatedObjects.push({ kind: 'flicker', mesh: wickGlow, baseScale: 0.35, phase: phase + idx });
+  });
+
+  const crownGlow = new THREE.Sprite(lanternGlowMat.clone());
+  crownGlow.position.y = height + 0.12;
+  crownGlow.scale.set(0.62, 0.72, 1);
+  group.add(crownGlow);
+  animatedObjects.push({ kind: 'flicker', mesh: crownGlow, baseScale: 0.6, phase });
+
+  return group;
+}
+
+/**
+ * Wide antique brass Urli bowl overflowing with green lotus pads and blooming pink & white lotuses.
+ */
+function createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat }) {
+  const group = new THREE.Group();
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 0.16, 16), antiqueBrassMat);
+  stand.position.y = 0.08;
+  const bowl = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 20, 12, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.52),
+    goldMat,
+  );
+  bowl.position.y = 0.46;
+  const water = new THREE.Mesh(
+    new THREE.CircleGeometry(0.54, 24),
+    new THREE.MeshStandardMaterial({ color: '#1b3a44', roughness: 0.12, metalness: 0.35 }),
+  );
+  water.rotation.x = -Math.PI / 2;
+  water.position.y = 0.45;
+  group.add(stand, bowl, water);
+
+  const padMat = new THREE.MeshStandardMaterial({ color: '#3f6851', roughness: 0.68 });
+  [
+    [-0.18, 0.12, 'pink'],
+    [0.2, -0.1, 'white'],
+    [-0.04, -0.24, 'pink'],
+  ].forEach(([lx, lz, palette], idx) => {
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(0.16, 12), padMat);
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(lx, 0.46, lz);
+    const bloom = createLotusBloomMesh({ palette, scale: idx === 0 ? 0.68 : 0.58 });
+    bloom.position.set(lx, 0.46, lz);
+    group.add(pad, bloom);
+  });
+
+  const glow = new THREE.Sprite(lanternGlowMat.clone());
+  glow.position.set(0, 0.62, 0);
+  glow.scale.set(0.52, 0.52, 1);
+  group.add(glow);
+  return group;
+}
+
 /* ================================================================
- * 2. Sangeet & Ring Ceremony — Starlit Baradari Dance Courtyard
+ * 2. Sangeet & Ring Ceremony — Starlit South Indian Natya Mandapam
  * ================================================================ */
 function buildSangeetStage({
   goldMat,
@@ -505,7 +865,7 @@ function buildSangeetStage({
   });
   group.add(dais);
 
-  // Radial Peacock-Slate, Ivory & Sindoor Pichwai Lotus Rangoli Dance Floor
+  // Radial Peacock-Slate, Ivory & Sindoor Lotus Rangoli Dance Floor
   const rangoliTex = createMandapFloorTexture({
     bg: '#162936',
     ring: '#f6efe2',
@@ -519,112 +879,137 @@ function buildSangeetStage({
   rangoliDisc.position.set(0, 0.56, 0.25);
   group.add(rangoliDisc);
 
-  // Triple-bay Mughal Baradari arches + backlit perforated slate Jaali screens
-  [
-    { x: -2.65, w: 2.2, h: 3.7, ow: 1.8, oh: 3.15 },
-    { x: 0, w: 3.1, h: 4.75, ow: 2.55, oh: 4.15 },
-    { x: 2.65, w: 2.2, h: 3.7, ow: 1.8, oh: 3.15 },
-  ].forEach((spec, idx) => {
-    const arch = createCuspedArchMesh({
-      outerWidth: spec.w,
-      outerHeight: spec.h,
-      openingWidth: spec.ow,
-      openingHeight: spec.oh,
-      depth: 0.18,
-      material: goldMat,
+  // Triple-bay South Indian Mandapam back colonnade with backlit slate panels & lotus swags
+  [-3.85, -1.35, 1.35, 3.85].forEach((bx) => {
+    const backCol = createJasmineWrappedPillar({
+      height: 4.45,
+      radius: 0.17,
+      shaftMat: slateMat,
+      goldMat,
     });
-    arch.position.set(spec.x, 0.58, -1.9);
-    group.add(arch);
-
-    if (idx !== 1) {
-      const jaali = createJaaliWing({
-        width: spec.ow * 0.92,
-        height: spec.oh * 0.88,
-        jaaliMat: slateJaaliMat,
-        goldMat,
-        glowColor: '#f5c266',
-      });
-      jaali.position.set(spec.x, 0.62, -2.06);
-      group.add(jaali);
-    }
+    backCol.position.set(bx, 0.56, -2.05);
+    group.add(backCol);
   });
 
-  // Overhead Courtyard Pergola Pillars & Timber-Brass Trellis
+  const backLintel = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.28, 0.42), slateMat);
+  backLintel.position.set(0, 5.15, -2.05);
+  const backLintelGold = new THREE.Mesh(new THREE.BoxGeometry(8.35, 0.08, 0.48), goldMat);
+  backLintelGold.position.set(0, 5.32, -2.05);
+  group.add(backLintel, backLintelGold);
+
+  [-2.6, 2.6].forEach((sx) => {
+    const jaali = createJaaliWing({
+      width: 2.0,
+      height: 3.4,
+      jaaliMat: slateJaaliMat,
+      goldMat,
+      glowColor: '#f5c266',
+    });
+    jaali.position.set(sx, 0.6, -2.18);
+    group.add(jaali);
+  });
+
+  // Back floral lotus & jasmine swags framing the couple backdrop
+  group.add(
+    createLotusGarlandDrape({
+      start: new THREE.Vector3(-3.85, 5.0, -1.85),
+      end: new THREE.Vector3(-1.35, 5.0, -1.85),
+      sag: 0.34,
+      count: 14,
+    }),
+    createLotusGarlandDrape({
+      start: new THREE.Vector3(-1.35, 5.0, -1.85),
+      end: new THREE.Vector3(1.35, 5.0, -1.85),
+      sag: 0.36,
+      count: 15,
+    }),
+    createLotusGarlandDrape({
+      start: new THREE.Vector3(1.35, 5.0, -1.85),
+      end: new THREE.Vector3(3.85, 5.0, -1.85),
+      sag: 0.34,
+      count: 14,
+    }),
+  );
+
+  // Overhead Courtyard Pergola Pillars wrapped in white jasmine & crimson roses
   const pergolaCols = [
-    [-4.6, -2.9],
-    [4.6, -2.9],
-    [-4.6, 2.5],
-    [4.6, 2.5],
+    [-4.55, -2.85],
+    [4.55, -2.85],
+    [-4.55, 2.45],
+    [4.55, 2.45],
   ];
   pergolaCols.forEach(([x, z]) => {
-    const col = createCarvedPillar({ height: 5.4, radius: 0.19, shaftMat: slateMat, goldMat });
+    const col = createJasmineWrappedPillar({
+      height: 5.4,
+      radius: 0.2,
+      shaftMat: slateMat,
+      goldMat,
+    });
     col.position.set(x, 0.52, z);
     group.add(col);
   });
 
-  for (let i = -4.6; i <= 4.7; i += 2.3) {
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 5.9), antiqueBrassMat);
+  for (let i = -4.55; i <= 4.65; i += 2.275) {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 5.8), antiqueBrassMat);
     beam.position.set(i, 6.0, -0.2);
     group.add(beam);
   }
-  for (let z = -2.9; z <= 2.6; z += 1.8) {
-    const cross = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.16, 0.12), antiqueBrassMat);
+  for (let z = -2.85; z <= 2.55; z += 1.76) {
+    const cross = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.16, 0.12), antiqueBrassMat);
     cross.position.set(0, 6.0, z);
     group.add(cross);
   }
 
-  // Peacock-slate & gold-trimmed Baradari pergola crown (replaces foliage)
+  // Peacock-slate & gold-trimmed pergola fascia + lush Starlit Pink/White/Red Lotus Crown
   const slateSilkMat = new THREE.MeshStandardMaterial({
     map: createPleatedSilkTexture('#162936', '#0d1923', '#d8b061'),
     roughness: 0.56,
     metalness: 0.14,
   });
 
-  [2.54, -2.94].forEach((z) => {
-    const fascia = new THREE.Mesh(new THREE.BoxGeometry(9.65, 0.24, 0.22), slateMat);
+  [2.48, -2.88].forEach((z) => {
+    const fascia = new THREE.Mesh(new THREE.BoxGeometry(9.55, 0.24, 0.22), slateMat);
     fascia.position.set(0, 6.14, z);
-    const trimTop = new THREE.Mesh(new THREE.BoxGeometry(9.78, 0.06, 0.28), goldMat);
+    const trimTop = new THREE.Mesh(new THREE.BoxGeometry(9.68, 0.06, 0.28), goldMat);
     trimTop.position.set(0, 6.28, z);
-    const trimBot = new THREE.Mesh(new THREE.BoxGeometry(9.78, 0.06, 0.28), goldMat);
+    const trimBot = new THREE.Mesh(new THREE.BoxGeometry(9.68, 0.06, 0.28), goldMat);
     trimBot.position.set(0, 6.0, z);
-    const valance = new THREE.Mesh(new THREE.BoxGeometry(9.05, 0.26, 0.08), slateSilkMat);
+    const valance = new THREE.Mesh(new THREE.BoxGeometry(8.95, 0.24, 0.08), slateSilkMat);
     valance.position.set(0, 5.86, z > 0 ? z - 0.06 : z + 0.06);
     group.add(fascia, trimTop, trimBot, valance);
   });
 
-  [-4.64, 4.64].forEach((x) => {
-    const sideFascia = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 5.65), slateMat);
+  [-4.58, 4.58].forEach((x) => {
+    const sideFascia = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 5.55), slateMat);
     sideFascia.position.set(x, 6.14, -0.2);
-    const sideTrimTop = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 5.75), goldMat);
+    const sideTrimTop = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 5.65), goldMat);
     sideTrimTop.position.set(x, 6.28, -0.2);
-    const sideTrimBot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 5.75), goldMat);
+    const sideTrimBot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 5.65), goldMat);
     sideTrimBot.position.set(x, 6.0, -0.2);
     group.add(sideFascia, sideTrimTop, sideTrimBot);
   });
 
-  // Four corner miniature Peacock-Slate & Gold Chhatri finials atop pergola pillars
+  // Four corner South Indian stepped Kalasham finials atop pergola columns
   pergolaCols.forEach(([x, z]) => {
-    const finial = createMiniChhatri({ ivoryMat: slateMat, goldMat, scale: 0.48 });
-    finial.position.set(x, 6.28, z);
+    const finial = createMandapKalashSpire({ ivoryMat: slateMat, goldMat, scale: 0.56 });
+    finial.position.set(x, 6.3, z);
     group.add(finial);
   });
 
-  // Gilded Mughal lotus merlons & starlight accents along the front crown
-  for (let i = -3; i <= 3; i += 1) {
-    const mx = i * 1.12;
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 0.14, 8), goldMat);
-    base.position.set(mx, 6.38, 2.54);
-    const spire = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.28, 6), goldMat);
-    spire.position.set(mx, 6.58, 2.54);
-    const starGlow = new THREE.Sprite(lanternGlowMat.clone());
-    starGlow.position.set(mx, 6.76, 2.54);
-    starGlow.scale.set(0.36, 0.36, 1);
-    group.add(base, spire, starGlow);
-    animatedObjects.push({ kind: 'flicker', mesh: starGlow, baseScale: 0.34, phase: i * 0.65 });
-  }
+  // Starlit pink, white, and red lotus canopy along the front pergola crown
+  const frontLotusCrown = createLotusCanopyCrown({ width: 8.6, baseY: 6.24, centerZ: 1.9 });
+  group.add(frontLotusCrown);
 
-  // Hanging mogra & marigold strings draping from front trellis
-  const curtain = createMograMarigoldCurtain({ width: 8.6, topY: 5.85, z: 2.32, count: 9 });
+  // Hanging white malli jasmine strands with pink lotus buds & brass bells
+  const curtain = createMalliLotusCurtain({
+    width: 8.2,
+    topY: 5.82,
+    z: 2.34,
+    goldMat,
+    count: 13,
+    animatedObjects,
+    archedWindow: true,
+  });
   group.add(curtain);
 
   // Three swaying antique brass chandeliers
@@ -643,21 +1028,32 @@ function buildSangeetStage({
   for (let i = 0; i < 14; i += 1) {
     const glow = new THREE.Sprite(lanternGlowMat.clone());
     const x = -4.0 + (i / 13) * 8.0;
-    const sag = Math.sin((i / 13) * Math.PI) * 0.55;
+    const sag = Math.sin((i / 13) * Math.PI) * 0.45;
     glow.position.set(x, 5.6 - sag, 2.38);
     glow.scale.set(0.55, 0.55, 1);
     group.add(glow);
     animatedObjects.push({ kind: 'flicker', mesh: glow, baseScale: 0.52, phase: i * 0.55 });
   }
 
-  // Twin brass lotus water Urlis flanking dance floor
-  [-3.8, 3.8].forEach((x) => {
-    const urli = createUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
-    urli.position.set(x, 0.52, 2.4);
+  // Twin brass lotus Urlis & slender Nilavilakku lamps flanking the dance floor
+  [-1, 1].forEach((side, idx) => {
+    const urli = createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
+    urli.position.set(side * 3.75, 0.52, 2.55);
     group.add(urli);
+
+    const lamp = createNilavilakkuLamp({
+      antiqueBrassMat,
+      goldMat,
+      lanternGlowMat,
+      height: 2.15,
+      phase: idx * 1.2,
+      animatedObjects,
+    });
+    lamp.position.set(side * 4.55, 0.52, 1.55);
+    group.add(lamp);
   });
 
-  // Transparent Couple Cutout standing INSIDE the Baradari courtyard!
+  // Transparent Couple Cutout standing INSIDE the Natya Mandapam courtyard!
   const coupleMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.MeshBasicMaterial({
@@ -675,7 +1071,7 @@ function buildSangeetStage({
 }
 
 /* ================================================================
- * 3. Wedding Ceremony — Royal Marigold & Mango-Leaf Mandap
+ * 3. Wedding Ceremony — Grand South Indian Kalyana Mandapam
  * ================================================================ */
 function buildWeddingStage({
   goldMat,
@@ -701,7 +1097,20 @@ function buildWeddingStage({
   upperTrim.position.y = 0.9;
   group.add(lower, lowerTrim, upper, upperTrim);
 
-  // Subtle brass corner Kalash pots & mango-wrapped pillars
+  // Pink, white & red South Indian Pookalam mandala on the front lower Vedi apron
+  const pookalam = new THREE.Mesh(
+    new THREE.CircleGeometry(1.18, 48),
+    new THREE.MeshBasicMaterial({
+      map: createPookalamTexture(),
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  pookalam.rotation.x = -Math.PI / 2;
+  pookalam.position.set(0, 0.445, 3.85);
+  group.add(pookalam);
+
+  // Jasmine-and-rose wrapped Kalyana Mandapam pillars, corner brass Kalash pots & Nilavilakku lamps
   const pillarCoords = [
     [-3.55, -2.55],
     [3.55, -2.55],
@@ -709,21 +1118,26 @@ function buildWeddingStage({
     [3.55, 2.55],
   ];
   pillarCoords.forEach(([x, z], idx) => {
-    const pillar = createWrappedPillar({ height: 4.55, radius: 0.26, shaftMat: ivoryMat, goldMat });
+    const pillar = createJasmineWrappedPillar({
+      height: 4.55,
+      radius: 0.26,
+      shaftMat: ivoryMat,
+      goldMat,
+    });
     pillar.position.set(x, 0.92, z);
     group.add(pillar);
 
-    // Corner brass Kalash pot w/ mango leaves
+    // Corner brass Kalash pot w/ mango leaves & coconut
     const kalash = createKalashPot({ antiqueBrassMat });
     kalash.position.set(x * 0.88, 0.92, z * 0.88);
     group.add(kalash);
 
-    // Deepstambh lamp flanking outer corners
-    const lamp = createDeepstambhLamp({
+    // Slender Nilavilakku brass oil lamps flanking outer Vedi corners
+    const lamp = createNilavilakkuLamp({
       antiqueBrassMat,
       goldMat,
       lanternGlowMat,
-      height: 1.7,
+      height: 2.05,
       phase: idx * 0.9,
       animatedObjects,
     });
@@ -731,65 +1145,103 @@ function buildWeddingStage({
     group.add(lamp);
   });
 
-  // Catenary 3D marigold & rose garlands draping all 4 sides
+  // Flanking Vaazhai Maram (banana trees) & lotus-filled brass urlis on outer Vedi wings
+  [-1, 1].forEach((side) => {
+    const banana = createBananaTree({ side, goldMat });
+    banana.position.set(side * 4.85, 0.44, -0.55);
+    group.add(banana);
+
+    const urli = createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
+    urli.position.set(side * 4.7, 0.44, 1.45);
+    group.add(urli);
+  });
+
+  // Catenary 3D pink, white & red lotus and jasmine garlands draping front & sides
   group.add(
-    createGarlandDrape({
+    createLotusGarlandDrape({
       start: new THREE.Vector3(-3.55, 5.25, 2.55),
       end: new THREE.Vector3(3.55, 5.25, 2.55),
-      sag: 0.4,
+      sag: 0.36,
       count: 28,
     }),
-    createGarlandDrape({
+    createLotusGarlandDrape({
       start: new THREE.Vector3(-3.55, 5.25, -2.55),
       end: new THREE.Vector3(-3.55, 5.25, 2.55),
-      sag: 0.44,
+      sag: 0.42,
       count: 22,
     }),
-    createGarlandDrape({
+    createLotusGarlandDrape({
       start: new THREE.Vector3(3.55, 5.25, -2.55),
       end: new THREE.Vector3(3.55, 5.25, 2.55),
-      sag: 0.44,
+      sag: 0.42,
       count: 22,
     }),
   );
 
-  // Carved sandstone back arch + flanking perforated Jaali panels + vertical floral curtain
-  const backArch = createCuspedArchMesh({
-    outerWidth: 6.4,
-    outerHeight: 4.45,
-    openingWidth: 5.1,
-    openingHeight: 3.85,
-    depth: 0.24,
-    material: ivoryMat,
+  // Carved South Indian stone back mandapam frame + backlit screens + malli lotus curtain
+  [-2.55, 2.55].forEach((bx) => {
+    const innerCol = createJasmineWrappedPillar({
+      height: 4.15,
+      radius: 0.18,
+      shaftMat: ivoryMat,
+      goldMat,
+    });
+    innerCol.position.set(bx, 0.92, -2.42);
+    group.add(innerCol);
   });
-  backArch.position.set(0, 0.92, -2.5);
-  group.add(backArch);
 
-  [-2.6, 2.6].forEach((x) => {
+  const backLintel = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.28, 0.36), ivoryMat);
+  backLintel.position.set(0, 5.12, -2.42);
+  const backLintelGold = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.08, 0.42), goldMat);
+  backLintelGold.position.set(0, 5.28, -2.42);
+  group.add(backLintel, backLintelGold);
+
+  [-2.95, 2.95].forEach((x) => {
     const jaali = createJaaliWing({
-      width: 1.45,
-      height: 3.6,
+      width: 1.15,
+      height: 3.55,
       jaaliMat,
       goldMat,
       glowColor: '#ffe9b8',
     });
-    jaali.position.set(x, 0.94, -2.6);
+    jaali.position.set(x, 0.94, -2.58);
     group.add(jaali);
   });
 
-  const backCurtain = createMograMarigoldCurtain({ width: 4.8, topY: 4.6, z: -2.18, count: 7 });
-  group.add(backCurtain);
+  // Back & front hanging white malli jasmine curtains tipped with pink lotus buds & brass bells
+  const backCurtain = createMalliLotusCurtain({
+    width: 4.6,
+    topY: 4.95,
+    z: -2.18,
+    goldMat,
+    count: 9,
+    animatedObjects,
+    archedWindow: true,
+  });
+  const frontCurtain = createMalliLotusCurtain({
+    width: 6.4,
+    topY: 5.34,
+    z: 2.55,
+    goldMat,
+    count: 13,
+    animatedObjects,
+    archedWindow: true,
+  });
+  group.add(backCurtain, frontCurtain);
 
-  // Pleated Sindoor-Red Silk Canopy + Gold Valance + Grand Lotus Dome
+  // Pleated Sindoor-Red Silk Canopy + Gold Valance + Lush Lotus Crown + Stepped Kalasham Spire
   const canopy = new THREE.Mesh(new THREE.BoxGeometry(8.0, 0.36, 6.0), sindoorSilkMat);
   canopy.position.set(0, 5.56, 0);
   const cornice = new THREE.Mesh(new THREE.BoxGeometry(8.3, 0.14, 6.3), goldMat);
   cornice.position.set(0, 5.36, 0);
   group.add(canopy, cornice);
 
-  const dome = createMiniChhatri({ ivoryMat, goldMat, scale: 2.2 });
-  dome.position.set(0, 5.74, 0);
-  group.add(dome);
+  const mandapLotusCrown = createLotusCanopyCrown({ width: 7.7, baseY: 5.66, centerZ: 2.18 });
+  group.add(mandapLotusCrown);
+
+  const kalashSpire = createMandapKalashSpire({ ivoryMat, goldMat, scale: 1.75 });
+  kalashSpire.position.set(0, 5.74, 0);
+  group.add(kalashSpire);
 
   // Sacred Brass Havan Kund positioned cleanly forward of Mrunal's elephant hem
   const kundOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.36, 0.24, 4), antiqueBrassMat);
@@ -1006,11 +1458,50 @@ function buildReceptionStage({
   backGlow.scale.set(6.5, 5.5, 1);
   group.add(backGlow);
 
-  // Floral brass urns flanking the central arch steps
+  // Floral lotus urns, lotus urlis & slender Nilavilakku brass lamps framing the Gateway steps
   [-2.65, 2.65].forEach((x) => {
     const urn = createFloralUrn({ goldMat, antiqueBrassMat });
     urn.position.set(x, 0.52, -0.55);
     group.add(urn);
+  });
+
+  // South Indian pink, white & red lotus swag + malli drops framing the Gateway arch
+  group.add(
+    createLotusGarlandDrape({
+      start: new THREE.Vector3(-2.15, 5.25, -1.9),
+      end: new THREE.Vector3(2.15, 5.25, -1.9),
+      sag: 0.42,
+      count: 18,
+    }),
+    createMalliLotusCurtain({
+      width: 3.1,
+      topY: 4.82,
+      z: -1.95,
+      goldMat,
+      count: 7,
+      animatedObjects,
+      archedWindow: true,
+    }),
+  );
+  const archLotusCrown = createLotusCanopyCrown({ width: 4.2, baseY: 5.56, centerZ: -2.4 });
+  group.add(archLotusCrown);
+
+  // Twin lotus-filled brass urlis & slender Nilavilakku lamps on the terrace front steps
+  [-1, 1].forEach((side, idx) => {
+    const urli = createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
+    urli.position.set(side * 3.15, 0.52, 2.65);
+    group.add(urli);
+
+    const lamp = createNilavilakkuLamp({
+      antiqueBrassMat,
+      goldMat,
+      lanternGlowMat,
+      height: 2.08,
+      phase: idx * 1.1,
+      animatedObjects,
+    });
+    lamp.position.set(side * 2.45, 0.52, 2.35);
+    group.add(lamp);
   });
 
   // Transparent Couple Cutout
@@ -1070,25 +1561,47 @@ function buildRsvpPavilion({
   floorDisc.position.set(0, 0.55, 0.1);
   group.add(floorDisc);
 
-  // Six-column octagonal gazebo with a clear open front archway toward the camera
+  // Six-column jasmine-wrapped octagonal gazebo with a clear open front archway
+  const rsvpCols = [];
   for (let i = 0; i < 6; i += 1) {
     const a = (i / 6) * Math.PI * 2;
     const x = Math.cos(a) * 3.15;
     const z = Math.sin(a) * 3.15;
-    const col = createCarvedPillar({ height: 5.1, radius: 0.2, shaftMat: ivoryMat, goldMat });
+    rsvpCols.push([x, z]);
+    const col = createJasmineWrappedPillar({
+      height: 5.1,
+      radius: 0.2,
+      shaftMat: ivoryMat,
+      goldMat,
+    });
     col.position.set(x, 0.52, z);
     group.add(col);
   }
 
-  // Gazebo sindoor silk valance & ribbed Chhatri dome
+  // Catenary lotus & jasmine garlands draping between gazebo bays
+  for (let i = 0; i < 6; i += 1) {
+    const [x1, z1] = rsvpCols[i];
+    const [x2, z2] = rsvpCols[(i + 1) % 6];
+    group.add(
+      createLotusGarlandDrape({
+        start: new THREE.Vector3(x1, 5.25, z1),
+        end: new THREE.Vector3(x2, 5.25, z2),
+        sag: 0.34,
+        count: 14,
+      }),
+    );
+  }
+
+  // Gazebo sindoor silk valance, lotus floral crown & South Indian Kalasham spire
   const valance = new THREE.Mesh(new THREE.CylinderGeometry(3.55, 3.7, 0.45, 6), sindoorSilkMat);
   valance.position.set(0, 5.55, 0);
   const roofRing = new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.08, 12, 36), goldMat);
   roofRing.rotation.x = Math.PI / 2;
   roofRing.position.y = 5.34;
-  const gazeboDome = createMiniChhatri({ ivoryMat, goldMat, scale: 2.6 });
-  gazeboDome.position.set(0, 5.75, 0);
-  group.add(valance, roofRing, gazeboDome);
+  const kalashSpire = createMandapKalashSpire({ ivoryMat, goldMat, scale: 1.9 });
+  kalashSpire.position.set(0, 5.75, 0);
+  const rsvpCrown = createLotusCanopyCrown({ width: 4.8, baseY: 5.68, centerZ: 2.35 });
+  group.add(valance, roofRing, kalashSpire, rsvpCrown);
 
   // Centerpiece: Carved Ivory & Brass Invitation Writing Pedestal with Wax-Sealed RSVP Card & Quill
   const deskEnsemble = createRsvpWritingPedestal({
@@ -1113,8 +1626,8 @@ function buildRsvpPavilion({
   group.add(postbox);
 
   // Left companion: Balanced Brass Lotus Urli framed in the left bay
-  const leftUrli = createUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
-  leftUrli.scale.setScalar(1.12);
+  const leftUrli = createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
+  leftUrli.scale.setScalar(1.06);
   leftUrli.position.set(-2.38, 0.56, 1.15);
   group.add(leftUrli);
 
@@ -1124,11 +1637,11 @@ function buildRsvpPavilion({
   animatedObjects.push({ kind: 'sway', mesh: chand, phase: 0.4 });
 
   [-3.8, 3.8].forEach((x, idx) => {
-    const lamp = createDeepstambhLamp({
+    const lamp = createNilavilakkuLamp({
       antiqueBrassMat,
       goldMat,
       lanternGlowMat,
-      height: 1.9,
+      height: 2.05,
       phase: idx,
       animatedObjects,
     });
@@ -1181,19 +1694,38 @@ function buildArchiveStage({
   floorMedallion.position.set(0, 0.56, 0.15);
   group.add(floorMedallion);
 
-  // Curved semi-circular colonnade of 5 carved ivory & gold pillars + domed crown
+  // Curved semi-circular colonnade of 5 jasmine-wrapped South Indian pillars + lotus crown
   const colRadius = 4.35;
   const colAngles = [-1.18, -0.59, 0, 0.59, 1.18];
+  const archiveCols = [];
   colAngles.forEach((a) => {
     const x = Math.sin(a) * colRadius;
     const z = -Math.cos(a) * colRadius + 0.6;
-    const col = createCarvedPillar({ height: 5.35, radius: 0.19, shaftMat: ivoryMat, goldMat });
+    archiveCols.push([x, z]);
+    const col = createJasmineWrappedPillar({
+      height: 5.35,
+      radius: 0.19,
+      shaftMat: ivoryMat,
+      goldMat,
+    });
     col.position.set(x, 0.52, z);
     group.add(col);
   });
 
-  // Curved gallery architrave beam & sindoor-gold crowning cornice + central Chhatri dome
-  // (Oriented along the back -Z colonnade arc so ends rest squarely on the outer pillars!)
+  for (let i = 0; i < archiveCols.length - 1; i += 1) {
+    const [x1, z1] = archiveCols[i];
+    const [x2, z2] = archiveCols[i + 1];
+    group.add(
+      createLotusGarlandDrape({
+        start: new THREE.Vector3(x1, 5.55, z1),
+        end: new THREE.Vector3(x2, 5.55, z2),
+        sag: 0.34,
+        count: 14,
+      }),
+    );
+  }
+
+  // Curved gallery architrave beam, sindoor canopy & stepped South Indian Kalasham finial
   const crownArch = new THREE.Mesh(
     new THREE.TorusGeometry(colRadius, 0.16, 10, 40, Math.PI * 0.76),
     ivoryMat,
@@ -1217,9 +1749,10 @@ function buildArchiveStage({
   galleryCanopy.rotation.y = Math.PI;
   galleryCanopy.position.set(0, 6.06, 0.6);
 
-  const galleryDome = createMiniChhatri({ ivoryMat, goldMat, scale: 1.75 });
-  galleryDome.position.set(0, 6.2, -1.95);
-  group.add(crownArch, crownGoldRim, galleryCanopy, galleryDome);
+  const gallerySpire = createMandapKalashSpire({ ivoryMat, goldMat, scale: 1.5 });
+  gallerySpire.position.set(0, 6.2, -1.95);
+  const archiveLotusCrown = createLotusCanopyCrown({ width: 5.2, baseY: 5.95, centerZ: -2.4 });
+  group.add(crownArch, crownGoldRim, galleryCanopy, gallerySpire, archiveLotusCrown);
 
   // Swaying brass chandelier illuminating the gallery portraits
   const chand = createChandelier({ goldMat, lanternGlowMat, scale: 1.05 });
@@ -1316,27 +1849,29 @@ function buildArchiveStage({
     animatedObjects.push({ kind: 'bob', mesh: frameGroup, baseY, amp: 0.07, phase: idx * 1.15 });
   });
 
-  // Flanking brass lotus Urlis, floral urns & Deepstambh temple lamps
+  // Flanking brass lotus Urlis, pink/white/red floral urns, banana plants & Nilavilakku lamps
   [-2.25, 2.25].forEach((x) => {
-    const urli = createUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
+    const urli = createLotusUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat });
     urli.scale.setScalar(0.95);
     urli.position.set(x, 0.52, 1.55);
     group.add(urli);
   });
 
-  [-3.35, 3.35].forEach((x, idx) => {
+  [-1, 1].forEach((side, idx) => {
     const urn = createFloralUrn({ goldMat, antiqueBrassMat });
-    urn.position.set(x, 0.52, 0.45);
-    const lamp = createDeepstambhLamp({
+    urn.position.set(side * 3.35, 0.52, 0.45);
+    const lamp = createNilavilakkuLamp({
       antiqueBrassMat,
       goldMat,
       lanternGlowMat,
-      height: 1.85,
+      height: 2.05,
       phase: idx * 1.2,
       animatedObjects,
     });
-    lamp.position.set(x * 1.25, 0.52, 2.2);
-    group.add(urn, lamp);
+    lamp.position.set(side * 4.18, 0.52, 2.2);
+    const banana = createBananaTree({ side, goldMat });
+    banana.position.set(side * 4.45, 0.52, -1.65);
+    group.add(urn, lamp, banana);
   });
 
   return group;
@@ -1378,7 +1913,7 @@ function createGhatPlatform({
   group.add(lowerStep, upperBase, trimTop, trimBottom);
 
   for (let i = 0; i < lanternCount; i += 1) {
-    const angle = (i / lanternCount) * Math.PI * 2;
+    const angle = ((i + 0.5) / lanternCount) * Math.PI * 2;
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.65, 8), goldMat);
     post.position.set(Math.cos(angle) * (radius - 0.18), 0.85, Math.sin(angle) * (radius - 0.18));
     const glow = new THREE.Sprite(lanternGlowMat.clone());
@@ -1460,23 +1995,27 @@ function createCarvedPillar({ height, radius, shaftMat, goldMat }) {
   return group;
 }
 
-function createWrappedPillar({ height, radius, shaftMat, goldMat }) {
-  const group = createCarvedPillar({ height, radius, shaftMat, goldMat });
-  const leafMat = new THREE.MeshStandardMaterial({ color: '#3f6851', roughness: 0.72 });
-  const marigoldMat = new THREE.MeshStandardMaterial({ color: '#de8325', roughness: 0.68 });
-  const steps = 18;
-  for (let i = 0; i < steps; i += 1) {
-    const t = i / (steps - 1);
-    const angle = t * Math.PI * 5;
-    const y = 0.55 + t * (height - 1.1);
-    const r = radius * 1.08;
-    const bead = new THREE.Mesh(
-      new THREE.SphereGeometry(0.1, 8, 6),
-      i % 3 === 0 ? leafMat : marigoldMat,
-    );
-    bead.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
-    group.add(bead);
-  }
+/**
+ * Tiered South Indian Mandapam Kalasham spire crowning wedding canopies & pavilions.
+ */
+function createMandapKalashSpire({ ivoryMat, goldMat, scale = 1 }) {
+  const group = new THREE.Group();
+  const tier1 = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.24, 1.42), ivoryMat);
+  tier1.position.y = 0.12;
+  const trim1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 1.5), goldMat);
+  trim1.position.y = 0.26;
+  const tier2 = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.22, 0.96), ivoryMat);
+  tier2.position.y = 0.39;
+  const trim2 = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.06, 1.04), goldMat);
+  trim2.position.y = 0.52;
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 0.18, 12), goldMat);
+  neck.position.y = 0.64;
+  const kalashBody = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), goldMat);
+  kalashBody.position.y = 0.82;
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.38, 12), goldMat);
+  spire.position.y = 1.14;
+  group.add(tier1, trim1, tier2, trim2, neck, kalashBody, spire);
+  group.scale.setScalar(scale);
   return group;
 }
 
@@ -1500,42 +2039,30 @@ function createMiniChhatri({ ivoryMat, goldMat, scale = 1 }) {
   return group;
 }
 
-function createGarlandDrape({ start, end, sag, count }) {
+/**
+ * Catenary South Indian lotus, crimson rose & white jasmine (malli) garland drape.
+ */
+function createLotusGarlandDrape({ start, end, sag, count }) {
   const group = new THREE.Group();
-  const colors = ['#de8325', '#f3b242', '#9e333e', '#de8325', '#f6efe2'];
-  const mats = colors.map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.72 }));
+  const colors = ['#fcf8f0', '#f3b7c4', '#e5889d', '#9e333e', '#fcf8f0', '#3f6851'];
+  const mats = colors.map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.62 }));
 
   for (let i = 0; i <= count; i += 1) {
     const t = i / count;
     const p = new THREE.Vector3().lerpVectors(start, end, t);
     p.y -= Math.sin(t * Math.PI) * sag;
     const bead = new THREE.Mesh(
-      new THREE.SphereGeometry(0.13 + (i % 2) * 0.03, 10, 8),
+      new THREE.SphereGeometry(0.115 + (i % 2) * 0.025, 10, 8),
       mats[i % mats.length],
     );
     bead.position.copy(p);
     group.add(bead);
-  }
-  return group;
-}
 
-function createMograMarigoldCurtain({ width, topY, z, count }) {
-  const group = new THREE.Group();
-  const mograMat = new THREE.MeshStandardMaterial({ color: '#f6efe2', roughness: 0.65 });
-  const marigoldMat = new THREE.MeshStandardMaterial({ color: '#de8325', roughness: 0.7 });
-  const roseMat = new THREE.MeshStandardMaterial({ color: '#9e333e', roughness: 0.65 });
-
-  for (let i = 0; i < count; i += 1) {
-    const t = count === 1 ? 0.5 : i / (count - 1);
-    const x = -width / 2 + t * width;
-    const dropLen = 0.85 + Math.sin(t * Math.PI) * 0.45;
-    const beads = 6;
-    for (let b = 0; b < beads; b += 1) {
-      const y = topY - (b / beads) * dropLen;
-      const mat = b === beads - 1 ? roseMat : b % 2 === 0 ? marigoldMat : mograMat;
-      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), mat);
-      sphere.position.set(x, y, z);
-      group.add(sphere);
+    if (i > 1 && i < count - 1 && i % 4 === 0) {
+      const bud = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.18, 7), mats[2]);
+      bud.rotation.x = Math.PI;
+      bud.position.set(p.x, p.y - 0.16, p.z);
+      group.add(bud);
     }
   }
   return group;
@@ -1566,76 +2093,6 @@ function createChandelier({ goldMat, lanternGlowMat, scale = 1 }) {
   });
 
   group.scale.setScalar(scale);
-  return group;
-}
-
-function createDeepstambhLamp({ antiqueBrassMat, goldMat, lanternGlowMat, height, phase, animatedObjects }) {
-  const group = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.38, 0.24, 12), antiqueBrassMat);
-  base.position.y = 0.12;
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.11, height - 0.3, 10), antiqueBrassMat);
-  stem.position.y = 0.24 + (height - 0.3) / 2;
-  group.add(base, stem);
-
-  // Tiered diya arms + central top flame
-  [height * 0.58, height * 0.82].forEach((armY, tierIdx) => {
-    const span = 0.55 - tierIdx * 0.14;
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, span * 2, 8), goldMat);
-    arm.rotation.z = Math.PI / 2;
-    arm.position.y = armY;
-    group.add(arm);
-    [-span, span].forEach((ax) => {
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.06, 0.08, 10), goldMat);
-      cup.position.set(ax, armY + 0.04, 0);
-      const flame = new THREE.Sprite(lanternGlowMat.clone());
-      flame.position.set(ax, armY + 0.2, 0);
-      flame.scale.set(0.45, 0.55, 1);
-      group.add(cup, flame);
-      animatedObjects.push({ kind: 'flicker', mesh: flame, baseScale: 0.44, phase: phase + tierIdx });
-    });
-  });
-
-  const topBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.1, 0.14, 12), goldMat);
-  topBowl.position.y = height - 0.05;
-  const topFlame = new THREE.Sprite(lanternGlowMat.clone());
-  topFlame.position.y = height + 0.18;
-  topFlame.scale.set(0.66, 0.78, 1);
-  group.add(topBowl, topFlame);
-  animatedObjects.push({ kind: 'flicker', mesh: topFlame, baseScale: 0.64, phase });
-  return group;
-}
-
-function createUrliBowl({ antiqueBrassMat, goldMat, lanternGlowMat }) {
-  const group = new THREE.Group();
-  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.18, 14), antiqueBrassMat);
-  stand.position.y = 0.09;
-  const bowl = new THREE.Mesh(
-    new THREE.SphereGeometry(0.55, 18, 12, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.52),
-    goldMat,
-  );
-  bowl.position.y = 0.45;
-  const water = new THREE.Mesh(
-    new THREE.CircleGeometry(0.49, 20),
-    new THREE.MeshStandardMaterial({ color: '#1b3a44', roughness: 0.12, metalness: 0.35 }),
-  );
-  water.rotation.x = -Math.PI / 2;
-  water.position.y = 0.44;
-  group.add(stand, bowl, water);
-
-  // Floating lotus petals & candlelight inside urli
-  for (let i = 0; i < 4; i += 1) {
-    const a = (i / 4) * Math.PI * 2;
-    const petal = new THREE.Mesh(
-      new THREE.SphereGeometry(0.08, 8, 6),
-      new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? '#e39ba4' : '#de8325', roughness: 0.65 }),
-    );
-    petal.position.set(Math.cos(a) * 0.24, 0.46, Math.sin(a) * 0.24);
-    group.add(petal);
-  }
-  const glow = new THREE.Sprite(lanternGlowMat.clone());
-  glow.position.set(0, 0.58, 0);
-  glow.scale.set(0.55, 0.55, 1);
-  group.add(glow);
   return group;
 }
 
@@ -1672,17 +2129,22 @@ function createFloralUrn({ goldMat, antiqueBrassMat }) {
     goldMat,
   );
   bowl.position.y = 0.96;
-  const colors = ['#f6efe2', '#e39ba4', '#de8325'];
-  for (let i = 0; i < 12; i += 1) {
-    const a = (i / 12) * Math.PI * 2;
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#3f6851', roughness: 0.7 });
+  const colors = ['#fcf8f0', '#f3b7c4', '#e5889d', '#9e333e'];
+  for (let i = 0; i < 10; i += 1) {
+    const a = (i / 10) * Math.PI * 2;
     const bloom = new THREE.Mesh(
-      new THREE.SphereGeometry(0.15, 8, 8),
-      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.65 }),
+      new THREE.DodecahedronGeometry(0.14, 0),
+      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.6 }),
     );
-    bloom.position.set(Math.cos(a) * 0.26, 1.05 + (i % 3) * 0.1, Math.sin(a) * 0.26);
+    bloom.position.set(Math.cos(a) * 0.25, 1.04 + (i % 2) * 0.08, Math.sin(a) * 0.25);
     group.add(bloom);
   }
-  group.add(stand, bowl);
+  const crownLotus = createLotusBloomMesh({ palette: 'pink', scale: 0.85 });
+  crownLotus.position.y = 1.16;
+  const foliage = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.28, 0.06, 12), leafMat);
+  foliage.position.y = 0.98;
+  group.add(stand, bowl, foliage, crownLotus);
   return group;
 }
 

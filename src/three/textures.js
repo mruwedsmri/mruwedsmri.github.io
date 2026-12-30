@@ -554,23 +554,113 @@ export function createPetalTexture() {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, 64, 64);
 
-  // Ruffled circular marigold blossom floret (never reads as a squashed star ellipse)
+  // Soft pink lotus & sindoor rose petal floret for drifting ambient blossoms
+  const petals = [
+    'rgba(246, 206, 214, 0.94)',
+    'rgba(232, 148, 168, 0.92)',
+    'rgba(252, 248, 240, 0.92)',
+    'rgba(176, 56, 70, 0.9)',
+  ];
   for (let i = 0; i < 6; i += 1) {
     const a = (i / 6) * Math.PI * 2;
     ctx.save();
     ctx.translate(32 + Math.cos(a) * 9, 32 + Math.sin(a) * 9);
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(243, 164, 59, 0.92)' : 'rgba(222, 122, 40, 0.88)';
+    ctx.fillStyle = petals[i % petals.length];
     ctx.beginPath();
     ctx.arc(0, 0, 10, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
-  ctx.fillStyle = '#f8c866';
+  ctx.fillStyle = '#f2c86b';
   ctx.beginPath();
-  ctx.arc(32, 32, 8, 0, Math.PI * 2);
+  ctx.arc(32, 32, 7.5, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Pink, white, and sindoor-red South Indian floral Pookalam floor mandala texture.
+ */
+export function createPookalamTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 512, 512);
+
+  const cx = 256;
+  const cy = 256;
+
+  // Outer crimson rose petal ring
+  for (let i = 0; i < 36; i += 1) {
+    const a = (i / 36) * Math.PI * 2;
+    ctx.save();
+    ctx.translate(cx + Math.cos(a) * 226, cy + Math.sin(a) * 226);
+    ctx.rotate(a);
+    ctx.fillStyle = i % 2 === 0 ? '#9e333e' : '#b83c4a';
+    ctx.beginPath();
+    ctx.arc(0, 0, 17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Scalloped white jasmine (malli) perimeter ring
+  for (let i = 0; i < 32; i += 1) {
+    const a = (i / 32) * Math.PI * 2;
+    ctx.fillStyle = '#fcf8f0';
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(a) * 198, cy + Math.sin(a) * 198, 13, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Soft blush pink and deep rose lotus star petals
+  const layers = [
+    { count: 16, rInner: 112, rOuter: 186, width: 32, fill: '#f3bac4', stroke: '#d67c90' },
+    { count: 12, rInner: 68, rOuter: 146, width: 26, fill: '#e58aa0', stroke: '#b84f69' },
+    { count: 8, rInner: 36, rOuter: 102, width: 22, fill: '#fcf8f0', stroke: '#c89d4c' },
+  ];
+
+  layers.forEach((layer) => {
+    for (let i = 0; i < layer.count; i += 1) {
+      const a = (i / layer.count) * Math.PI * 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a);
+      ctx.fillStyle = layer.fill;
+      ctx.strokeStyle = layer.stroke;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -layer.rInner);
+      ctx.quadraticCurveTo(layer.width, -(layer.rInner + layer.rOuter) * 0.52, 0, -layer.rOuter);
+      ctx.quadraticCurveTo(-layer.width, -(layer.rInner + layer.rOuter) * 0.52, 0, -layer.rInner);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  });
+
+  // Inner red rose & pink lotus heart
+  for (let i = 0; i < 12; i += 1) {
+    const a = (i / 12) * Math.PI * 2;
+    ctx.fillStyle = '#9e333e';
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(a) * 44, cy + Math.sin(a) * 44, 11, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#f6ccd4';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#e2ba62';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
   return tex;
 }

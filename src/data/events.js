@@ -68,7 +68,7 @@ export const EVENTS = [
       ambientIntensity: 1.55,
       keyColor: '#ffe0a8',
       keyIntensity: 1.8,
-      accentColor: '#de8325',
+      accentColor: '#9e333e',
       starOpacity: 0.0,
       petalOpacity: 0.9,
       isMoon: false,

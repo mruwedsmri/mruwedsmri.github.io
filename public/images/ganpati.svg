@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 302" fill="none" role="img" aria-label="Calligraphic brush-stroke Lord Ganesha">
+  <defs>
+    <linearGradient id="ganpatiBrushGold" gradientUnits="userSpaceOnUse" x1="16" y1="8" x2="204" y2="294">
+      <stop offset="0%" stop-color="#8b6220" />
+      <stop offset="36%" stop-color="#b88937" />
+      <stop offset="68%" stop-color="#7c5418" />
+      <stop offset="100%" stop-color="#a67c33" />
+    </linearGradient>
+    <radialGradient id="ganpatiPaperGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#fcf8f0" stop-opacity="0.92" />
+      <stop offset="72%" stop-color="#f6efe2" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#f6efe2" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft paper halo so crisp brush strokes separate cleanly over any backdrop -->
+  <ellipse cx="110" cy="150" rx="102" ry="136" fill="url(#ganpatiPaperGlow)" />
+
+  <!-- Top Bindi Dot (Sindoor Accent) -->
+  <circle cx="101" cy="14" r="9.5" fill="#9e333e" />
+
+  <g fill="url(#ganpatiBrushGold)">
+    <!-- Upper Tilak / Crown Brush Bar -->
+    <path d="M 66 36 C 84 27, 118 27, 136 33 C 142 35, 141 42, 134 42 C 115 39, 86 39, 68 42 C 62 42, 61 38, 66 36 Z" />
+
+    <!-- Lower Tilak / Crown Brush Bar -->
+    <path d="M 64 55 C 86 46, 121 46, 140 54 C 146 57, 144 65, 137 64 C 118 60, 86 60, 67 63 C 61 63, 60 57, 64 55 Z" />
+
+    <!-- Central Forehead-to-Trunk Brush Wedge -->
+    <path d="M 78 73 C 93 69, 114 69, 127 72 C 131 73, 127 81, 121 93 C 112 112, 108 135, 115 151 C 119 161, 126 167, 131 171 C 122 170, 109 164, 101 154 C 93 142, 94 121, 91 103 C 88 90, 81 80, 78 73 Z" />
+
+    <!-- Left Ear & Left Trunk Sweep -->
+    <path d="M 2 81 C 22 66, 53 67, 68 84 C 81 100, 81 125, 86 146 C 92 169, 116 184, 153 198 C 142 197, 115 188, 95 174 C 78 161, 74 144, 73 124 C 72 105, 64 90, 49 86 C 36 82, 26 86, 22 90 C 27 103, 34 121, 46 130 C 51 134, 57 133, 59 130 C 58 137, 49 141, 40 136 C 28 128, 17 102, 2 81 Z" />
+
+    <!-- Right Ear (Open D-Wing, cleanly separated from lower trunk stroke) -->
+    <path d="M 203 81 C 181 66, 150 67, 135 86 C 124 100, 121 120, 123 137 C 128 122, 134 100, 146 90 C 157 82, 171 84, 180 90 C 175 103, 168 121, 156 130 C 151 134, 145 133, 143 130 C 144 137, 153 141, 162 136 C 174 128, 187 102, 203 81 Z" />
+
+    <!-- Separate Lower-Right Trunk Contour Stroke -->
+    <path d="M 129 142 C 134 162, 149 180, 175 200 C 165 196, 146 183, 134 166 C 128 157, 126 148, 129 142 Z" />
+
+    <!-- Left Blessing Hand Curl -->
+    <path d="M 29 151 C 16 145, 2 155, 2 171 C 2 187, 18 195, 32 188 C 39 184, 38 176, 31 177 C 21 180, 14 175, 14 167 C 14 159, 22 156, 29 158 C 34 159, 34 153, 29 151 Z" />
+
+    <!-- Right Hand Chandrabindu (Modak Dot + Crescent Bowl) -->
+    <circle cx="198" cy="155" r="7.5" />
+    <path d="M 178 168 C 184 188, 212 188, 218 168 C 219 164, 212 162, 208 167 C 203 175, 193 175, 188 167 C 184 162, 177 164, 178 168 Z" />
+
+    <!-- Sweeping Belly-to-Right-Leg Calligraphic Loop -->
+    <path d="M 75 184 C 60 194, 58 214, 72 225 C 94 242, 156 239, 188 229 C 206 224, 219 233, 216 244 C 212 257, 180 264, 122 257 C 154 252, 194 247, 197 238 C 199 231, 184 227, 158 227 C 118 227, 81 221, 71 206 C 65 197, 68 188, 75 184 Z" />
+
+    <!-- Left Crossed Leg Crescent -->
+    <path d="M 56 207 C 22 210, 4 227, 8 245 C 12 262, 40 268, 78 255 C 52 252, 27 247, 24 233 C 22 221, 36 212, 56 207 Z" />
+
+    <!-- Bottom Trailing Calligraphic Strokes -->
+    <path d="M 88 248 C 96 247, 100 258, 96 268 C 92 275, 81 275, 78 269 C 85 266, 89 258, 88 248 Z" />
+    <path d="M 99 271 C 102 265, 111 267, 115 275 C 119 283, 116 294, 109 299 C 110 288, 106 279, 99 271 Z" />
+    <path d="M 116 263 C 121 260, 130 266, 132 276 C 134 285, 129 295, 122 299 C 124 287, 122 274, 116 263 Z" />
+  </g>
+</svg>

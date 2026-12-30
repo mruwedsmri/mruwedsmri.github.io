@@ -221,7 +221,7 @@ export function createEnvironment(scene) {
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
-  // Gently drifting marigold petals framing the courtyard lake
+  // Gently drifting pink lotus & white jasmine petals framing the courtyard lake
   const petalTex = createPetalTexture();
   const petalCount = 72;
   const petalPositions = new Float32Array(petalCount * 3);
@@ -236,10 +236,10 @@ export function createEnvironment(scene) {
   petalGeo.setAttribute('position', new THREE.BufferAttribute(petalPositions, 3));
   const petalMat = new THREE.PointsMaterial({
     map: petalTex,
-    color: '#f5a940',
-    size: 0.34,
+    color: '#ffffff',
+    size: 0.36,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.78,
     depthWrite: false,
   });
   const petals = new THREE.Points(petalGeo, petalMat);
@@ -325,20 +325,24 @@ export function createEnvironment(scene) {
       scene.add(lotus);
       lotuses.push(lotus);
 
-      // Heritage lake lantern bollard every 6th waypoint along the bends
+      // South Indian carved stone & brass Kalash lamp pillar every 6th waypoint along the bends
       if (i % 6 === 3) {
         const bollardPos = pt.clone().addScaledVector(right, -side * 7.8);
         const bollard = new THREE.Group();
-        const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.4, 0.55), stoneMat);
-        plinth.position.y = 0.2;
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.85, 8), stoneMat);
-        shaft.position.y = 0.82;
-        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.28, 6), diyaBowlMat);
-        cap.position.y = 1.62;
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.36, 0.58), stoneMat);
+        plinth.position.y = 0.18;
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 0.88, 8), stoneMat);
+        shaft.position.y = 0.8;
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.12, 0.12, 12), diyaBowlMat);
+        bowl.position.y = 1.28;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.24, 8), diyaBowlMat);
+        cap.position.y = 1.66;
+        const finial = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), diyaBowlMat);
+        finial.position.y = 1.8;
         const lanternGlow = new THREE.Sprite(flameSpriteMat);
-        lanternGlow.position.y = 1.38;
-        lanternGlow.scale.set(0.78, 0.88, 1);
-        bollard.add(plinth, shaft, cap, lanternGlow);
+        lanternGlow.position.y = 1.44;
+        lanternGlow.scale.set(0.84, 0.94, 1);
+        bollard.add(plinth, shaft, bowl, cap, finial, lanternGlow);
         bollard.position.set(bollardPos.x, 0, bollardPos.z);
         scene.add(bollard);
       }
