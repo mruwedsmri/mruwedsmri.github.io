@@ -1022,13 +1022,40 @@ function buildSangeetStage({
     new THREE.MeshBasicMaterial({
       map: createTransparentPlaceholder(),
       transparent: true,
+      toneMapped: false,
       side: THREE.DoubleSide,
     }),
   );
-  coupleMesh.position.set(0, 2.26, 0.35);
-  coupleMesh.scale.set(2.73, 3.35, 1);
-  loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 3.35 });
+  coupleMesh.position.set(0, 2.46, 0.35);
+  coupleMesh.scale.set(3.14, 3.85, 1);
+  loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 3.85 });
   group.add(coupleMesh);
+
+  // Nagpur-by-Night Iconic Horizon: Zero Mile (left), Futala Lake Fountains (center-back), Deekshabhoomi (right)
+  const zeroMile = createZeroMileStone({ goldMat, sandstoneMat: slateMat, lanternGlowMat });
+  zeroMile.scale.setScalar(0.86);
+  zeroMile.position.set(-14.6, 0, -16.2);
+  zeroMile.rotation.y = 0.34;
+  group.add(zeroMile);
+
+  const futalaFountains = createFutalaFountainArcs({ goldMat, lanternGlowMat, animatedObjects });
+  futalaFountains.position.set(0, 0, -15.5);
+  group.add(futalaFountains);
+
+  const deekshabhoomi = createDeekshabhoomiStupa({
+    ivoryMat: new THREE.MeshStandardMaterial({
+      color: '#ddd2bf',
+      emissive: '#cbb58c',
+      emissiveIntensity: 0.12,
+      roughness: 0.56,
+    }),
+    goldMat,
+    lanternGlowMat,
+  });
+  deekshabhoomi.scale.setScalar(0.76);
+  deekshabhoomi.position.set(15.2, 0, -18.2);
+  deekshabhoomi.rotation.y = -0.35;
+  group.add(deekshabhoomi);
 
   return group;
 }
@@ -1197,7 +1224,20 @@ function buildWeddingStage({
     const silkParda = new THREE.Mesh(new THREE.BoxGeometry(0.68, 4.15, 0.16), sindoorSilkMat);
     silkParda.position.set(dx, 3.0, -2.35);
     group.add(silkParda);
+
+    // Subtle Vidarbha Karvat Kathi / Paithani antique-gold diamond border motifs along drape center
+    [1.65, 2.35, 3.05, 3.75, 4.45].forEach((dy) => {
+      const diamond = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.03), goldMat);
+      diamond.position.set(dx, dy, -2.255);
+      diamond.rotation.z = Math.PI / 4;
+      group.add(diamond);
+    });
   });
+
+  // Misty Nagpur / Vidarbha Morning Horizon: Ramtek Hill & Temple Shikhara spires
+  const ramtekHorizon = createRamtekHillHorizon({ ivoryMat, sandstoneMat, goldMat });
+  ramtekHorizon.position.set(0, 0, -21.5);
+  group.add(ramtekHorizon);
 
   const backLintel = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.28, 0.36), ivoryMat);
   backLintel.position.set(0, 5.12, -2.42);
@@ -1294,12 +1334,13 @@ function buildWeddingStage({
     new THREE.MeshBasicMaterial({
       map: createTransparentPlaceholder(),
       transparent: true,
+      toneMapped: false,
       side: THREE.DoubleSide,
     }),
   );
-  coupleMesh.position.set(0, 2.75, 0.05);
-  coupleMesh.scale.set(2.18, 3.65, 1);
-  loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 3.65 });
+  coupleMesh.position.set(0, 2.95, 0.05);
+  coupleMesh.scale.set(2.48, 4.15, 1);
+  loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 4.15 });
   group.add(coupleMesh);
 
   return group;
@@ -1485,12 +1526,13 @@ function buildReceptionStage({
     new THREE.MeshBasicMaterial({
       map: createTransparentPlaceholder(),
       transparent: true,
+      toneMapped: false,
       side: THREE.DoubleSide,
     }),
   );
-  coupleMesh.position.set(0, 2.26, 0.35);
-  coupleMesh.scale.set(2.21, 3.35, 1);
-  loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 3.35 });
+  coupleMesh.position.set(0, 2.46, 0.35);
+  coupleMesh.scale.set(2.54, 3.85, 1);
+  loadArtworkIntoMesh(coupleMesh, customArtUrl, { targetHeight: 3.85 });
   group.add(coupleMesh);
 
   return group;
@@ -2357,6 +2399,294 @@ function createCoastalRoadSpan({ jadeMat, goldMat, lanternGlowMat }) {
       group.add(cable);
     }
   });
+
+  return group;
+}
+
+/**
+ * Nagpur's Zero Mile Stone Obelisk & four sculpted horse silhouettes — soft nocturnal sandstone uplighting.
+ */
+function createZeroMileStone({ goldMat, sandstoneMat, lanternGlowMat }) {
+  const group = new THREE.Group();
+  const stoneMat = new THREE.MeshStandardMaterial({
+    color: '#cbb694',
+    emissive: '#9c7e4e',
+    emissiveIntensity: 0.18,
+    roughness: 0.62,
+  });
+  const capMat = new THREE.MeshStandardMaterial({
+    color: '#ece0c8',
+    emissive: '#d6be8d',
+    emissiveIntensity: 0.24,
+    roughness: 0.48,
+  });
+
+  // Stepped circular/octagonal plinth rising cleanly out of the water
+  const waterPlinth = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.55, 0.48, 8), sandstoneMat);
+  waterPlinth.position.y = 0.24;
+  const plinthTrim = new THREE.Mesh(new THREE.TorusGeometry(3.22, 0.05, 8, 24), goldMat);
+  plinthTrim.rotation.x = Math.PI / 2;
+  plinthTrim.position.y = 0.48;
+  const pedestal = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.92, 2.15), stoneMat);
+  pedestal.position.y = 0.94;
+  const pedTrim = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.1, 2.3), goldMat);
+  pedTrim.position.y = 1.42;
+
+  // Classic tapering Zero Mile sandstone obelisk + pyramidal apex
+  const obelisk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.58, 4.9, 4), stoneMat);
+  obelisk.rotation.y = Math.PI / 4;
+  obelisk.position.y = 3.92;
+  const apex = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.85, 4), capMat);
+  apex.rotation.y = Math.PI / 4;
+  apex.position.y = 6.78;
+  const apexGlow = new THREE.Sprite(lanternGlowMat.clone());
+  apexGlow.position.set(0, 6.7, 0.25);
+  apexGlow.scale.set(2.4, 2.4, 1);
+
+  group.add(waterPlinth, plinthTrim, pedestal, pedTrim, obelisk, apex, apexGlow);
+
+  // Subtle gilded "0 KM · NAGPUR" plaque on the front plinth face
+  const plaqueCanvas = document.createElement('canvas');
+  plaqueCanvas.width = 512;
+  plaqueCanvas.height = 160;
+  const ctx = plaqueCanvas.getContext('2d');
+  ctx.fillStyle = '#142632';
+  ctx.fillRect(0, 0, 512, 160);
+  ctx.strokeStyle = '#c89d4c';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(10, 10, 492, 140);
+  ctx.fillStyle = '#f5e6c4';
+  ctx.textAlign = 'center';
+  ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('ZERO MILE', 256, 74);
+  ctx.fillStyle = '#c89d4c';
+  ctx.font = '600 28px "Instrument Sans", sans-serif';
+  ctx.fillText('0 KM · NAGPUR', 256, 122);
+  const plaqueTex = new THREE.CanvasTexture(plaqueCanvas);
+  plaqueTex.colorSpace = THREE.SRGBColorSpace;
+  const plaque = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.65, 0.52),
+    new THREE.MeshBasicMaterial({ map: plaqueTex }),
+  );
+  plaque.position.set(0, 0.94, 1.09);
+  group.add(plaque);
+
+  // 4 sculpted sandstone horse silhouettes flanking the plinth diagonals
+  const horseMat = new THREE.MeshStandardMaterial({
+    color: '#9c8669',
+    emissive: '#6e5838',
+    emissiveIntensity: 0.14,
+    roughness: 0.65,
+  });
+  [0.72, 2.42, 3.86, 5.56].forEach((a) => {
+    const horse = new THREE.Group();
+    horse.position.set(Math.cos(a) * 2.1, 0.48, Math.sin(a) * 2.1);
+    horse.rotation.y = -a + Math.PI / 2;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.3, 0.68), horseMat);
+    body.position.y = 0.52;
+    const neck = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.36, 0.22), horseMat);
+    neck.position.set(0, 0.78, 0.26);
+    neck.rotation.x = 0.32;
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.26), horseMat);
+    head.position.set(0, 0.94, 0.38);
+    [[-0.1, 0.22], [0.1, 0.22], [-0.1, -0.22], [0.1, -0.22]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.032, 0.44, 6), horseMat);
+      leg.position.set(lx, 0.22, lz);
+      horse.add(leg);
+    });
+    horse.add(body, neck, head);
+    group.add(horse);
+  });
+
+  // Soft warm ambient uplight wash illuminating the obelisk
+  const baseGlow = new THREE.Sprite(lanternGlowMat.clone());
+  baseGlow.position.set(0, 2.8, 0.8);
+  baseGlow.scale.set(5.4, 6.2, 1);
+  group.add(baseGlow);
+
+  return group;
+}
+
+/**
+ * Nagpur's Deekshabhoomi Stupa — serene hemispherical white-ivory dome with 4 cardinal arched Torana portals.
+ */
+function createDeekshabhoomiStupa({ ivoryMat, goldMat, lanternGlowMat }) {
+  const group = new THREE.Group();
+
+  // Broad stepped circular terrace plinth grounded at water level
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(5.1, 5.45, 0.55, 36), ivoryMat);
+  base.position.y = 0.275;
+  const baseTrim = new THREE.Mesh(new THREE.TorusGeometry(5.12, 0.06, 8, 48), goldMat);
+  baseTrim.rotation.x = Math.PI / 2;
+  baseTrim.position.y = 0.55;
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(4.15, 4.25, 1.05, 36), ivoryMat);
+  drum.position.y = 1.08;
+  const drumRim = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.07, 8, 48), goldMat);
+  drumRim.rotation.x = Math.PI / 2;
+  drumRim.position.y = 1.6;
+
+  // Iconic hemispherical Stupa dome
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(3.85, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.5),
+    ivoryMat,
+  );
+  dome.scale.set(1, 0.92, 1);
+  dome.position.y = 1.58;
+
+  // Subtle horizontal gold meridian ribs
+  [0.28, 0.58].forEach((frac) => {
+    const r = Math.cos(Math.asin(frac)) * 3.86;
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 6, 42), goldMat);
+    rib.rotation.x = Math.PI / 2;
+    rib.position.y = 1.58 + frac * 3.85 * 0.92;
+    group.add(rib);
+  });
+
+  // Crown harmika box & golden spire finial
+  const harmika = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.62, 1.15), ivoryMat);
+  harmika.position.y = 5.22;
+  const harmikaRim = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.08, 1.25), goldMat);
+  harmikaRim.position.y = 5.56;
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.14, 1.05, 10), goldMat);
+  spire.position.y = 6.1;
+
+  group.add(base, baseTrim, drum, drumRim, dome, harmika, harmikaRim, spire);
+
+  // 4 cardinal arched Torana gateway portals
+  [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5].forEach((angle) => {
+    const gate = new THREE.Group();
+    gate.rotation.y = angle;
+    [-0.78, 0.78].forEach((px) => {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.35, 0.24), ivoryMat);
+      col.position.set(px, 1.72, 4.45);
+      gate.add(col);
+    });
+    [2.52, 2.95].forEach((ly, li) => {
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(2.25 - li * 0.2, 0.16, 0.28), ivoryMat);
+      beam.position.set(0, ly, 4.45);
+      const beamTrim = new THREE.Mesh(new THREE.BoxGeometry(2.3 - li * 0.2, 0.04, 0.32), goldMat);
+      beamTrim.position.set(0, ly + 0.08, 4.45);
+      gate.add(beam, beamTrim);
+    });
+    group.add(gate);
+  });
+
+  // Soft serene warm uplight halo enveloping the dome
+  const domeHalo = new THREE.Sprite(lanternGlowMat.clone());
+  domeHalo.position.set(0, 3.2, 1.0);
+  domeHalo.scale.set(9.2, 6.8, 1);
+  group.add(domeHalo);
+
+  return group;
+}
+
+/**
+ * Futala Lake inspired evening musical fountain arcs & glowing shoreline promenade lamps.
+ */
+function createFutalaFountainArcs({ goldMat, lanternGlowMat, animatedObjects }) {
+  const group = new THREE.Group();
+  const jetMat = new THREE.MeshBasicMaterial({
+    color: '#ffe29e',
+    transparent: true,
+    opacity: 0.58,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+
+  const arcSpecs = [
+    { x0: -13.6, x1: -5.4, h: 7.4 },
+    { x0: -11.4, x1: -3.6, h: 6.2 },
+    { x0: -4.8, x1: 4.8, h: 5.2 },
+    { x0: 3.6, x1: 11.4, h: 6.2 },
+    { x0: 5.4, x1: 13.6, h: 7.4 },
+  ];
+
+  arcSpecs.forEach(({ x0, x1, h }, idx) => {
+    const midX = (x0 + x1) * 0.5;
+    const curve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(x0, 0.08, 0),
+      new THREE.Vector3(midX, h, -0.35),
+      new THREE.Vector3(x1, 0.08, 0),
+    );
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.095, 6, false), jetMat);
+    group.add(tube);
+
+    const crestGlow = new THREE.Sprite(lanternGlowMat.clone());
+    crestGlow.position.set(midX, h * 0.54, -0.2);
+    crestGlow.scale.set(1.6, 1.6, 1);
+    group.add(crestGlow);
+    animatedObjects.push({ kind: 'flicker', mesh: crestGlow, baseScale: 1.5, phase: idx * 0.9 });
+  });
+
+  // Glowing golden shoreline bollards mirroring Futala Lake promenade
+  for (let i = -8; i <= 8; i += 2) {
+    const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.5, 6), goldMat);
+    lamp.position.set(i * 1.15, 0.25, 0.6);
+    const bulb = new THREE.Sprite(lanternGlowMat.clone());
+    bulb.position.set(i * 1.15, 0.6, 0.6);
+    bulb.scale.set(1.05, 1.05, 1);
+    group.add(lamp, bulb);
+    if (i % 4 === 0) {
+      animatedObjects.push({ kind: 'flicker', mesh: bulb, baseScale: 1.0, phase: i * 0.35 });
+    }
+  }
+
+  return group;
+}
+
+/**
+ * Misty Vidarbha dawn horizon featuring layered Ramtek Hills and distant Ramtek Temple Shikhara spires.
+ */
+function createRamtekHillHorizon({ ivoryMat, sandstoneMat, goldMat }) {
+  const group = new THREE.Group();
+  const mistHillMat = new THREE.MeshStandardMaterial({
+    color: '#c9b79c',
+    roughness: 0.92,
+    metalness: 0.02,
+  });
+  const farHillMat = new THREE.MeshStandardMaterial({
+    color: '#d8c9b0',
+    roughness: 0.95,
+    metalness: 0.02,
+  });
+
+  // Flanking organic misty hills framing the Wedding Mandapam without cluttering its silhouette
+  const hillSpecs = [
+    { x: -16.5, z: -2.0, rx: 11.5, ry: 4.8, rz: 4.5, mat: mistHillMat },
+    { x: -8.5, z: -5.5, rx: 9.0, ry: 3.1, rz: 4.0, mat: farHillMat },
+    { x: 15.8, z: -1.5, rx: 12.2, ry: 5.5, rz: 4.8, mat: mistHillMat },
+    { x: 9.2, z: -6.0, rx: 8.5, ry: 3.6, rz: 4.2, mat: farHillMat },
+  ];
+  hillSpecs.forEach(({ x, z, rx, ry, rz, mat }) => {
+    const mound = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.5),
+      mat,
+    );
+    mound.scale.set(rx, ry, rz);
+    mound.position.set(x, -0.35, z);
+    group.add(mound);
+  });
+
+  // Ramtek Garh Mandir Temple Shikhara spire cluster clearly framed on the right misty hill crest
+  const templeMat = new THREE.MeshStandardMaterial({ color: '#c4ab89', roughness: 0.72 });
+  const temple = new THREE.Group();
+  temple.position.set(17.2, 4.7, -1.2);
+  temple.scale.setScalar(1.18);
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.55, 2.2), sandstoneMat);
+  temple.add(plinth);
+  [
+    { x: -0.95, h: 3.45, w: 1.08 },
+    { x: 0.35, h: 2.35, w: 0.88 },
+    { x: 1.35, h: 1.65, w: 0.68 },
+  ].forEach(({ x, h, w }) => {
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(w, h, 4), templeMat);
+    spire.rotation.y = Math.PI / 4;
+    spire.position.set(x, 0.28 + h / 2, 0);
+    const kalash = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.45, 8), goldMat);
+    kalash.position.set(x, 0.28 + h + 0.18, 0);
+    temple.add(spire, kalash);
+  });
+  group.add(temple);
 
   return group;
 }

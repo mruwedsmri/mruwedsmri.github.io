@@ -766,11 +766,10 @@ body {
 
 .caption-actions {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.42rem;
   margin-top: 0.62rem;
-  overflow-x: auto;
 }
 
 .caption-actions:empty {
@@ -789,6 +788,24 @@ body {
   background: transparent;
   color: inherit;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (max-width: 400px) {
+  .stage-caption {
+    padding: 0.78rem 0.85rem 0.68rem;
+  }
+
+  .caption-btn {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-swipe-hint {
+    padding: 0.22rem 0.52rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
 }
 
 .hud[data-tone='light'] .caption-btn.is-solid {
@@ -870,10 +887,8 @@ body {
 
 /* Floating Animated Swipe-Up Onboarding Prompt upon entering 3D */
 .swipe-onboarding {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(12.2rem, 25vh, 14.5rem);
-  transform: translateX(-50%);
+  align-self: center;
+  margin-bottom: 0.25rem;
   z-index: 12;
   pointer-events: none;
   transition: opacity 0.45s ease, transform 0.45s ease;
@@ -881,7 +896,7 @@ body {
 
 .swipe-onboarding.is-dismissed {
   opacity: 0;
-  transform: translate(-50%, -12px);
+  transform: translateY(-10px);
 }
 
 .swipe-onboarding-pill {
@@ -992,6 +1007,18 @@ body {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
+  }
+
+  .swipe-onboarding {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    margin-bottom: 1.25rem;
+    transform: translateX(-50%);
+  }
+
+  .swipe-onboarding.is-dismissed {
+    transform: translate(-50%, -10px);
   }
 
   .stage-caption {

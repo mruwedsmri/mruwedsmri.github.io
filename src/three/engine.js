@@ -52,7 +52,7 @@ function buildCinematicPaths(stops, isPortrait) {
     const stageCenter = new THREE.Vector3(s.x, 0, s.z);
 
     // Roomy framing so all outer pillars, lamps & dome finials keep crisp breathing room
-    const distOffset = isPortrait ? 18.2 : 15.6;
+    const distOffset = isPortrait ? 16.4 : 14.0;
     const camY = isPortrait ? 3.2 : 3.2;
     const targetY = isPortrait ? 2.15 : 2.85;
 

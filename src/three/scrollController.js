@@ -6,10 +6,13 @@
  * ALL run on the browser's genuine native scroll engine — zero fake wheel hijacking!
  *
  * Around every venue:
- * - A smooth C¹ hold plateau (`PLATEAU = 0.13`) gently slows travel so each venue
+ * - Generous scroll spacing (`1.55×` viewport on mobile, `1.35×` on desktop) prevents
+ *   fast reel-style swipes from accidentally skipping past events.
+ * - A smooth C¹ hold plateau (`HOLD_FRAC = 0.22`) gently slows travel so each venue
  *   stands majestically centered while subtle parallax dolly/vertical depth breathes.
- * - Between plateaus, quintic smootherstep glides seamlessly across the lake.
- * - When you pause scrolling right near a venue (`±18%` of a segment after `240ms`),
+ * - Between plateaus, quintic smootherstep glides seamlessly across the lake with a
+ *   capped camera travel speed so every event is visibly experienced.
+ * - When you pause scrolling right near a venue (`±22%` of a segment after `240ms`),
  *   a gentle magnetic snap settles dead-center — canceled instantly on any new input
  *   and never snapping you backward while scrolling continuously past.
  */
@@ -23,10 +26,10 @@ export function createScrollController({ stops, stopUs, onStopChange, onProgress
   const scrollStage = document.getElementById('scroll-stage');
   const scrollTrack = document.getElementById('scroll-track');
 
-  // Tuned section spacing: breezy effortless travel with generous parallax hold zones!
+  // Generous section spacing so fast reel-style swipes don't skip past events
   const getStepPx = () => {
     const isNarrow = window.innerWidth < 760;
-    return Math.round(window.innerHeight * (isNarrow ? 0.82 : 0.90));
+    return Math.round(window.innerHeight * (isNarrow ? 1.55 : 1.35));
   };
 
   function layoutTrack() {
@@ -84,13 +87,13 @@ export function createScrollController({ stops, stopUs, onStopChange, onProgress
       const nearestIdx = clamp(Math.round(exactIdx), 0, stopCount - 1);
       const dist = Math.abs(exactIdx - nearestIdx);
 
-      // Gentle magnetic settle ONLY when user pauses right near a venue (±16% of a segment)
-      if (dist > 0.004 && dist <= 0.16) {
+      // Gentle magnetic settle ONLY when user pauses right near a venue (±22% of a segment)
+      if (dist > 0.004 && dist <= 0.22) {
         const targetTop = nearestIdx * getStepPx();
         programScrollUntil = performance.now() + 450;
         scrollStage.scrollTo({ top: targetTop, behavior: 'smooth' });
       }
-    }, 260);
+    }, 240);
   }
 
   function handleNativeScroll() {
@@ -201,7 +204,7 @@ export function createScrollController({ stops, stopUs, onStopChange, onProgress
    * - `parallaxOffset`: smooth signed `-1..+1` scroll offset within the nearest venue's hold zone
    *   so background/sky/camera dolly/caption subtly breathe in multi-layer parallax!
    */
-  const HOLD_FRAC = 0.14; // ~14% flat-shoulder hold leaving & entering each venue
+  const HOLD_FRAC = 0.22; // ~22% flat-shoulder hold leaving & entering each venue
 
   function evaluateSegment(p) {
     const segs = Math.max(1, stopCount - 1);
@@ -239,11 +242,19 @@ export function createScrollController({ stops, stopUs, onStopChange, onProgress
       rawP = readRawProgress();
     }
 
-    // Silky Lenis-style inertial damping (responsive to fingers, velvety on stepped mouse wheels!)
-    const lambda = isTouching ? 16 : 9.2;
+    // Velvety Lenis-style inertial damping with gentle max speed cap so fast flicks
+    // glide gracefully through every event instead of skipping past them
+    const lambda = isTouching ? 6.5 : 5.5;
     const factor = 1 - Math.exp(-lambda * dt);
     const prevP = smoothP;
-    smoothP += (rawP - smoothP) * factor;
+    let deltaP = (rawP - smoothP) * factor;
+    const segs = Math.max(1, stopCount - 1);
+    const maxStepPerSec = 1.15 / segs; // max ~1.15 stops per second during free scroll
+    const maxDelta = maxStepPerSec * dt;
+    if (performance.now() >= programScrollUntil && Math.abs(deltaP) > maxDelta) {
+      deltaP = Math.sign(deltaP) * maxDelta;
+    }
+    smoothP += deltaP;
     if (Math.abs(rawP - smoothP) < 0.00015) smoothP = rawP;
 
     const { lowerIdx, upperIdx, easedT, nearest, parallaxOffset, travelAmount } =
