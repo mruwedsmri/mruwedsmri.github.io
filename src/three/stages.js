@@ -1078,22 +1078,22 @@ function buildWeddingStage({
   vediMandala.position.set(0, 0.916, 0.15);
   group.add(vediMandala);
 
-  // Grand ceremonial center stairs & flanking ivory/brass balustrade Kalash plinths
+  // Grand ceremonial center stairs & flanking ivory/brass balustrade Kalash plinths (non-coplanar treads)
   [
-    { y: 0.52, z: 3.85, w: 3.3, d: 0.55 },
-    { y: 0.68, z: 3.62, w: 2.95, d: 0.42 },
+    { y: 0.50, z: 3.85, w: 3.3, d: 0.55 },
+    { y: 0.66, z: 3.62, w: 2.95, d: 0.42 },
   ].forEach(({ y, z, w, d }) => {
     const step = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), ivoryMat);
     step.position.set(0, y, z);
     const stepTrim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.04, d + 0.06), goldMat);
-    stepTrim.position.set(0, y + 0.06, z);
+    stepTrim.position.set(0, y + 0.04, z);
     group.add(step, stepTrim);
   });
   [-1.95, 1.95].forEach((bx) => {
-    const newel = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.58, 0.48), ivoryMat);
-    newel.position.set(bx, 0.7, 3.85);
+    const newel = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.54, 0.48), ivoryMat);
+    newel.position.set(bx, 0.69, 3.85);
     const newelCap = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.07, 0.56), goldMat);
-    newelCap.position.set(bx, 1.0, 3.85);
+    newelCap.position.set(bx, 0.995, 3.85);
     const stairKalash = createKalashPot({ antiqueBrassMat });
     stairKalash.scale.setScalar(0.88);
     stairKalash.position.set(bx, 1.03, 3.85);

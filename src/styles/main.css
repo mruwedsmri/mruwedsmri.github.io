@@ -284,8 +284,8 @@ body {
   z-index: 3;
   width: var(--entry-card-w);
   max-width: 100%;
-  margin-top: calc(var(--entry-card-w) * 0.26);
-  margin-bottom: calc(var(--entry-card-w) * 0.11);
+  margin-top: calc(var(--entry-card-w) * 0.31);
+  margin-bottom: calc(var(--entry-card-w) * 0.19);
   padding: clamp(0.38rem, 0.9cqw, 0.5rem);
   border-radius: 320px 320px var(--radius-arch) var(--radius-arch);
   border: 1.5px solid var(--gold);
@@ -295,11 +295,11 @@ body {
 
 .entry-ganpati {
   position: absolute;
-  top: -24.5cqw;
+  top: -29.5cqw;
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
-  width: 18cqw;
+  width: 17.5cqw;
   pointer-events: none;
   filter: drop-shadow(0 6px 14px rgba(74, 51, 33, 0.1));
 }
@@ -329,7 +329,7 @@ body {
 
 .entry-lotus-base {
   position: absolute;
-  bottom: -7.5cqw;
+  bottom: -12.5cqw;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -422,14 +422,14 @@ body {
     padding-top: max(1.25rem, env(safe-area-inset-top));
   }
   .entry-stage {
-    --entry-card-w: min(74vw, 60vh, 540px);
+    --entry-card-w: min(74vw, 57vh, 540px);
   }
   .entry-card-inner {
-    padding-bottom: 19.5cqw;
+    padding-bottom: 21cqw;
   }
   .entry-lotus-base {
-    bottom: -9.5cqw;
-    width: 144cqw;
+    bottom: -17.8cqw;
+    width: 146cqw;
   }
 }
 
@@ -438,7 +438,7 @@ body {
     padding-top: max(1rem, env(safe-area-inset-top));
   }
   .entry-stage {
-    --entry-card-w: min(62vw, 58vh, 540px);
+    --entry-card-w: min(62vw, 55vh, 540px);
   }
 }
 
